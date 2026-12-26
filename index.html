@@ -83,14 +83,15 @@
     .badge-essay { background: #ede9fe; color: #5b21b6; }
     .badge-subject { background: #f1f5f9; color: #475569; }
     .badge-bot { background: #dcfce7; color: #166534; }
-    .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+    .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; white-space: pre-wrap; }
     .options-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
     .option-label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; cursor: pointer; font-size: 14px; }
     textarea.essay-input { width: 100%; min-height: 85px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; margin-bottom: 10px; }
     .feedback-box { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .feedback-correct { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
     .feedback-wrong { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-    .explain-box { margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #78350f; font-size: 13.5px; }
+    .explain-box { margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #78350f; font-size: 13.5px; white-space: pre-wrap; }
+    .empty-state { text-align: center; padding: 28px 16px; border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); }
 
     .sidebar { display: flex; flex-direction: column; gap: 18px; }
     .sidebar-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
@@ -234,9 +235,10 @@
             <div class="form-group"><label>Đáp án đúng</label><select id="tfCorrect"><option value="true">Đúng</option><option value="false">Sai</option></select></div>
           </div>
           <div class="form-group"><label>Giải thích lỗi sai</label><textarea id="qExplain" rows="3"></textarea></div>
-          <div style="display:flex; gap:10px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-success" onclick="saveQuestion()">💾 Lưu câu hỏi</button>
             <button class="btn btn-outline" onclick="resetAdminForm()">↺ Làm mới</button>
+            <button id="btnResetDefaultData" class="btn btn-danger" style="display:none;" onclick="resetToDefaultData()">♻️ Khôi phục đề gốc</button>
           </div>
         </div>
         <div id="adminTabManageQ" style="display:none;"><div id="adminQuestionsList"></div></div>
@@ -376,13 +378,26 @@
       { id: "q14", subjectId: "gdcd", type: "tf", text: "Tôn trọng lẽ phải là biết bảo vệ điều đúng.", correct: "true", explain: "Đúng!" }
     ];
 
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function makeBotId() {
+      return "bot_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+    }
+
     function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
 
     function taoCauToanCongThuc() {
       const mode = Math.floor(Math.random() * 3);
       if (mode === 0) {
-        const a = 2 + Math.floor(Math.random() * 3); // 2..4
-        const n = 2 + Math.floor(Math.random() * 2); // 2..3
+        const a = 2 + Math.floor(Math.random() * 3);
+        const n = 2 + Math.floor(Math.random() * 2);
         const b = 2 + Math.floor(Math.random() * 5);
         const c = 2 + Math.floor(Math.random() * 4);
         const ans = Math.pow(a, n) + b * c;
@@ -441,7 +456,8 @@
       return Object.assign({ subjectId: "van" }, chon);
     }
 
-    const MAT_KHAU_CHU_SO_HUU = "Giabao5089";
+    // Đổi chuỗi này trước khi phát link công khai
+    const MAT_KHAU_CHU_SO_HUU = "DOI_MAT_KHAU_TRUOC_KHI_DEPLOY";
     const KEY_TV = "hd6_thanh_vien_v1", KEY_LS = "hd6_lich_su_v1", KEY_CHAT = "hd6_chat_v1", KEY_BOT = "hd6_bot_on_v1";
 
     let subjects = JSON.parse(localStorage.getItem("hd6_subjects")) || defaultSubjects;
@@ -476,6 +492,8 @@
       const btn = document.getElementById("btnManageExam");
       btn.textContent = laQuanTriHopLe() ? "📝 Quản lý đề" : "🔒 Quản lý đề (Admin)";
       btn.className = laQuanTriHopLe() ? "btn btn-primary" : "btn btn-accent";
+      const btnReset = document.getElementById("btnResetDefaultData");
+      if (btnReset) btnReset.style.display = laChuSoHuu() ? "inline-flex" : "none";
     }
 
     function renderStats() {
@@ -486,7 +504,7 @@
     function renderSubjectsGrid() {
       document.getElementById("subjectsGrid").innerHTML = subjects.map(s => {
         const count = questions.filter(q => q.subjectId === s.id).length;
-        return `<div class="subject-card" onclick="selectSubject('${s.id}')"><div class="subject-icon">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><span style="font-size:12px; color:var(--primary); font-weight:600;">${count} bài tập →</span></div>`;
+        return `<div class="subject-card" onclick="selectSubject('${escapeHtml(s.id)}')"><div class="subject-icon">${escapeHtml(s.icon)}</div><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.desc)}</p><span style="font-size:12px; color:var(--primary); font-weight:600;">${count} bài tập →</span></div>`;
       }).join("");
     }
 
@@ -494,7 +512,7 @@
       let html = `<div class="menu-item ${currentSubject === 'all' ? 'active' : ''}" onclick="selectSubject('all')"><span>🏠 Tất cả môn học</span><span class="menu-count">${questions.length}</span></div>`;
       subjects.forEach(s => {
         const count = questions.filter(q => q.subjectId === s.id).length;
-        html += `<div class="menu-item ${currentSubject === s.id ? 'active' : ''}" onclick="selectSubject('${s.id}')"><span>${s.icon} ${s.name}</span><span class="menu-count">${count}</span></div>`;
+        html += `<div class="menu-item ${currentSubject === s.id ? 'active' : ''}" onclick="selectSubject('${escapeHtml(s.id)}')"><span>${escapeHtml(s.icon)} ${escapeHtml(s.name)}</span><span class="menu-count">${count}</span></div>`;
       });
       document.getElementById("sidebarMenu").innerHTML = html;
     }
@@ -509,8 +527,8 @@
       } else {
         const s = subjects.find(x => x.id === subId);
         homeSection.style.display = "none";
-        document.getElementById("heroTitle").textContent = `${s.icon} Môn ${s.name} (Lớp 6)`;
-        document.getElementById("exerciseTitle").textContent = `📝 Bài tập môn ${s.name}`;
+        document.getElementById("heroTitle").textContent = s ? `${s.icon} Môn ${s.name} (Lớp 6)` : "Môn học lớp 6";
+        document.getElementById("exerciseTitle").textContent = s ? `📝 Bài tập môn ${s.name}` : "📝 Bài tập";
       }
       renderSidebar();
       renderQuestions();
@@ -525,22 +543,27 @@
     function renderQuestions() {
       const container = document.getElementById("questionsContainer");
       const filtered = questions.filter(q => (currentSubject === "all" || q.subjectId === currentSubject) && (currentType === "all" || q.type === currentType));
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">Chưa có câu hỏi nào phù hợp bộ lọc hiện tại.<br/><button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="setFilterType('all'); selectSubject('all');">Hiện tất cả câu hỏi</button></div>`;
+        return;
+      }
       const now = Date.now();
       filtered.forEach(q => { if (!questionStartTimes[q.id]) questionStartTimes[q.id] = now; });
 
       container.innerHTML = filtered.map((q, idx) => {
         const sub = subjects.find(s => s.id === q.subjectId);
+        const safeId = escapeHtml(q.id);
         const typeBadge = q.type === "mcq" ? `<span class="badge badge-mcq">Trắc nghiệm</span>` : q.type === "tf" ? `<span class="badge badge-tf">Đúng / Sai</span>` : `<span class="badge badge-essay">Tự luận</span>`;
         const botBadge = q.byBot ? `<span class="badge badge-bot">🤖 Bot Toán/Văn</span>` : "";
         let bodyHtml = "";
         if (q.type === "mcq") {
-          bodyHtml = `<div class="options-list">${q.options.map((opt, i) => `<label class="option-label"><input type="radio" name="ans_${q.id}" value="${i}" /><span><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</span></label>`).join("")}</div><button class="btn btn-primary btn-sm" onclick="checkMCQ('${q.id}', ${q.correct})">✅ Kiểm tra đáp án</button>`;
+          bodyHtml = `<div class="options-list">${(q.options || []).map((opt, i) => `<label class="option-label"><input type="radio" name="ans_${safeId}" value="${i}" /><span><strong>${String.fromCharCode(65 + i)}.</strong> ${escapeHtml(opt)}</span></label>`).join("")}</div><button class="btn btn-primary btn-sm" onclick="checkMCQ('${safeId}', ${Number(q.correct)})">✅ Kiểm tra đáp án</button>`;
         } else if (q.type === "tf") {
-          bodyHtml = `<div class="options-list"><label class="option-label"><input type="radio" name="ans_${q.id}" value="true" /><span><strong>Đúng</strong></span></label><label class="option-label"><input type="radio" name="ans_${q.id}" value="false" /><span><strong>Sai</strong></span></label></div><button class="btn btn-primary btn-sm" onclick="checkTF('${q.id}', '${q.correct}')">✅ Kiểm tra đáp án</button>`;
+          bodyHtml = `<div class="options-list"><label class="option-label"><input type="radio" name="ans_${safeId}" value="true" /><span><strong>Đúng</strong></span></label><label class="option-label"><input type="radio" name="ans_${safeId}" value="false" /><span><strong>Sai</strong></span></label></div><button class="btn btn-primary btn-sm" onclick="checkTF('${safeId}', '${q.correct === "true" ? "true" : "false"}')">✅ Kiểm tra đáp án</button>`;
         } else {
-          bodyHtml = `<textarea class="essay-input" id="essay_${q.id}" placeholder="Nhập bài làm tự luận..."></textarea><button class="btn btn-primary btn-sm" onclick="completeEssay('${q.id}')">💡 Nộp bài &amp; xem gợi ý</button>`;
+          bodyHtml = `<textarea class="essay-input" id="essay_${safeId}" placeholder="Nhập bài làm tự luận..."></textarea><button class="btn btn-primary btn-sm" onclick="completeEssay('${safeId}')">💡 Nộp bài &amp; xem gợi ý</button>`;
         }
-        return `<div class="question-card"><div class="q-header"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><strong>Câu ${idx + 1}</strong>${typeBadge}${botBadge}<span class="badge badge-subject">${sub ? sub.name : "Khác"}</span></div></div><div class="q-text">${q.text}</div>${bodyHtml}<div id="feedback_${q.id}"></div><div id="explain_${q.id}" class="explain-box" style="display:none;"><strong>📖 Giải thích:</strong><br/>${q.explain || "Chưa có giải thích."}</div></div>`;
+        return `<div class="question-card"><div class="q-header"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><strong>Câu ${idx + 1}</strong>${typeBadge}${botBadge}<span class="badge badge-subject">${escapeHtml(sub ? sub.name : "Khác")}</span></div></div><div class="q-text">${escapeHtml(q.text)}</div>${bodyHtml}<div id="feedback_${safeId}"></div><div id="explain_${safeId}" class="explain-box" style="display:none;"><strong>📖 Giải thích:</strong><br/>${escapeHtml(q.explain || "Chưa có giải thích.")}</div></div>`;
       }).join("");
     }
 
@@ -552,7 +575,7 @@
         const qCu = questions.find(x => x.id === qId);
         const mon = (qCu && qCu.subjectId === "van") ? "van" : "toan";
         const tao = mon === "van" ? taoCauVanCongThuc() : taoCauToanCongThuc();
-        const moi = Object.assign({ id: "bot_" + Date.now() + "_" + Math.floor(Math.random() * 99), byBot: true }, tao);
+        const moi = Object.assign({ id: makeBotId(), byBot: true }, tao);
         questions.unshift(moi);
         saveData();
         ghiLichSu(`Bot tự động thêm câu ${mon === "van" ? "Ngữ văn" : "Toán"} sau khi làm xong trong ${giay}s`);
@@ -565,7 +588,7 @@
     }
 
     function checkMCQ(id, correctIdx) {
-      const selected = document.querySelector(`input[name="ans_${id}"]:checked`);
+      const selected = document.querySelector(`input[name="ans_${CSS.escape(id)}"]:checked`);
       const fb = document.getElementById(`feedback_${id}`);
       const exp = document.getElementById(`explain_${id}`);
       if (!selected) return (fb.innerHTML = `<div class="feedback-box feedback-wrong">⚠️ Bạn chưa chọn đáp án!</div>`);
@@ -574,12 +597,12 @@
         exp.style.display = "none";
         botKiemTraTocDoVaThemCau(id);
       } else {
-        fb.innerHTML = `<div class="feedback-box feedback-wrong"><span>❌ Chưa đúng! Đáp án: <strong>${String.fromCharCode(65 + correctIdx)}</strong></span><button class="btn btn-accent btn-sm" onclick="toggleExplain('${id}')">💡 Giải thích lỗi sai</button></div>`;
+        fb.innerHTML = `<div class="feedback-box feedback-wrong"><span>❌ Chưa đúng! Đáp án: <strong>${String.fromCharCode(65 + correctIdx)}</strong></span><button class="btn btn-accent btn-sm" onclick="toggleExplain('${escapeHtml(id)}')">💡 Giải thích lỗi sai</button></div>`;
       }
     }
 
     function checkTF(id, correctVal) {
-      const selected = document.querySelector(`input[name="ans_${id}"]:checked`);
+      const selected = document.querySelector(`input[name="ans_${CSS.escape(id)}"]:checked`);
       const fb = document.getElementById(`feedback_${id}`);
       const exp = document.getElementById(`explain_${id}`);
       if (!selected) return (fb.innerHTML = `<div class="feedback-box feedback-wrong">⚠️ Bạn chưa chọn Đúng/Sai!</div>`);
@@ -588,14 +611,14 @@
         exp.style.display = "none";
         botKiemTraTocDoVaThemCau(id);
       } else {
-        fb.innerHTML = `<div class="feedback-box feedback-wrong"><span>❌ Chưa đúng! Đáp án: <strong>${correctVal === "true" ? "Đúng" : "Sai"}</strong></span><button class="btn btn-accent btn-sm" onclick="toggleExplain('${id}')">💡 Giải thích lỗi sai</button></div>`;
+        fb.innerHTML = `<div class="feedback-box feedback-wrong"><span>❌ Chưa đúng! Đáp án: <strong>${correctVal === "true" ? "Đúng" : "Sai"}</strong></span><button class="btn btn-accent btn-sm" onclick="toggleExplain('${escapeHtml(id)}')">💡 Giải thích lỗi sai</button></div>`;
       }
     }
 
     function completeEssay(id) { toggleExplain(id); botKiemTraTocDoVaThemCau(id); }
     function toggleExplain(id) {
       const exp = document.getElementById(`explain_${id}`);
-      exp.style.display = exp.style.display === "none" ? "block" : "none";
+      if (exp) exp.style.display = exp.style.display === "none" ? "block" : "none";
     }
 
     document.getElementById("musicFileInput").addEventListener("change", e => {
@@ -615,6 +638,7 @@
       }
       document.getElementById("adminModal").classList.add("open");
       populateAdminSubjectSelect();
+      capNhatNutQuanLyDe();
       renderAdminQuestionsList();
     }
     function closeQuestionAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
@@ -627,7 +651,7 @@
       if (tabName === "manageQ") renderAdminQuestionsList();
     }
     function populateAdminSubjectSelect() {
-      document.getElementById("qSubject").innerHTML = subjects.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join("");
+      document.getElementById("qSubject").innerHTML = subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon)} ${escapeHtml(s.name)}</option>`).join("");
     }
     function toggleAdminQTypeFields() {
       const t = document.getElementById("qType").value;
@@ -638,6 +662,18 @@
       document.getElementById("editQId").value = ""; document.getElementById("qText").value = ""; document.getElementById("qExplain").value = "";
       [0,1,2,3].forEach(i => document.getElementById("opt" + i).value = "");
     }
+    function resetToDefaultData() {
+      if (!laChuSoHuu()) return;
+      if (!confirm("Khôi phục toàn bộ môn học và câu hỏi về mặc định?")) return;
+      subjects = defaultSubjects.slice();
+      questions = defaultQuestions.slice();
+      questionStartTimes = {};
+      saveData();
+      ghiLichSu("Khôi phục bộ đề và môn học gốc");
+      renderAll();
+      renderAdminQuestionsList();
+      alert("Đã khôi phục đề gốc.");
+    }
     function saveQuestion() {
       if (!laQuanTriHopLe()) return alert("Không có quyền!");
       const editId = document.getElementById("editQId").value;
@@ -646,7 +682,7 @@
       const text = document.getElementById("qText").value.trim();
       const explain = document.getElementById("qExplain").value.trim();
       if (!text) return alert("Nhập nội dung câu hỏi!");
-      const newQ = { id: editId || "q_" + Date.now(), subjectId, type, text, explain };
+      const newQ = { id: editId || ("q_" + Date.now() + "_" + Math.floor(Math.random() * 1000)), subjectId, type, text, explain };
       if (type === "mcq") { newQ.options = [0,1,2,3].map(i => document.getElementById("opt" + i).value.trim() || `Đáp án ${String.fromCharCode(65+i)}`); newQ.correct = parseInt(document.getElementById("mcqCorrect").value, 10); }
       else if (type === "tf") { newQ.correct = document.getElementById("tfCorrect").value; }
       if (editId) { const idx = questions.findIndex(q => q.id === editId); if (idx !== -1) questions[idx] = newQ; }
@@ -657,7 +693,8 @@
     function renderAdminQuestionsList() {
       document.getElementById("adminQuestionsList").innerHTML = questions.map(q => {
         const sub = subjects.find(s => s.id === q.subjectId);
-        return `<div class="admin-list-item"><div><strong>${sub ? sub.name : "Khác"}</strong> • <span style="font-size:12px; color:var(--muted);">${q.type.toUpperCase()}</span><p style="font-size:14px; margin-top:4px;">${q.text}</p></div><div style="display:flex; gap:6px;"><button class="btn btn-outline btn-sm" onclick="editQuestion('${q.id}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">Xóa</button></div></div>`;
+        const safeId = escapeHtml(q.id);
+        return `<div class="admin-list-item"><div><strong>${escapeHtml(sub ? sub.name : "Khác")}</strong> • <span style="font-size:12px; color:var(--muted);">${escapeHtml(q.type.toUpperCase())}</span><p style="font-size:14px; margin-top:4px; white-space:pre-wrap;">${escapeHtml(q.text)}</p></div><div style="display:flex; gap:6px;"><button class="btn btn-outline btn-sm" onclick="editQuestion('${safeId}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteQuestion('${safeId}')">Xóa</button></div></div>`;
       }).join("");
     }
     function editQuestion(id) {
@@ -667,7 +704,7 @@
       document.getElementById("editQId").value = q.id; document.getElementById("qSubject").value = q.subjectId;
       document.getElementById("qType").value = q.type; document.getElementById("qText").value = q.text; document.getElementById("qExplain").value = q.explain || "";
       toggleAdminQTypeFields();
-      if (q.type === "mcq") { q.options.forEach((opt, i) => document.getElementById("opt" + i).value = opt); document.getElementById("mcqCorrect").value = q.correct; }
+      if (q.type === "mcq") { (q.options || []).forEach((opt, i) => { const el = document.getElementById("opt" + i); if (el) el.value = opt; }); document.getElementById("mcqCorrect").value = q.correct; }
       else if (q.type === "tf") { document.getElementById("tfCorrect").value = q.correct; }
     }
     function deleteQuestion(id) {
@@ -679,7 +716,7 @@
       if (!laQuanTriHopLe()) return;
       const name = document.getElementById("newSubName").value.trim(), icon = document.getElementById("newSubIcon").value.trim() || "📘", desc = document.getElementById("newSubDesc").value.trim() || "Môn học lớp 6";
       if (!name) return alert("Nhập tên môn!");
-      subjects.push({ id: "sub_" + Date.now(), name, icon, desc });
+      subjects.push({ id: "sub_" + Date.now() + "_" + Math.floor(Math.random() * 1000), name, icon, desc });
       saveData(); ghiLichSu("Thêm môn học: " + name); populateAdminSubjectSelect();
       document.getElementById("newSubName").value = ""; document.getElementById("newSubDesc").value = "";
       renderAll(); alert("Đã thêm môn học!");
@@ -697,7 +734,7 @@
     function botSinhCauHoiNgay(mon) {
       if (!laQuanTriHopLe()) return;
       const tao = mon === "van" ? taoCauVanCongThuc() : taoCauToanCongThuc();
-      questions.unshift(Object.assign({ id: "bot_" + Date.now(), byBot: true }, tao));
+      questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, tao));
       saveData(); ghiLichSu("Bot chủ động tạo câu " + (mon === "van" ? "Ngữ văn" : "Toán")); renderAll();
     }
 
@@ -785,7 +822,7 @@
       let html = `<div class="admin-box" style="display:flex; justify-content:space-between; align-items:center;"><div><strong>Gia Bảo - Chủ Sở Hữu</strong><div style="font-size:11px; color:#94a3b8;">Tài khoản gốc hệ thống</div></div><span style="font-size:11px; background:#b45309; padding:3px 8px; border-radius:999px;">Mặc định</span></div>`;
       html += ds.map((tv, i) => {
         const nut = isOwner ? `<div style="display:flex; gap:5px;"><button class="btn-admin" onclick="suaThanhVien(${i})" style="background:#eab308; color:#000; padding:5px 8px;">Sửa</button><button class="btn-admin" onclick="xoaThanhVien(${i})" style="background:#ef4444; color:#fff; padding:5px 8px;">Xóa</button></div>` : "";
-        return `<div class="admin-box" style="display:flex; justify-content:space-between; align-items:center;"><div><strong>${tv.ten} - ${tv.vaiTro}</strong>${isOwner ? `<div style="font-size:11px; color:#94a3b8;">MK: ${tv.pass}</div>` : ""}</div>${nut}</div>`;
+        return `<div class="admin-box" style="display:flex; justify-content:space-between; align-items:center;"><div><strong>${escapeHtml(tv.ten)} - ${escapeHtml(tv.vaiTro)}</strong>${isOwner ? `<div style="font-size:11px; color:#94a3b8;">MK: ${escapeHtml(tv.pass)}</div>` : ""}</div>${nut}</div>`;
       }).join("");
       document.getElementById("danh-sach-thanh-vien").innerHTML = html;
     }
@@ -797,12 +834,12 @@
     }
     function renderChat() {
       const ds = docJson(KEY_CHAT, []), k = document.getElementById("khung-chat");
-      k.innerHTML = ds.length ? ds.map(m => `<div style="background:#1e293b; padding:8px 10px; border-radius:8px;"><div style="font-size:12px; color:#38bdf8; font-weight:600;">${m.nguoi} <span style="color:#64748b; font-weight:400;">• ${m.thoiGian}</span></div><div style="font-size:13px; margin-top:3px;">${m.text}</div></div>`).join("") : `<div style="color:#64748b; font-size:13px;">Chưa có tin nhắn.</div>`;
+      k.innerHTML = ds.length ? ds.map(m => `<div style="background:#1e293b; padding:8px 10px; border-radius:8px;"><div style="font-size:12px; color:#38bdf8; font-weight:600;">${escapeHtml(m.nguoi)} <span style="color:#64748b; font-weight:400;">• ${escapeHtml(m.thoiGian)}</span></div><div style="font-size:13px; margin-top:3px; white-space:pre-wrap;">${escapeHtml(m.text)}</div></div>`).join("") : `<div style="color:#64748b; font-size:13px;">Chưa có tin nhắn.</div>`;
       k.scrollTop = k.scrollHeight;
     }
     function renderLichSu() {
       const ds = docJson(KEY_LS, []), k = document.getElementById("danh-sach-lich-su");
-      k.innerHTML = ds.length ? ds.map(x => `<div class="admin-box" style="font-size:13px;"><div style="color:#fbbf24; font-weight:600;">${x.nguoi}</div><div>${x.noiDung}</div><div style="font-size:11px; color:#94a3b8;">${x.thoiGian}</div></div>`).join("") : `<div class="admin-box" style="color:#64748b; font-size:13px;">Chưa có lịch sử.</div>`;
+      k.innerHTML = ds.length ? ds.map(x => `<div class="admin-box" style="font-size:13px;"><div style="color:#fbbf24; font-weight:600;">${escapeHtml(x.nguoi)}</div><div style="white-space:pre-wrap;">${escapeHtml(x.noiDung)}</div><div style="font-size:11px; color:#94a3b8;">${escapeHtml(x.thoiGian)}</div></div>`).join("") : `<div class="admin-box" style="color:#64748b; font-size:13px;">Chưa có lịch sử.</div>`;
     }
     function xoaLichSu() { if (laChuSoHuu() && confirm("Xóa lịch sử?")) { ghiJson(KEY_LS, []); renderLichSu(); } }
     function batTatSuaTrangNhom() {
@@ -818,7 +855,7 @@
       document.getElementById("bc-tong-tv").textContent = docJson(KEY_TV, []).length + 1;
       document.getElementById("bc-tong-ls").textContent = docJson(KEY_LS, []).length;
       document.getElementById("bc-tong-chat").textContent = docJson(KEY_CHAT, []).length;
-      document.getElementById("bc-trang-thai").innerHTML = `• Bot Toán/Ngữ văn: <strong>${botEnabled ? "Đang BẬT" : "Đang TẮT"}</strong><br>• Quyền hiện tại: <strong>${nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập"}</strong>`;
+      document.getElementById("bc-trang-thai").innerHTML = `• Bot Toán/Ngữ văn: <strong>${botEnabled ? "Đang BẬT" : "Đang TẮT"}</strong><br>• Quyền hiện tại: <strong>${escapeHtml(nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập")}</strong>`;
     }
 
     function renderAll() {
