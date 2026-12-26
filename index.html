@@ -1087,18 +1087,7 @@
       document.getElementById("newSubDesc").value = "";
       renderAll();
       alert("Đã thêm môn học mới!");
-    }
-
-    function renderAll() {
-      renderStats();
-      renderSubjectsGrid();
-      renderSidebar();
-      renderQuestions();
-    }
-
-    renderAll();
-  </script>
-  <!-- Khung khóa mật khẩu chủ sở hữu -->
+      <!-- Khung khóa mật khẩu chủ sở hữu -->
 <div id="khoa-bao-mat" style="position:fixed; inset:0; background:#111827; color:#fff; display:flex; align-items:center; justify-content:center; z-index:999999; font-family:sans-serif; padding:16px;">
   <div style="background:#1f2937; padding:24px; border-radius:12px; width:100%; max-width:340px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.4);">
     <h2 style="margin:0 0 8px; font-size:20px;">Đăng nhập Chủ sở hữu</h2>
@@ -1110,23 +1099,19 @@
 </div>
 
 <script>
-  function kiemTraMatKhau() {
-    var nhap = document.getElementById("o-mat-khau").value.trim();
-    var matKhauDung = "GiaBao50967"; // Chủ sở hữu: Trần Gia Bảo
 
-    if (nhap === matKhauDung) {
-      document.getElementById("khoa-bao-mat").style.display = "none";
-    } else {
-      document.getElementById("thong-bao-loi").textContent = "Sai mật khẩu, vui lòng thử lại!";
+
+
+    function renderAll() {
+      renderStats();
+      renderSubjectsGrid();
+      renderSidebar();
+      renderQuestions();
     }
-  }
 
-  // Cho phép bấm phím Enter để mở khóa
-  document.getElementById("o-mat-khau").addEventListener("keydown", function(e) {
-    if (e.key === "Enter") kiemTraMatKhau();
-  });
-</script>
-<!-- Khung đăng nhập & Bảng điều khiển Chủ sở hữu -->
+    renderAll();
+  </script>
+  <!-- Khung đăng nhập & Bảng điều khiển Chủ sở hữu (Không chặn trang chủ) -->
 <style>
   #khoa-bao-mat, #panel-quan-tri {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -1141,21 +1126,24 @@
   }
 </style>
 
-<!-- 1. Màn hình đăng nhập -->
-<div id="khoa-bao-mat" style="position:fixed; inset:0; background:#0f172a; color:#fff; display:flex; align-items:center; justify-content:center; z-index:999999; padding:16px;">
+<!-- 1. Nút nổi góc phải để mở Đăng nhập hoặc Bảng Quản Lý (luôn hiện trên trang chủ) -->
+<button id="nut-quan-ly" onclick="xuLyNutQuanLy()" style="position:fixed; right:16px; bottom:16px; z-index:999990; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:999px; padding:10px 16px; font-size:14px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,0.3); cursor:pointer;">
+  🔐 Đăng nhập Quản trị
+</button>
+
+<!-- 2. Màn hình đăng nhập (MẶC ĐỊNH ẨN để thành viên vào trang chủ bình thường) -->
+<div id="khoa-bao-mat" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.8); color:#fff; align-items:center; justify-content:center; z-index:999999; padding:16px;">
   <div style="background:#1e293b; padding:24px; border-radius:14px; width:100%; max-width:340px; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,0.45);">
     <h2 style="margin:0 0 8px; font-size:20px;">Đăng nhập Hệ thống</h2>
-    <p style="margin:0 0 16px; font-size:13px; color:#94a3b8;">Nhập mật khẩu Chủ sở hữu hoặc Quản trị viên</p>
+    <p style="margin:0 0 16px; font-size:13px; color:#94a3b8;">Dành cho Chủ sở hữu hoặc Quản trị viên</p>
     <input id="o-mat-khau" type="password" placeholder="Nhập mật khẩu..." style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:15px; margin-bottom:12px;">
-    <button class="btn-admin" onclick="dangNhap()" style="width:100%; background:#2563eb; color:#fff;">Mở khóa</button>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-admin" onclick="dongDangNhap()" style="flex:1; background:#334155; color:#fff;">Hủy</button>
+      <button class="btn-admin" onclick="dangNhap()" style="flex:1; background:#2563eb; color:#fff;">Mở khóa</button>
+    </div>
     <p id="thong-bao-loi" style="color:#f87171; font-size:13px; margin:10px 0 0; min-height:18px;"></p>
   </div>
 </div>
-
-<!-- 2. Nút nổi góc phải để mở Bảng Quản Lý (chỉ hiện khi đã đăng nhập) -->
-<button id="nut-quan-ly" onclick="moBangQuanTri()" style="display:none; position:fixed; right:16px; bottom:16px; z-index:999990; background:#1e293b; color:#fff; border:1px solid #334155; border-radius:999px; padding:10px 16px; font-size:14px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,0.3); cursor:pointer;">
-  ⚙️ Quản trị
-</button>
 
 <!-- 3. Bảng Quản Lý toàn bộ web & Thành viên quản trị -->
 <div id="panel-quan-tri" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:999998; align-items:center; justify-content:center; padding:16px;">
@@ -1174,7 +1162,7 @@
       <button id="nut-sua-trang" class="btn-admin" onclick="batTatSuaTrang()" style="width:100%; background:#0284c7; color:#fff;">Bật chế độ chỉnh sửa trực tiếp chữ trên web</button>
     </div>
 
-    <!-- Khu vực CHỈ DÀNH CHO CHỦ SỞ HỮU (GiaBao) -->
+    <!-- Khu vực CHỈ DÀNH CHO CHỦ SỞ HỮU (Giabao5089) -->
     <div id="khu-vuc-chu-so-huu" style="display:none; background:#0f172a; padding:12px; border-radius:10px; margin-bottom:14px;">
       <p style="margin:0 0 8px; font-size:13px; color:#fbbf24; font-weight:600;">👑 Quản lý Thành viên Quản trị</p>
       <div style="display:flex; gap:6px; margin-bottom:10px;">
@@ -1190,12 +1178,11 @@
 </div>
 
 <script>
-  var MAT_KHAU_CHU_SO_HUU = "GiaBao";
+  var MAT_KHAU_CHU_SO_HUU = "Giabao5089";
   var KHOA_LUU_ADMIN = "ds_admin_hoc_duong";
   var vaiTro = null; // "owner" hoặc "admin"
   var dangSuaTrang = false;
 
-  // Lấy danh sách admin từ trình duyệt
   function layDanhSachAdmin() {
     var data = localStorage.getItem(KHOA_LUU_ADMIN);
     return data ? JSON.parse(data) : [];
@@ -1205,7 +1192,21 @@
     localStorage.setItem(KHOA_LUU_ADMIN, JSON.stringify(ds));
   }
 
-  // Đăng nhập
+  // Bấm nút nổi góc phải: nếu chưa đăng nhập -> mở ô đăng nhập; nếu rồi -> mở bảng quản trị
+  function xuLyNutQuanLy() {
+    if (!vaiTro) {
+      document.getElementById("o-mat-khau").value = "";
+      document.getElementById("thong-bao-loi").textContent = "";
+      document.getElementById("khoa-bao-mat").style.display = "flex";
+    } else {
+      moBangQuanTri();
+    }
+  }
+
+  function dongDangNhap() {
+    document.getElementById("khoa-bao-mat").style.display = "none";
+  }
+
   function dangNhap() {
     var nhap = document.getElementById("o-mat-khau").value.trim();
     var loi = document.getElementById("thong-bao-loi");
@@ -1229,20 +1230,18 @@
 
   function vaTrang(hienThiVaiTro) {
     document.getElementById("khoa-bao-mat").style.display = "none";
-    document.getElementById("nut-quan-ly").style.display = "block";
+    document.getElementById("nut-quan-ly").textContent = "⚙️ Quản trị";
     document.getElementById("vai-tro-hien-tai").textContent = "Đang đăng nhập: " + hienThiVaiTro;
     document.getElementById("khu-vuc-chu-so-huu").style.display = (vaiTro === "owner") ? "block" : "none";
     hienThiDanhSachAdmin();
+    moBangQuanTri();
   }
 
   function dangXuat() {
     vaiTro = null;
     if (dangSuaTrang) batTatSuaTrang();
     document.getElementById("panel-quan-tri").style.display = "none";
-    document.getElementById("nut-quan-ly").style.display = "none";
-    document.getElementById("o-mat-khau").value = "";
-    document.getElementById("thong-bao-loi").textContent = "";
-    document.getElementById("khoa-bao-mat").style.display = "flex";
+    document.getElementById("nut-quan-ly").textContent = "🔐 Đăng nhập Quản trị";
   }
 
   function moBangQuanTri() {
@@ -1254,7 +1253,6 @@
     document.getElementById("panel-quan-tri").style.display = "none";
   }
 
-  // Bật/tắt chỉnh sửa trực tiếp chữ trên web
   function batTatSuaTrang() {
     dangSuaTrang = !dangSuaTrang;
     document.body.contentEditable = dangSuaTrang ? "true" : "false";
@@ -1263,7 +1261,6 @@
     nut.style.background = dangSuaTrang ? "#ea580c" : "#0284c7";
   }
 
-  // Thêm admin mới (Chỉ Chủ sở hữu)
   function themAdmin() {
     if (vaiTro !== "owner") return;
     var ten = document.getElementById("ten-admin-moi").value.trim();
@@ -1280,7 +1277,6 @@
     hienThiDanhSachAdmin();
   }
 
-  // Sửa mật khẩu hoặc tên admin
   function suaAdmin(viTri) {
     if (vaiTro !== "owner") return;
     var ds = layDanhSachAdmin();
@@ -1295,7 +1291,6 @@
     }
   }
 
-  // Xóa admin
   function xoaAdmin(viTri) {
     if (vaiTro !== "owner") return;
     if (!confirm("Bạn chắc chắn muốn loại bỏ thành viên quản trị này?")) return;
