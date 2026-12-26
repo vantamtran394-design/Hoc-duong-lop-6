@@ -6,144 +6,75 @@
   <title>Học Đường Lớp 6 - Học Tập Thông Minh</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-      --accent: #f59e0b;
-      --success: #16a34a;
-      --success-bg: #f0fdf4;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 14px;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-light: #eff6ff;
+      --accent: #f59e0b; --success: #16a34a; --success-bg: #f0fdf4;
+      --danger: #dc2626; --danger-bg: #fef2f2; --bg: #f4f7fb;
+      --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+      --radius: 14px; --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh;
+      display: flex; flex-direction: column;
     }
-
-    /* HEADER */
     header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      flex-wrap: wrap;
-      gap: 12px;
+      background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0;
+      z-index: 100; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); flex-wrap: wrap; gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .logo-box {
       width: 44px; height: 44px; border-radius: 12px;
       background: linear-gradient(135deg, #2563eb, #38bdf8);
-      display: flex; align-items: center; justify-content: center;
-      color: white; font-size: 22px; font-weight: bold;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: bold;
     }
     .brand-text h1 { font-size: 18px; color: var(--primary-dark); line-height: 1.2; }
     .brand-text span { font-size: 12px; color: var(--muted); }
-
     .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .btn {
-      border: none; border-radius: 10px; padding: 9px 15px;
-      font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s;
-      display: inline-flex; align-items: center; gap: 6px;
+      border: none; border-radius: 10px; padding: 9px 15px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: var(--primary-light); color: var(--primary); border-color: #bfdbfe; }
     .btn-accent { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-    .btn-accent:hover { background: #fde68a; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #b91c1c; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 8px; }
 
-    /* LAYOUT */
     .app-layout {
       max-width: 1320px; width: 100%; margin: 22px auto; padding: 0 20px;
       display: grid; grid-template-columns: 1fr 290px; gap: 22px; flex: 1;
     }
     .main-content { min-width: 0; }
-
     .hero-card {
-      background: linear-gradient(120deg, #1d4ed8, #2563eb 55%, #38bdf8);
-      color: white; border-radius: 18px; padding: 28px; margin-bottom: 22px;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+      background: linear-gradient(120deg, #1d4ed8, #2563eb 55%, #38bdf8); color: #fff;
+      border-radius: 18px; padding: 28px; margin-bottom: 22px;
       display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
     }
     .hero-card h2 { font-size: 24px; margin-bottom: 8px; }
-    .hero-card p { opacity: 0.92; font-size: 15px; max-width: 560px; }
+    .hero-card p { opacity: 0.92; font-size: 15px; max-width: 580px; }
     .hero-stats { display: flex; gap: 14px; flex-wrap: wrap; }
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
-      padding: 10px 16px; border-radius: 12px; text-align: center; min-width: 96px;
-    }
+    .stat-pill { background: rgba(255,255,255,0.16); padding: 10px 16px; border-radius: 12px; text-align: center; min-width: 96px; }
     .stat-pill strong { display: block; font-size: 20px; }
     .stat-pill span { font-size: 12px; opacity: 0.9; }
 
-    .section-title {
-      font-size: 18px; margin-bottom: 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
-    }
+    .section-title { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
 
-    /* THEORY GRID */
-    .theory-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
-    }
-    .theory-item {
-      border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #f8fafc;
-    }
-    .theory-item h4 { font-size: 15px; color: var(--primary-dark); margin-bottom: 6px; }
-    .theory-item p { font-size: 13.5px; color: var(--text); }
-
-    /* SUBJECT GRID */
-    .subjects-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px;
-    }
+    .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
     .subject-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 6px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 6px;
     }
-    .subject-card:hover { transform: translateY(-3px); border-color: #93c5fd; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08); }
-    .subject-icon {
-      width: 40px; height: 40px; border-radius: 10px; background: var(--primary-light); color: var(--primary);
-      display: flex; align-items: center; justify-content: center; font-size: 20px;
-    }
-    .subject-card h3 { font-size: 15px; }
-    .subject-card p { font-size: 12.5px; color: var(--muted); }
+    .subject-card:hover { transform: translateY(-3px); border-color: #93c5fd; }
+    .subject-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; }
 
-    /* TABS */
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--muted);
-    }
+    .tab-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--muted); }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* QUIZ CARDS */
     .question-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #fafcff; }
     .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
@@ -151,118 +82,54 @@
     .badge-tf { background: #fef3c7; color: #92400e; }
     .badge-essay { background: #ede9fe; color: #5b21b6; }
     .badge-subject { background: #f1f5f9; color: #475569; }
+    .badge-bot { background: #dcfce7; color: #166534; }
     .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
     .options-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .option-label {
-      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-      border: 1px solid var(--border); border-radius: 10px; background: #fff; cursor: pointer; font-size: 14px;
-    }
-    .option-label:hover { border-color: #93c5fd; background: var(--primary-light); }
-    .option-label input { accent-color: var(--primary); width: 16px; height: 16px; }
-    textarea.essay-input {
-      width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-family: inherit; font-size: 14px; margin-bottom: 10px; resize: vertical;
-    }
-    .feedback-box {
-      margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
+    .option-label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; cursor: pointer; font-size: 14px; }
+    textarea.essay-input { width: 100%; min-height: 85px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; margin-bottom: 10px; }
+    .feedback-box { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .feedback-correct { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
     .feedback-wrong { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-    .explain-box {
-      margin-top: 8px; padding: 12px 14px; border-radius: 10px;
-      background: #fffbeb; border: 1px solid #fde68a; color: #78350f; font-size: 13.5px; line-height: 1.6;
-    }
+    .explain-box { margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #78350f; font-size: 13.5px; }
 
-    /* SIDEBAR */
     .sidebar { display: flex; flex-direction: column; gap: 18px; }
-    .sidebar-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
-    }
-    .sidebar-box h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: var(--primary-dark); }
+    .sidebar-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .sidebar-box h3 { font-size: 15px; margin-bottom: 12px; color: var(--primary-dark); }
     .subject-menu { display: flex; flex-direction: column; gap: 6px; }
-    .menu-item {
-      padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 500;
-      display: flex; align-items: center; justify-content: space-between; color: var(--text);
-    }
-    .menu-item:hover { background: var(--primary-light); color: var(--primary); }
+    .menu-item { padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; }
     .menu-item.active { background: var(--primary); color: #fff; }
-    .menu-count { font-size: 11.5px; padding: 2px 7px; border-radius: 999px; background: rgba(100, 116, 139, 0.12); }
-    .menu-item.active .menu-count { background: rgba(255, 255, 255, 0.25); color: #fff; }
+    .menu-count { font-size: 11.5px; padding: 2px 7px; border-radius: 999px; background: rgba(100,116,139,0.12); }
+    .menu-item.active .menu-count { background: rgba(255,255,255,0.25); color: #fff; }
 
-    /* MUSIC */
-    .music-upload {
-      display: block; width: 100%; padding: 10px; border: 1.5px dashed #93c5fd; border-radius: 10px;
-      background: var(--primary-light); color: var(--primary-dark); text-align: center; font-size: 13px; font-weight: 600;
-      cursor: pointer; margin-bottom: 10px;
-    }
+    .music-upload { display: block; width: 100%; padding: 10px; border: 1.5px dashed #93c5fd; border-radius: 10px; background: var(--primary-light); color: var(--primary-dark); text-align: center; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
     .music-upload input { display: none; }
     .track-name { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    audio { width: 100%; height: 36px; outline: none; }
+    audio { width: 100%; height: 36px; }
 
-    /* MODAL CÂU HỎI */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none;
-      align-items: center; justify-content: center; z-index: 999; padding: 16px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card); width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
-      border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-    }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
-      border-bottom: 1px solid var(--border); padding-bottom: 12px;
-    }
+    .modal { background: var(--card); width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 24px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-    .form-group label { font-size: 13px; font-weight: 600; color: var(--text); }
-    .form-group input, .form-group select, .form-group textarea {
-      padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-family: inherit; font-size: 14px;
-    }
-    .admin-list-item {
-      border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-    }
+    .form-group input, .form-group select, .form-group textarea { padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-family: inherit; font-size: 14px; }
+    .admin-list-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 
-    /* NHÓM QUẢN TRỊ CHUNG */
     #modal-dang-nhap, #panel-quan-tri, #cum-nut-goc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .btn-admin { padding: 8px 12px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .admin-layout {
-      display: flex; min-height: 430px; max-height: 82vh; background: #1e293b; color: #fff;
-      border-radius: 14px; overflow: hidden; width: 100%; max-width: 740px; box-shadow: 0 14px 36px rgba(0,0,0,0.55);
-    }
-    .admin-sidebar {
-      width: 200px; flex-shrink: 0; background: #0f172a; border-right: 1px solid #334155;
-      padding: 14px 10px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .admin-nav-btn {
-      text-align: left; background: transparent; color: #cbd5e1; border: 1px solid transparent;
-      border-radius: 8px; padding: 9px 10px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
+    .admin-layout { display: flex; min-height: 430px; max-height: 82vh; background: #1e293b; color: #fff; border-radius: 14px; overflow: hidden; width: 100%; max-width: 740px; }
+    .admin-sidebar { width: 200px; flex-shrink: 0; background: #0f172a; border-right: 1px solid #334155; padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .admin-nav-btn { text-align: left; background: transparent; color: #cbd5e1; border: none; border-radius: 8px; padding: 9px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .admin-nav-btn.active { background: #2563eb; color: #fff; }
     .admin-content { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     .admin-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
 
-    footer {
-      text-align: center; padding: 18px; color: var(--muted); font-size: 13px;
-      border-top: 1px solid var(--border); background: var(--card); margin-top: 30px;
-    }
-
-    @media (max-width: 900px) {
-      .app-layout { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .admin-layout { flex-direction: column; max-height: 88vh; }
-      .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid #334155; }
-      .admin-nav-btn { white-space: nowrap; }
-    }
+    footer { text-align: center; padding: 18px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); background: var(--card); margin-top: 30px; }
+    @media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .admin-layout { flex-direction: column; } .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; } }
   </style>
 </head>
 <body>
-
-  <!-- HEADER -->
   <header>
     <div class="brand" onclick="selectSubject('all')">
       <div class="logo-box">6</div>
@@ -273,57 +140,28 @@
     </div>
     <div class="header-actions">
       <button class="btn btn-outline" onclick="selectSubject('all')">🏠 Trang chủ</button>
-      <button class="btn btn-accent" onclick="openQuestionAdminModal()">📝 Quản lý đề</button>
+      <button id="btnManageExam" class="btn btn-accent" onclick="openQuestionAdminModal()">🔒 Quản lý đề (Admin)</button>
     </div>
   </header>
 
-  <!-- MAIN APP LAYOUT -->
   <div class="app-layout">
     <main class="main-content">
-      <!-- HERO BANNER -->
       <section class="hero-card">
         <div>
           <h2 id="heroTitle">Chào mừng đến với Học Đường Lớp 6!</h2>
-          <p id="heroDesc">Học đủ các môn lớp 6 với lý thuyết trọng tâm, bài tập Trắc nghiệm, Đúng/Sai và Tự luận. Làm sai có nút giải thích lỗi sai chi tiết.</p>
+          <p id="heroDesc">Hoàn thành 1 bài trong dưới 1 phút, Bot tự động sẽ sinh câu hỏi đúng công thức Toán hoặc Ngữ văn.</p>
         </div>
         <div class="hero-stats">
-          <div class="stat-pill">
-            <strong id="statSubjects">8</strong>
-            <span>Môn học</span>
-          </div>
-          <div class="stat-pill">
-            <strong id="statQuestions">0</strong>
-            <span>Câu hỏi</span>
-          </div>
+          <div class="stat-pill"><strong id="statSubjects">8</strong><span>Môn học</span></div>
+          <div class="stat-pill"><strong id="statQuestions">0</strong><span>Câu hỏi</span></div>
         </div>
       </section>
 
-      <!-- SUBJECT OVERVIEW GRID -->
       <section id="homeSubjectsSection">
-        <div class="section-title">
-          <span>📚 Tất cả môn học lớp 6</span>
-        </div>
+        <div class="section-title"><span>📚 Tất cả môn học lớp 6</span></div>
         <div class="subjects-grid" id="subjectsGrid"></div>
       </section>
 
-      <!-- THEORY SECTION -->
-      <section class="card" id="theorySection">
-        <div class="section-title">
-          <span>📖 Lý thuyết trọng tâm các môn</span>
-          <div class="tabs" id="theoryTabs">
-            <button class="tab-btn active" data-subject="all" onclick="renderTheory('all')">Tất cả</button>
-            <button class="tab-btn" data-subject="toan" onclick="renderTheory('toan')">Toán</button>
-            <button class="tab-btn" data-subject="van" onclick="renderTheory('van')">Ngữ văn</button>
-            <button class="tab-btn" data-subject="anh" onclick="renderTheory('anh')">Tiếng Anh</button>
-            <button class="tab-btn" data-subject="khtn" onclick="renderTheory('khtn')">KHTN</button>
-            <button class="tab-btn" data-subject="lsdl" onclick="renderTheory('lsdl')">Sử &amp; Địa</button>
-            <button class="tab-btn" data-subject="gdcd" onclick="renderTheory('gdcd')">GDCD</button>
-          </div>
-        </div>
-        <div id="theoryContent" class="theory-grid"></div>
-      </section>
-
-      <!-- EXERCISES SECTION -->
       <section class="card">
         <div class="section-title">
           <span id="exerciseTitle">📝 Luyện tập tổng hợp</span>
@@ -334,62 +172,42 @@
             <button class="tab-btn" data-type="essay" onclick="setFilterType('essay')">Tự luận</button>
           </div>
         </div>
+        <div id="botBanner" style="display:none; margin-bottom:12px; padding:10px 14px; border-radius:10px; background:#ecfdf5; border:1px solid #86efac; color:#166534; font-size:13.5px; font-weight:600;"></div>
         <div id="questionsContainer"></div>
       </section>
     </main>
 
-    <!-- RIGHT SIDEBAR -->
     <aside class="sidebar">
       <div class="sidebar-box">
         <h3>📖 Mục học tập (Lớp 6)</h3>
         <div class="subject-menu" id="sidebarMenu"></div>
       </div>
-
       <div class="sidebar-box">
         <h3>🎵 Nhạc học tập</h3>
-        <label class="music-upload">
-          📁 Chọn file nhạc từ máy (.mp3, .wav)
-          <input type="file" id="musicFileInput" accept="audio/*" />
-        </label>
+        <label class="music-upload">📁 Chọn file nhạc (.mp3, .wav)<input type="file" id="musicFileInput" accept="audio/*" /></label>
         <div class="track-name" id="trackName">Chưa chọn file nhạc nào</div>
         <audio id="audioPlayer" controls></audio>
       </div>
     </aside>
   </div>
 
-  <!-- MODAL QUẢN LÝ CÂU HỎI / MÔN HỌC -->
+  <!-- MODAL QUẢN LÝ ĐỀ (CHỈ QUẢN TRỊ VIÊN / CHỦ SỞ HỮU) -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>📝 Quản lý Câu hỏi &amp; Môn học</h2>
+        <h2>📝 Quản lý Câu hỏi &amp; Môn học (Chỉ Admin)</h2>
         <button class="btn btn-outline btn-sm" onclick="closeQuestionAdminModal()">✖ Đóng</button>
       </div>
-
-      <div id="adminLoginBox">
-        <p style="font-size:14px; color:var(--muted); margin-bottom:12px;">
-          Nhập mật khẩu quản trị đề (mặc định: <strong>admin123</strong>) hoặc mật khẩu Chủ sở hữu (<strong>Giabao5089</strong>).
-        </p>
-        <div style="display:flex; gap:10px; max-width:360px;">
-          <input type="password" id="adminPasswordInput" placeholder="Nhập mật khẩu..." style="flex:1; padding:9px 12px; border:1px solid var(--border); border-radius:9px;" />
-          <button class="btn btn-primary" onclick="loginQuestionAdmin()">Đăng nhập</button>
-        </div>
-        <p id="loginError" style="color:var(--danger); font-size:13px; margin-top:8px; display:none;">Mật khẩu không đúng!</p>
-      </div>
-
-      <div id="adminPanelBox" style="display:none;">
+      <div id="adminPanelBox">
         <div class="tabs">
           <button class="tab-btn active" onclick="switchAdminTab('addQ', this)">➕ Thêm / Sửa câu hỏi</button>
           <button class="tab-btn" onclick="switchAdminTab('manageQ', this)">🛠 Quản lý câu hỏi</button>
           <button class="tab-btn" onclick="switchAdminTab('addSub', this)">📚 Thêm môn học</button>
         </div>
-
         <div id="adminTabAddQ">
           <input type="hidden" id="editQId" />
           <div class="form-grid">
-            <div class="form-group">
-              <label>Môn học</label>
-              <select id="qSubject"></select>
-            </div>
+            <div class="form-group"><label>Môn học</label><select id="qSubject"></select></div>
             <div class="form-group">
               <label>Dạng bài tập</label>
               <select id="qType" onchange="toggleAdminQTypeFields()">
@@ -399,88 +217,52 @@
               </select>
             </div>
           </div>
-
-          <div class="form-group">
-            <label>Nội dung câu hỏi</label>
-            <textarea id="qText" rows="2" placeholder="Nhập đề bài tại đây..."></textarea>
-          </div>
-
+          <div class="form-group"><label>Nội dung câu hỏi</label><textarea id="qText" rows="2"></textarea></div>
           <div id="mcqFields">
             <div class="form-grid">
-              <div class="form-group"><label>Đáp án A</label><input id="opt0" placeholder="Nội dung A" /></div>
-              <div class="form-group"><label>Đáp án B</label><input id="opt1" placeholder="Nội dung B" /></div>
-              <div class="form-group"><label>Đáp án C</label><input id="opt2" placeholder="Nội dung C" /></div>
-              <div class="form-group"><label>Đáp án D</label><input id="opt3" placeholder="Nội dung D" /></div>
+              <div class="form-group"><label>Đáp án A</label><input id="opt0" /></div>
+              <div class="form-group"><label>Đáp án B</label><input id="opt1" /></div>
+              <div class="form-group"><label>Đáp án C</label><input id="opt2" /></div>
+              <div class="form-group"><label>Đáp án D</label><input id="opt3" /></div>
             </div>
             <div class="form-group">
               <label>Đáp án đúng</label>
-              <select id="mcqCorrect">
-                <option value="0">A</option>
-                <option value="1">B</option>
-                <option value="2">C</option>
-                <option value="3">D</option>
-              </select>
+              <select id="mcqCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
             </div>
           </div>
-
           <div id="tfFields" style="display:none;">
-            <div class="form-group">
-              <label>Đáp án đúng</label>
-              <select id="tfCorrect">
-                <option value="true">Đúng</option>
-                <option value="false">Sai</option>
-              </select>
-            </div>
+            <div class="form-group"><label>Đáp án đúng</label><select id="tfCorrect"><option value="true">Đúng</option><option value="false">Sai</option></select></div>
           </div>
-
-          <div class="form-group">
-            <label>Giải thích lỗi sai / Gợi ý đáp án tự luận</label>
-            <textarea id="qExplain" rows="3" placeholder="Viết lời giải thích chi tiết..."></textarea>
-          </div>
-
+          <div class="form-group"><label>Giải thích lỗi sai</label><textarea id="qExplain" rows="3"></textarea></div>
           <div style="display:flex; gap:10px;">
             <button class="btn btn-success" onclick="saveQuestion()">💾 Lưu câu hỏi</button>
-            <button class="btn btn-outline" onclick="resetAdminForm()">↺ Làm mới form</button>
+            <button class="btn btn-outline" onclick="resetAdminForm()">↺ Làm mới</button>
           </div>
         </div>
-
-        <div id="adminTabManageQ" style="display:none;">
-          <div id="adminQuestionsList"></div>
-        </div>
-
+        <div id="adminTabManageQ" style="display:none;"><div id="adminQuestionsList"></div></div>
         <div id="adminTabAddSub" style="display:none;">
           <div class="form-grid">
-            <div class="form-group">
-              <label>Tên môn học mới</label>
-              <input id="newSubName" placeholder="Ví dụ: Âm nhạc / Mỹ thuật" />
-            </div>
-            <div class="form-group">
-              <label>Biểu tượng (Emoji)</label>
-              <input id="newSubIcon" placeholder="Ví dụ: 🎨" value="📘" />
-            </div>
+            <div class="form-group"><label>Tên môn học mới</label><input id="newSubName" /></div>
+            <div class="form-group"><label>Emoji</label><input id="newSubIcon" value="📘" /></div>
           </div>
-          <div class="form-group">
-            <label>Mô tả ngắn</label>
-            <input id="newSubDesc" placeholder="Mô tả môn học lớp 6" />
-          </div>
+          <div class="form-group"><label>Mô tả</label><input id="newSubDesc" /></div>
           <button class="btn btn-primary" onclick="addSubject()">➕ Thêm môn học</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2 NÚT NỔI GÓC DƯỚI PHẢI: QUẢN TRỊ & CHỦ SỞ HỮU -->
+  <!-- 2 NÚT GÓC DƯỚI PHẢI -->
   <div id="cum-nut-goc" style="position:fixed; right:16px; bottom:16px; z-index:990; display:flex; gap:8px;">
-    <button id="nut-quan-tri" onclick="moDangNhapNhom('admin')" style="background:#1e293b; color:#fff; border:1px solid #334155; border-radius:999px; padding:10px 14px; font-size:13px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,0.3); cursor:pointer;">🛡️ Quản trị</button>
-    <button id="nut-chu-so-huu" onclick="moDangNhapNhom('owner')" style="background:#b45309; color:#fff; border:1px solid #f59e0b; border-radius:999px; padding:10px 14px; font-size:13px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,0.3); cursor:pointer;">👑 Chủ sở hữu</button>
+    <button id="nut-quan-tri" onclick="moDangNhapNhom('admin')" style="background:#1e293b; color:#fff; border:1px solid #334155; border-radius:999px; padding:10px 14px; font-size:13px; font-weight:600; cursor:pointer;">🛡️ Quản trị</button>
+    <button id="nut-chu-so-huu" onclick="moDangNhapNhom('owner')" style="background:#b45309; color:#fff; border:1px solid #f59e0b; border-radius:999px; padding:10px 14px; font-size:13px; font-weight:600; cursor:pointer;">👑 Chủ sở hữu</button>
   </div>
 
-  <!-- MODAL ĐĂNG NHẬP NHÓM -->
   <div id="modal-dang-nhap" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); color:#fff; align-items:center; justify-content:center; z-index:1005; padding:16px;">
     <div style="background:#1e293b; padding:22px; border-radius:14px; width:100%; max-width:350px; text-align:center;">
       <h3 id="tieu-de-dang-nhap" style="margin:0 0 6px; font-size:18px;">Đăng nhập</h3>
       <p id="mo-ta-dang-nhap" style="margin:0 0 14px; font-size:13px; color:#94a3b8;"></p>
-      <input id="o-mat-khau-nhom" type="password" placeholder="Nhập mật khẩu..." style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:15px; margin-bottom:12px;" />
+      <input id="o-mat-khau-nhom" type="password" placeholder="Nhập mật khẩu..." style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:15px; margin-bottom:12px;" />
       <div style="display:flex; gap:8px;">
         <button class="btn-admin" onclick="dongDangNhapNhom()" style="flex:1; background:#334155; color:#fff;">Đóng</button>
         <button class="btn-admin" onclick="xacNhanDangNhapNhom()" style="flex:1; background:#2563eb; color:#fff;">Xác nhận</button>
@@ -489,7 +271,6 @@
     </div>
   </div>
 
-  <!-- BẢNG QUẢN TRỊ NHÓM CHUNG -->
   <div id="panel-quan-tri" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.78); z-index:1002; align-items:center; justify-content:center; padding:12px;">
     <div class="admin-layout">
       <div class="admin-sidebar">
@@ -527,20 +308,23 @@
           </div>
           <div id="danh-sach-thanh-vien" style="display:flex; flex-direction:column; gap:8px;"></div>
           <div class="admin-box" style="margin-top:14px;">
-            <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🛠️ Chỉnh sửa nội dung trang chủ</div>
-            <button id="nut-sua-trang" class="btn-admin" onclick="batTatSuaTrangNhom()" style="background:#0284c7; color:#fff;">Bật sửa chữ khu học tập</button>
+            <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🤖 Bot Toán / Ngữ văn &amp; Quyền sửa trang</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="nut-bot-auto" class="btn-admin" onclick="toggleBotAuto()" style="background:#16a34a; color:#fff;">Bot tự động: BẬT</button>
+              <button class="btn-admin" onclick="botSinhCauHoiNgay('toan')" style="background:#2563eb; color:#fff;">+ Bot Toán</button>
+              <button class="btn-admin" onclick="botSinhCauHoiNgay('van')" style="background:#7c3aed; color:#fff;">+ Bot Ngữ văn</button>
+              <button id="nut-sua-trang" class="btn-admin" onclick="batTatSuaTrangNhom()" style="background:#0284c7; color:#fff;">Bật sửa chữ đề</button>
+            </div>
           </div>
         </div>
-
         <div id="view-tro-chuyen" style="display:none;">
           <h3 style="margin:0 0 10px; font-size:17px;">Trò chuyện Nhóm Quản Trị</h3>
           <div id="khung-chat" class="admin-box" style="height:270px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
           <div style="display:flex; gap:6px;">
-            <input id="o-nhap-chat" type="text" placeholder="Nhập tin nhắn cho nhóm..." style="flex:1; padding:9px 11px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:13px;" />
+            <input id="o-nhap-chat" type="text" placeholder="Nhập tin nhắn..." style="flex:1; padding:9px 11px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:13px;" />
             <button class="btn-admin" onclick="guiTinNhan()" style="background:#2563eb; color:#fff;">Gửi</button>
           </div>
         </div>
-
         <div id="view-lich-su" style="display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h3 style="margin:0; font-size:17px;">Lịch sử quản lý</h3>
@@ -548,7 +332,6 @@
           </div>
           <div id="danh-sach-lich-su" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
-
         <div id="view-bao-cao" style="display:none;">
           <h3 style="margin:0 0 10px; font-size:17px;">Báo cáo tình hình</h3>
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-bottom:12px;">
@@ -562,57 +345,137 @@
     </div>
   </div>
 
-  <footer>
-    © 2026 Học Đường Lớp 6 — Dữ liệu câu hỏi và môn học được lưu tự động trên trình duyệt của bạn.
-  </footer>
+  <footer>© 2026 Học Đường Lớp 6 — Chỉ Quản trị viên / Chủ sở hữu mới có quyền quản lý đề.</footer>
 
   <script>
     const defaultSubjects = [
-      { id: "toan", name: "Toán học", icon: "📐", desc: "Số tự nhiên, số nguyên, phân số & hình học trực quan." },
-      { id: "van", name: "Ngữ văn", icon: "📖", desc: "Đọc hiểu văn bản, tiếng Việt và tập làm văn lớp 6." },
+      { id: "toan", name: "Toán học", icon: "📐", desc: "Lũy thừa, thứ tự phép tính, ƯCLN & phương trình." },
+      { id: "van", name: "Ngữ văn", icon: "📖", desc: "Biện pháp tu từ, từ loại & cấu trúc câu lớp 6." },
       { id: "anh", name: "Tiếng Anh", icon: "🌐", desc: "Từ vựng, ngữ pháp cơ bản và kỹ năng đọc hiểu." },
       { id: "khtn", name: "Khoa học tự nhiên", icon: "🔬", desc: "Vật lí, Hóa học và Sinh học cơ bản lớp 6." },
       { id: "lsdl", name: "Lịch sử & Địa lí", icon: "🌍", desc: "Lịch sử thế giới cổ đại, Trái Đất và bản đồ." },
       { id: "tinhoc", name: "Tin học", icon: "💻", desc: "Thông tin, mạng máy tính và tư duy thuật toán." },
-      { id: "congnghe", name: "Công nghệ", icon: "🛠️", desc: "Nhà ở, bảo quản thực phẩm và đồ dùng trong gia đình." },
+      { id: "congnghe", name: "Công nghệ", icon: "🛠️", desc: "Nhà ở, bảo quản thực phẩm và đồ dùng gia đình." },
       { id: "gdcd", name: "Giáo dục công dân", icon: "⚖️", desc: "Đạo đức, kỹ năng sống và quyền trẻ em." }
     ];
 
     const defaultQuestions = [
-      { id: "q1", subjectId: "toan", type: "mcq", text: "Kết quả của phép tính 2³ + 5 × 2 là bao nhiêu?", options: ["18", "26", "16", "20"], correct: 0, explain: "2³ = 8, 5 × 2 = 10, tổng bằng 18." },
+      { id: "q1", subjectId: "toan", type: "mcq", text: "Công thức a^n + b × c với a=2, n=3, b=5, c=2 bằng bao nhiêu?", options: ["18", "26", "16", "20"], correct: 0, explain: "2^3 + 5×2 = 8 + 10 = 18." },
       { id: "q2", subjectId: "toan", type: "tf", text: "Số 0 là số nguyên dương nhỏ nhất.", correct: "false", explain: "Sai! Số nguyên dương nhỏ nhất là 1." },
-      { id: "q3", subjectId: "van", type: "mcq", text: "Biện pháp tu từ nào trong câu: 'Mặt trời xuống biển như hòn lửa'?", options: ["So sánh", "Nhân hóa", "Ẩn dụ", "Hoán dụ"], correct: 0, explain: "Có từ 'như' đối chiếu hai hình ảnh nên là So sánh." },
-      { id: "q4", subjectId: "van", type: "essay", text: "Nêu cảm nhận của em về tình bạn đẹp ở lớp 6.", explain: "Gợi ý: Tình bạn đẹp giúp chia sẻ, động viên nhau học tập và hòa nhập." },
-      { id: "q5", subjectId: "anh", type: "mcq", text: "She ____ to school by bike every day.", options: ["go", "goes", "going", "went"], correct: 1, explain: "Thì hiện tại đơn với chủ ngữ 'She' dùng 'goes'." },
-      { id: "q6", subjectId: "khtn", type: "tf", text: "Đơn vị đo chiều dài hợp pháp trong hệ SI là mét (m).", correct: "true", explain: "Đúng! Đơn vị chuẩn SI của chiều dài là mét (m)." },
-      { id: "q7", subjectId: "lsdl", type: "mcq", text: "Trái Đất quay quanh Mặt Trời theo hướng nào?", options: ["Từ Đông sang Tây", "Từ Tây sang Đông", "Từ Bắc xuống Nam", "Từ Nam lên Bắc"], correct: 1, explain: "Từ Tây sang Đông." },
-      { id: "q8", subjectId: "tinhoc", type: "mcq", text: "Đơn vị nhỏ nhất đo dung lượng thông tin trong máy tính?", options: ["Byte", "Bit", "Kilobyte (KB)", "Megabyte (MB)"], correct: 1, explain: "Bit là đơn vị nhỏ nhất; 1 Byte = 8 Bit." },
-      { id: "q9", subjectId: "congnghe", type: "tf", text: "Nên để trực tiếp thức ăn còn nóng vào tủ lạnh ngay.", correct: "false", explain: "Sai! Làm tăng nhiệt độ tủ và dễ hỏng thực phẩm." },
-      { id: "q10", subjectId: "gdcd", type: "essay", text: "Vì sao cần giữ gìn truyền thống gia đình, dòng họ?", explain: "Gợi ý: Tạo điểm tựa đạo đức và niềm tự hào cho mỗi người." }
+      { id: "q3", subjectId: "toan", type: "mcq", text: "ƯCLN(12, 18) bằng bao nhiêu?", options: ["3", "6", "9", "12"], correct: 1, explain: "12 = 2²×3, 18 = 2×3² => ƯCLN = 6." },
+      { id: "q4", subjectId: "van", type: "mcq", text: "Câu 'Mặt trời xuống biển như hòn lửa' dùng công thức tu từ nào?", options: ["So sánh", "Nhân hóa", "Ẩn dụ", "Hoán dụ"], correct: 0, explain: "A như B => So sánh." },
+      { id: "q5", subjectId: "van", type: "essay", text: "Viết 2 câu nêu cảm nhận về tình bạn ở lớp 6 theo cấu trúc Chủ ngữ + Vị ngữ.", explain: "Đảm bảo đủ 2 vế rõ ràng, đúng chính tả." },
+      { id: "q6", subjectId: "anh", type: "mcq", text: "She ____ to school by bike every day.", options: ["go", "goes", "going", "went"], correct: 1, explain: "Hiện tại đơn với 'She' dùng 'goes'." },
+      { id: "q7", subjectId: "anh", type: "tf", text: "Plural of 'child' is 'childs'.", correct: "false", explain: "Sai! Dạng số nhiều đúng là 'children'." },
+      { id: "q8", subjectId: "khtn", type: "tf", text: "Đơn vị đo chiều dài hợp pháp trong hệ SI là mét (m).", correct: "true", explain: "Đúng!" },
+      { id: "q9", subjectId: "khtn", type: "mcq", text: "Nước ở thể rắn thường gọi là gì?", options: ["Hơi nước", "Nước đá", "Sương mù", "Khí oxygen"], correct: 1, explain: "Thể rắn của nước là nước đá." },
+      { id: "q10", subjectId: "lsdl", type: "mcq", text: "Trái Đất quay quanh Mặt Trời theo hướng nào?", options: ["Đông sang Tây", "Tây sang Đông", "Bắc xuống Nam", "Nam lên Bắc"], correct: 1, explain: "Từ Tây sang Đông." },
+      { id: "q11", subjectId: "tinhoc", type: "mcq", text: "Đơn vị nhỏ nhất đo dung lượng thông tin?", options: ["Byte", "Bit", "KB", "MB"], correct: 1, explain: "1 Byte = 8 Bit." },
+      { id: "q12", subjectId: "congnghe", type: "tf", text: "Nên để thức ăn còn nóng vào tủ lạnh ngay.", correct: "false", explain: "Sai!" },
+      { id: "q13", subjectId: "gdcd", type: "essay", text: "Nêu 1 hành động giữ gìn truyền thống gia đình.", explain: "Lắng nghe, phụ giúp việc nhà, tôn trọng ông bà cha mẹ." },
+      { id: "q14", subjectId: "gdcd", type: "tf", text: "Tôn trọng lẽ phải là biết bảo vệ điều đúng.", correct: "true", explain: "Đúng!" }
     ];
 
-    const THEORY_L6 = [
-      { key: "toan", name: "Toán học", note: "Tập hợp, số tự nhiên, thứ tự phép tính, phân số, số thập phân và hình học trực quan." },
-      { key: "van", name: "Ngữ văn", note: "Truyện truyền thuyết/cổ tích, thơ, ký; từ đơn - từ phức, so sánh, nhân hóa, ẩn dụ." },
-      { key: "anh", name: "Tiếng Anh", note: "Thì hiện tại đơn/tiếp diễn, giới từ chỉ nơi chốn, từ vựng trường học và sinh hoạt." },
-      { key: "khtn", name: "Khoa học tự nhiên", note: "Phép đo, các thể của chất, không khí - oxygen, tế bào và lực cơ học." },
-      { key: "lsdl", name: "Lịch sử & Địa lí", note: "Văn minh cổ đại; bản đồ, kinh vĩ tuyến, thời tiết - khí hậu và dân cư." },
-      { key: "gdcd", name: "GDCD", note: "Tự hào truyền thống gia đình, yêu thương con người, siêng năng, kiên trì, tôn trọng lẽ phải." }
-    ];
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+    function taoCauToanCongThuc() {
+      const mode = Math.floor(Math.random() * 3);
+      if (mode === 0) {
+        const a = 2 + Math.floor(Math.random() * 3); // 2..4
+        const n = 2 + Math.floor(Math.random() * 2); // 2..3
+        const b = 2 + Math.floor(Math.random() * 5);
+        const c = 2 + Math.floor(Math.random() * 4);
+        const ans = Math.pow(a, n) + b * c;
+        const opts = [ans, ans + 4, Math.max(1, ans - 3), ans + b];
+        return {
+          subjectId: "toan", type: "mcq",
+          text: `[Công thức Toán: a^n + b×c] Tính với a=${a}, n=${n}, b=${b}, c=${c}.`,
+          options: opts.map(String), correct: 0,
+          explain: `${a}^${n} + ${b}×${c} = ${Math.pow(a, n)} + ${b * c} = ${ans}.`
+        };
+      }
+      if (mode === 1) {
+        const x = 5 + Math.floor(Math.random() * 20);
+        const k = 3 + Math.floor(Math.random() * 15);
+        const tong = x + k;
+        return {
+          subjectId: "toan", type: "mcq",
+          text: `[Công thức Toán: x + k = T => x = T - k] Tìm x biết x + ${k} = ${tong}.`,
+          options: [String(x), String(tong + k), String(k), String(x + 2)], correct: 0,
+          explain: `x = ${tong} - ${k} = ${x}.`
+        };
+      }
+      const m = 6 * (1 + Math.floor(Math.random() * 4));
+      const n = 6 * (1 + Math.floor(Math.random() * 5));
+      const u = gcd(m, n);
+      return {
+        subjectId: "toan", type: "mcq",
+        text: `[Công thức Toán: ƯCLN(a, b)] Tìm ƯCLN(${m}, ${n}).`,
+        options: [String(u), String(u * 2), "1", String(Math.min(m, n))], correct: 0,
+        explain: `Áp dụng thuật toán chia dư: ƯCLN(${m}, ${n}) = ${u}.`
+      };
+    }
+
+    function taoCauVanCongThuc() {
+      const mau = [
+        {
+          type: "mcq",
+          text: "[Công thức Ngữ văn: A như B] Câu 'Tiếng suối trong như tiếng hát xa' thuộc biện pháp nào?",
+          options: ["So sánh", "Điệp ngữ", "Hoán dụ", "Nói quá"], correct: 0,
+          explain: "Có từ so sánh 'như' liên kết vế A và vế B."
+        },
+        {
+          type: "tf",
+          text: "[Công thức Ngữ văn: Từ láy] 'Long lanh, lung linh, lấp lánh' đều là từ láy.",
+          correct: "true",
+          explain: "Đúng! Các từ có sự lặp âm đầu/vần theo quy tắc từ láy."
+        },
+        {
+          type: "mcq",
+          text: "[Công thức Ngữ văn: Nhân hóa] Câu nào dưới đây dùng từ gọi/tả vật như người?",
+          options: ["Gió thì thầm kể chuyện", "Mây trôi ngang đồi", "Nắng chiếu rực rỡ", "Lá rụng đầy sân"], correct: 0,
+          explain: "Gió 'thì thầm kể chuyện' là công thức nhân hóa bằng hành động của người."
+        }
+      ];
+      const chon = mau[Math.floor(Math.random() * mau.length)];
+      return Object.assign({ subjectId: "van" }, chon);
+    }
+
+    const MAT_KHAU_CHU_SO_HUU = "Giabao5089";
+    const KEY_TV = "hd6_thanh_vien_v1", KEY_LS = "hd6_lich_su_v1", KEY_CHAT = "hd6_chat_v1", KEY_BOT = "hd6_bot_on_v1";
 
     let subjects = JSON.parse(localStorage.getItem("hd6_subjects")) || defaultSubjects;
     let questions = JSON.parse(localStorage.getItem("hd6_questions")) || defaultQuestions;
-    let currentSubject = "all";
-    let currentType = "all";
-    let isQuestionAdminLoggedIn = false;
-
-    const MAT_KHAU_CHU_SO_HUU = "Giabao5089";
-    const KEY_TV = "hd6_thanh_vien_v1", KEY_LS = "hd6_lich_su_v1", KEY_CHAT = "hd6_chat_v1";
+    if (questions.length < 10) {
+      defaultQuestions.forEach(q => { if (!questions.some(x => x.id === q.id)) questions.push(q); });
+    }
+    let botEnabled = localStorage.getItem(KEY_BOT) !== "false";
+    let currentSubject = "all", currentType = "all";
     let cheDoMoNhom = "admin", nguoiDangNhapNhom = null, dangSuaHocTap = false;
+    let questionStartTimes = {};
+
+    function docJson(k, d) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+    function ghiJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function thoiGianHienTai() { return new Date().toLocaleString("vi-VN"); }
+    function laChuSoHuu() { return nguoiDangNhapNhom && nguoiDangNhapNhom.vaiTro === "Chủ Sở Hữu"; }
+    function laQuanTriHopLe() { return Boolean(nguoiDangNhapNhom); }
+
+    function ghiLichSu(nd) {
+      const ds = docJson(KEY_LS, []);
+      const ng = nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Bot Toán/Văn";
+      ds.unshift({ thoiGian: thoiGianHienTai(), nguoi: ng, noiDung: nd });
+      ghiJson(KEY_LS, ds.slice(0, 120));
+    }
 
     function saveData() {
       localStorage.setItem("hd6_subjects", JSON.stringify(subjects));
       localStorage.setItem("hd6_questions", JSON.stringify(questions));
+    }
+
+    function capNhatNutQuanLyDe() {
+      const btn = document.getElementById("btnManageExam");
+      btn.textContent = laQuanTriHopLe() ? "📝 Quản lý đề" : "🔒 Quản lý đề (Admin)";
+      btn.className = laQuanTriHopLe() ? "btn btn-primary" : "btn btn-accent";
     }
 
     function renderStats() {
@@ -621,66 +484,36 @@
     }
 
     function renderSubjectsGrid() {
-      const grid = document.getElementById("subjectsGrid");
-      grid.innerHTML = subjects.map(s => {
+      document.getElementById("subjectsGrid").innerHTML = subjects.map(s => {
         const count = questions.filter(q => q.subjectId === s.id).length;
-        return `<div class="subject-card" onclick="selectSubject('${s.id}')">
-          <div class="subject-icon">${s.icon}</div>
-          <h3>${s.name}</h3>
-          <p>${s.desc}</p>
-          <span style="font-size:12px; color:var(--primary); font-weight:600; margin-top:4px;">${count} bài tập →</span>
-        </div>`;
+        return `<div class="subject-card" onclick="selectSubject('${s.id}')"><div class="subject-icon">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><span style="font-size:12px; color:var(--primary); font-weight:600;">${count} bài tập →</span></div>`;
       }).join("");
     }
 
     function renderSidebar() {
-      const menu = document.getElementById("sidebarMenu");
-      let html = `<div class="menu-item ${currentSubject === 'all' ? 'active' : ''}" onclick="selectSubject('all')">
-        <span>🏠 Tất cả môn học</span><span class="menu-count">${questions.length}</span>
-      </div>`;
+      let html = `<div class="menu-item ${currentSubject === 'all' ? 'active' : ''}" onclick="selectSubject('all')"><span>🏠 Tất cả môn học</span><span class="menu-count">${questions.length}</span></div>`;
       subjects.forEach(s => {
         const count = questions.filter(q => q.subjectId === s.id).length;
-        html += `<div class="menu-item ${currentSubject === s.id ? 'active' : ''}" onclick="selectSubject('${s.id}')">
-          <span>${s.icon} ${s.name}</span><span class="menu-count">${count}</span>
-        </div>`;
+        html += `<div class="menu-item ${currentSubject === s.id ? 'active' : ''}" onclick="selectSubject('${s.id}')"><span>${s.icon} ${s.name}</span><span class="menu-count">${count}</span></div>`;
       });
-      menu.innerHTML = html;
-    }
-
-    function renderTheory(subjectKey = "all") {
-      const box = document.getElementById("theoryContent");
-      if (!box) return;
-      document.querySelectorAll("#theoryTabs .tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.subject === subjectKey);
-      });
-      const list = subjectKey === "all" ? THEORY_L6 : THEORY_L6.filter(x => x.key === subjectKey);
-      box.innerHTML = list.map(item => `<article class="theory-item"><h4>${item.name}</h4><p>${item.note}</p></article>`).join("");
+      document.getElementById("sidebarMenu").innerHTML = html;
     }
 
     function selectSubject(subId) {
       currentSubject = subId;
       const homeSection = document.getElementById("homeSubjectsSection");
-      const heroTitle = document.getElementById("heroTitle");
-      const heroDesc = document.getElementById("heroDesc");
-      const exTitle = document.getElementById("exerciseTitle");
-
       if (subId === "all") {
         homeSection.style.display = "block";
-        heroTitle.textContent = "Chào mừng đến với Học Đường Lớp 6!";
-        heroDesc.textContent = "Học đủ các môn lớp 6 với lý thuyết trọng tâm, bài tập Trắc nghiệm, Đúng/Sai và Tự luận. Làm sai có nút giải thích lỗi sai chi tiết.";
-        exTitle.textContent = "📝 Luyện tập tổng hợp";
-        renderTheory("all");
+        document.getElementById("heroTitle").textContent = "Chào mừng đến với Học Đường Lớp 6!";
+        document.getElementById("exerciseTitle").textContent = "📝 Luyện tập tổng hợp";
       } else {
         const s = subjects.find(x => x.id === subId);
         homeSection.style.display = "none";
-        heroTitle.textContent = `${s.icon} Môn ${s.name} (Lớp 6)`;
-        heroDesc.textContent = s.desc;
-        exTitle.textContent = `📝 Bài tập môn ${s.name}`;
-        renderTheory(THEORY_L6.some(t => t.key === subId) ? subId : "all");
+        document.getElementById("heroTitle").textContent = `${s.icon} Môn ${s.name} (Lớp 6)`;
+        document.getElementById("exerciseTitle").textContent = `📝 Bài tập môn ${s.name}`;
       }
       renderSidebar();
       renderQuestions();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function setFilterType(type) {
@@ -692,33 +525,54 @@
     function renderQuestions() {
       const container = document.getElementById("questionsContainer");
       const filtered = questions.filter(q => (currentSubject === "all" || q.subjectId === currentSubject) && (currentType === "all" || q.type === currentType));
-      if (!filtered.length) {
-        container.innerHTML = `<p style="color:var(--muted); text-align:center; padding:24px;">Chưa có câu hỏi nào cho mục này.</p>`;
-        return;
-      }
+      const now = Date.now();
+      filtered.forEach(q => { if (!questionStartTimes[q.id]) questionStartTimes[q.id] = now; });
+
       container.innerHTML = filtered.map((q, idx) => {
         const sub = subjects.find(s => s.id === q.subjectId);
         const typeBadge = q.type === "mcq" ? `<span class="badge badge-mcq">Trắc nghiệm</span>` : q.type === "tf" ? `<span class="badge badge-tf">Đúng / Sai</span>` : `<span class="badge badge-essay">Tự luận</span>`;
+        const botBadge = q.byBot ? `<span class="badge badge-bot">🤖 Bot Toán/Văn</span>` : "";
         let bodyHtml = "";
         if (q.type === "mcq") {
           bodyHtml = `<div class="options-list">${q.options.map((opt, i) => `<label class="option-label"><input type="radio" name="ans_${q.id}" value="${i}" /><span><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</span></label>`).join("")}</div><button class="btn btn-primary btn-sm" onclick="checkMCQ('${q.id}', ${q.correct})">✅ Kiểm tra đáp án</button>`;
         } else if (q.type === "tf") {
           bodyHtml = `<div class="options-list"><label class="option-label"><input type="radio" name="ans_${q.id}" value="true" /><span><strong>Đúng</strong></span></label><label class="option-label"><input type="radio" name="ans_${q.id}" value="false" /><span><strong>Sai</strong></span></label></div><button class="btn btn-primary btn-sm" onclick="checkTF('${q.id}', '${q.correct}')">✅ Kiểm tra đáp án</button>`;
         } else {
-          bodyHtml = `<textarea class="essay-input" id="essay_${q.id}" placeholder="Nhập bài làm tự luận..."></textarea><button class="btn btn-primary btn-sm" onclick="toggleExplain('${q.id}')">💡 Xem gợi ý đáp án &amp; giải thích</button>`;
+          bodyHtml = `<textarea class="essay-input" id="essay_${q.id}" placeholder="Nhập bài làm tự luận..."></textarea><button class="btn btn-primary btn-sm" onclick="completeEssay('${q.id}')">💡 Nộp bài &amp; xem gợi ý</button>`;
         }
-        return `<div class="question-card"><div class="q-header"><div style="display:flex; gap:6px; align-items:center;"><strong>Câu ${idx + 1}</strong>${typeBadge}<span class="badge badge-subject">${sub ? sub.name : "Khác"}</span></div></div><div class="q-text">${q.text}</div>${bodyHtml}<div id="feedback_${q.id}"></div><div id="explain_${q.id}" class="explain-box" style="display:none;"><strong>📖 Giải thích chi tiết:</strong><br/>${q.explain || "Chưa có giải thích."}</div></div>`;
+        return `<div class="question-card"><div class="q-header"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><strong>Câu ${idx + 1}</strong>${typeBadge}${botBadge}<span class="badge badge-subject">${sub ? sub.name : "Khác"}</span></div></div><div class="q-text">${q.text}</div>${bodyHtml}<div id="feedback_${q.id}"></div><div id="explain_${q.id}" class="explain-box" style="display:none;"><strong>📖 Giải thích:</strong><br/>${q.explain || "Chưa có giải thích."}</div></div>`;
       }).join("");
+    }
+
+    function botKiemTraTocDoVaThemCau(qId) {
+      if (!botEnabled) return;
+      const start = questionStartTimes[qId] || Date.now();
+      const giay = Math.round((Date.now() - start) / 1000);
+      if (giay <= 60) {
+        const qCu = questions.find(x => x.id === qId);
+        const mon = (qCu && qCu.subjectId === "van") ? "van" : "toan";
+        const tao = mon === "van" ? taoCauVanCongThuc() : taoCauToanCongThuc();
+        const moi = Object.assign({ id: "bot_" + Date.now() + "_" + Math.floor(Math.random() * 99), byBot: true }, tao);
+        questions.unshift(moi);
+        saveData();
+        ghiLichSu(`Bot tự động thêm câu ${mon === "van" ? "Ngữ văn" : "Toán"} sau khi làm xong trong ${giay}s`);
+        const banner = document.getElementById("botBanner");
+        banner.style.display = "block";
+        banner.textContent = `🤖 Làm xong trong ${giay}s (< 1 phút) — Bot đã thêm 1 câu ${mon === "van" ? "Ngữ văn" : "Toán"} đúng công thức!`;
+        renderStats();
+        renderSidebar();
+      }
     }
 
     function checkMCQ(id, correctIdx) {
       const selected = document.querySelector(`input[name="ans_${id}"]:checked`);
       const fb = document.getElementById(`feedback_${id}`);
       const exp = document.getElementById(`explain_${id}`);
-      if (!selected) return (fb.innerHTML = `<div class="feedback-box feedback-wrong">⚠️ Bạn chưa chọn đáp án nào!</div>`);
+      if (!selected) return (fb.innerHTML = `<div class="feedback-box feedback-wrong">⚠️ Bạn chưa chọn đáp án!</div>`);
       if (parseInt(selected.value, 10) === correctIdx) {
         fb.innerHTML = `<div class="feedback-box feedback-correct">🎉 Chính xác!</div>`;
         exp.style.display = "none";
+        botKiemTraTocDoVaThemCau(id);
       } else {
         fb.innerHTML = `<div class="feedback-box feedback-wrong"><span>❌ Chưa đúng! Đáp án: <strong>${String.fromCharCode(65 + correctIdx)}</strong></span><button class="btn btn-accent btn-sm" onclick="toggleExplain('${id}')">💡 Giải thích lỗi sai</button></div>`;
       }
@@ -728,15 +582,17 @@
       const selected = document.querySelector(`input[name="ans_${id}"]:checked`);
       const fb = document.getElementById(`feedback_${id}`);
       const exp = document.getElementById(`explain_${id}`);
-      if (!selected) return (fb.innerHTML = `<div class="feedback-box feedback-wrong">⚠️ Bạn chưa chọn Đúng hoặc Sai!</div>`);
+      if (!selected) return (fb.innerHTML = `<div class="feedback-box feedback-wrong">⚠️ Bạn chưa chọn Đúng/Sai!</div>`);
       if (selected.value === correctVal) {
         fb.innerHTML = `<div class="feedback-box feedback-correct">🎉 Chính xác!</div>`;
         exp.style.display = "none";
+        botKiemTraTocDoVaThemCau(id);
       } else {
         fb.innerHTML = `<div class="feedback-box feedback-wrong"><span>❌ Chưa đúng! Đáp án: <strong>${correctVal === "true" ? "Đúng" : "Sai"}</strong></span><button class="btn btn-accent btn-sm" onclick="toggleExplain('${id}')">💡 Giải thích lỗi sai</button></div>`;
       }
     }
 
+    function completeEssay(id) { toggleExplain(id); botKiemTraTocDoVaThemCau(id); }
     function toggleExplain(id) {
       const exp = document.getElementById(`explain_${id}`);
       exp.style.display = exp.style.display === "none" ? "block" : "none";
@@ -752,29 +608,16 @@
     });
 
     function openQuestionAdminModal() {
-      document.getElementById("adminModal").classList.add("open");
-      if (isQuestionAdminLoggedIn || laChuSoHuu()) {
-        document.getElementById("adminLoginBox").style.display = "none";
-        document.getElementById("adminPanelBox").style.display = "block";
-        populateAdminSubjectSelect();
-        renderAdminQuestionsList();
+      if (!laQuanTriHopLe()) {
+        alert("Chỉ Quản trị viên hoặc Chủ sở hữu mới có quyền quản lý/tạo đề.");
+        moDangNhapNhom("admin");
+        return;
       }
+      document.getElementById("adminModal").classList.add("open");
+      populateAdminSubjectSelect();
+      renderAdminQuestionsList();
     }
     function closeQuestionAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
-    function loginQuestionAdmin() {
-      const pw = document.getElementById("adminPasswordInput").value.trim();
-      const dsTV = docJson(KEY_TV, []);
-      if (pw === "admin123" || pw === MAT_KHAU_CHU_SO_HUU || dsTV.some(t => t.pass === pw)) {
-        isQuestionAdminLoggedIn = true;
-        document.getElementById("adminLoginBox").style.display = "none";
-        document.getElementById("adminPanelBox").style.display = "block";
-        document.getElementById("loginError").style.display = "none";
-        populateAdminSubjectSelect();
-        renderAdminQuestionsList();
-      } else {
-        document.getElementById("loginError").style.display = "block";
-      }
-    }
     function switchAdminTab(tabName, btn) {
       btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
@@ -787,36 +630,27 @@
       document.getElementById("qSubject").innerHTML = subjects.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join("");
     }
     function toggleAdminQTypeFields() {
-      const type = document.getElementById("qType").value;
-      document.getElementById("mcqFields").style.display = type === "mcq" ? "block" : "none";
-      document.getElementById("tfFields").style.display = type === "tf" ? "block" : "none";
+      const t = document.getElementById("qType").value;
+      document.getElementById("mcqFields").style.display = t === "mcq" ? "block" : "none";
+      document.getElementById("tfFields").style.display = t === "tf" ? "block" : "none";
     }
     function resetAdminForm() {
-      document.getElementById("editQId").value = "";
-      document.getElementById("qText").value = "";
-      document.getElementById("qExplain").value = "";
+      document.getElementById("editQId").value = ""; document.getElementById("qText").value = ""; document.getElementById("qExplain").value = "";
       [0,1,2,3].forEach(i => document.getElementById("opt" + i).value = "");
     }
     function saveQuestion() {
+      if (!laQuanTriHopLe()) return alert("Không có quyền!");
       const editId = document.getElementById("editQId").value;
       const subjectId = document.getElementById("qSubject").value;
       const type = document.getElementById("qType").value;
       const text = document.getElementById("qText").value.trim();
       const explain = document.getElementById("qExplain").value.trim();
-      if (!text) return alert("Vui lòng nhập nội dung câu hỏi!");
+      if (!text) return alert("Nhập nội dung câu hỏi!");
       const newQ = { id: editId || "q_" + Date.now(), subjectId, type, text, explain };
-      if (type === "mcq") {
-        newQ.options = [0,1,2,3].map(i => document.getElementById("opt" + i).value.trim() || `Đáp án ${String.fromCharCode(65 + i)}`);
-        newQ.correct = parseInt(document.getElementById("mcqCorrect").value, 10);
-      } else if (type === "tf") {
-        newQ.correct = document.getElementById("tfCorrect").value;
-      }
-      if (editId) {
-        const idx = questions.findIndex(q => q.id === editId);
-        if (idx !== -1) questions[idx] = newQ;
-      } else {
-        questions.unshift(newQ);
-      }
+      if (type === "mcq") { newQ.options = [0,1,2,3].map(i => document.getElementById("opt" + i).value.trim() || `Đáp án ${String.fromCharCode(65+i)}`); newQ.correct = parseInt(document.getElementById("mcqCorrect").value, 10); }
+      else if (type === "tf") { newQ.correct = document.getElementById("tfCorrect").value; }
+      if (editId) { const idx = questions.findIndex(q => q.id === editId); if (idx !== -1) questions[idx] = newQ; }
+      else questions.unshift(newQ);
       saveData(); ghiLichSu((editId ? "Sửa" : "Thêm") + " câu hỏi: " + text.slice(0, 40));
       resetAdminForm(); renderAll(); renderAdminQuestionsList(); alert("Đã lưu câu hỏi!");
     }
@@ -827,44 +661,44 @@
       }).join("");
     }
     function editQuestion(id) {
-      const q = questions.find(x => x.id === id);
-      if (!q) return;
+      if (!laQuanTriHopLe()) return;
+      const q = questions.find(x => x.id === id); if (!q) return;
       document.querySelectorAll("#adminPanelBox .tabs .tab-btn")[0].click();
-      document.getElementById("editQId").value = q.id;
-      document.getElementById("qSubject").value = q.subjectId;
-      document.getElementById("qType").value = q.type;
-      document.getElementById("qText").value = q.text;
-      document.getElementById("qExplain").value = q.explain || "";
+      document.getElementById("editQId").value = q.id; document.getElementById("qSubject").value = q.subjectId;
+      document.getElementById("qType").value = q.type; document.getElementById("qText").value = q.text; document.getElementById("qExplain").value = q.explain || "";
       toggleAdminQTypeFields();
       if (q.type === "mcq") { q.options.forEach((opt, i) => document.getElementById("opt" + i).value = opt); document.getElementById("mcqCorrect").value = q.correct; }
       else if (q.type === "tf") { document.getElementById("tfCorrect").value = q.correct; }
     }
     function deleteQuestion(id) {
-      if (!confirm("Xóa câu hỏi này?")) return;
+      if (!laQuanTriHopLe() || !confirm("Xóa câu hỏi này?")) return;
       questions = questions.filter(q => q.id !== id);
       saveData(); ghiLichSu("Xóa câu hỏi ID: " + id); renderAll(); renderAdminQuestionsList();
     }
     function addSubject() {
-      const name = document.getElementById("newSubName").value.trim();
-      const icon = document.getElementById("newSubIcon").value.trim() || "📘";
-      const desc = document.getElementById("newSubDesc").value.trim() || "Môn học lớp 6";
-      if (!name) return alert("Vui lòng nhập tên môn học!");
+      if (!laQuanTriHopLe()) return;
+      const name = document.getElementById("newSubName").value.trim(), icon = document.getElementById("newSubIcon").value.trim() || "📘", desc = document.getElementById("newSubDesc").value.trim() || "Môn học lớp 6";
+      if (!name) return alert("Nhập tên môn!");
       subjects.push({ id: "sub_" + Date.now(), name, icon, desc });
       saveData(); ghiLichSu("Thêm môn học: " + name); populateAdminSubjectSelect();
       document.getElementById("newSubName").value = ""; document.getElementById("newSubDesc").value = "";
-      renderAll(); alert("Đã thêm môn học mới!");
+      renderAll(); alert("Đã thêm môn học!");
     }
 
-    /* NHÓM QUẢN TRỊ CHUNG */
-    function docJson(k, d) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
-    function ghiJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
-    function thoiGianHienTai() { return new Date().toLocaleString("vi-VN"); }
-    function laChuSoHuu() { return nguoiDangNhapNhom && nguoiDangNhapNhom.vaiTro === "Chủ Sở Hữu"; }
-    function ghiLichSu(nd) {
-      const ds = docJson(KEY_LS, []);
-      const ng = nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Hệ thống";
-      ds.unshift({ thoiGian: thoiGianHienTai(), nguoi: ng, noiDung: nd });
-      ghiJson(KEY_LS, ds.slice(0, 100));
+    function toggleBotAuto() {
+      if (!laQuanTriHopLe()) return;
+      botEnabled = !botEnabled;
+      localStorage.setItem(KEY_BOT, String(botEnabled));
+      const nut = document.getElementById("nut-bot-auto");
+      nut.textContent = "Bot tự động: " + (botEnabled ? "BẬT" : "TẮT");
+      nut.style.background = botEnabled ? "#16a34a" : "#475569";
+      ghiLichSu((botEnabled ? "Bật" : "Tắt") + " Bot Toán/Ngữ văn");
+    }
+    function botSinhCauHoiNgay(mon) {
+      if (!laQuanTriHopLe()) return;
+      const tao = mon === "van" ? taoCauVanCongThuc() : taoCauToanCongThuc();
+      questions.unshift(Object.assign({ id: "bot_" + Date.now(), byBot: true }, tao));
+      saveData(); ghiLichSu("Bot chủ động tạo câu " + (mon === "van" ? "Ngữ văn" : "Toán")); renderAll();
     }
 
     function moDangNhapNhom(loai) {
@@ -876,14 +710,12 @@
       }
       document.getElementById("tieu-de-dang-nhap").textContent = loai === "owner" ? "Đăng nhập Chủ sở hữu" : "Đăng nhập Quản trị";
       document.getElementById("mo-ta-dang-nhap").textContent = loai === "owner" ? "Chỉ dành cho Chủ sở hữu (quyền lực cao thông qua của nhóm)." : "Nhập mật khẩu Quản trị viên hoặc Chủ sở hữu.";
-      document.getElementById("o-mat-khau-nhom").value = "";
-      document.getElementById("thong-bao-loi-nhom").textContent = "";
+      document.getElementById("o-mat-khau-nhom").value = ""; document.getElementById("thong-bao-loi-nhom").textContent = "";
       document.getElementById("modal-dang-nhap").style.display = "flex";
     }
     function dongDangNhapNhom() { document.getElementById("modal-dang-nhap").style.display = "none"; }
     function xacNhanDangNhapNhom() {
-      const nhap = document.getElementById("o-mat-khau-nhom").value.trim();
-      const loi = document.getElementById("thong-bao-loi-nhom");
+      const nhap = document.getElementById("o-mat-khau-nhom").value.trim(), loi = document.getElementById("thong-bao-loi-nhom");
       const tvKhop = docJson(KEY_TV, []).find(t => t.pass === nhap);
       if (cheDoMoNhom === "owner") {
         if (nhap === MAT_KHAU_CHU_SO_HUU) nguoiDangNhapNhom = { ten: "Gia Bảo", vaiTro: "Chủ Sở Hữu" };
@@ -894,7 +726,7 @@
         else if (tvKhop) nguoiDangNhapNhom = { ten: tvKhop.ten, vaiTro: tvKhop.vaiTro };
         else return (loi.textContent = "Sai mật khẩu quản trị viên!");
       }
-      dongDangNhapNhom(); ghiLichSu("Đăng nhập nhóm quản trị"); capNhatQuyenNhom(); moBangQuanTriNhom();
+      dongDangNhapNhom(); ghiLichSu("Đăng nhập nhóm quản trị"); capNhatQuyenNhom(); capNhatNutQuanLyDe(); moBangQuanTriNhom();
     }
     function capNhatQuyenNhom() {
       const isOwner = laChuSoHuu();
@@ -903,31 +735,28 @@
       if (!isOwner) document.getElementById("form-them-thanh-vien").style.display = "none";
       document.getElementById("nut-xoa-lich-su").style.display = isOwner ? "inline-block" : "none";
       document.getElementById("nut-quan-tri").textContent = nguoiDangNhapNhom ? "⚙️ Quản trị" : "🛡️ Quản trị";
+      const nutBot = document.getElementById("nut-bot-auto");
+      nutBot.textContent = "Bot tự động: " + (botEnabled ? "BẬT" : "TẮT");
+      nutBot.style.background = botEnabled ? "#16a34a" : "#475569";
     }
     function moBangQuanTriNhom() { capNhatQuyenNhom(); chuyenTabNhom("thanh-vien"); document.getElementById("panel-quan-tri").style.display = "flex"; }
     function dongBangQuanTriNhom() { document.getElementById("panel-quan-tri").style.display = "none"; }
     function dangXuatNhom() {
       if (nguoiDangNhapNhom) ghiLichSu("Đăng xuất nhóm quản trị");
-      nguoiDangNhapNhom = null;
-      if (dangSuaHocTap) batTatSuaTrangNhom();
+      nguoiDangNhapNhom = null; dangSuaHocTap = false;
+      ["heroTitle","heroDesc","questionsContainer"].forEach(id => { const el = document.getElementById(id); if (el) el.contentEditable = "false"; });
+      closeQuestionAdminModal(); capNhatNutQuanLyDe();
       document.getElementById("panel-quan-tri").style.display = "none";
       document.getElementById("nut-quan-tri").textContent = "🛡️ Quản trị";
     }
     function chuyenTabNhom(t) {
-      ["thanh-vien","tro-chuyen","lich-su","bao-cao"].forEach(x => {
-        document.getElementById("view-" + x).style.display = x === t ? "block" : "none";
-        document.getElementById("tab-" + x).classList.toggle("active", x === t);
-      });
+      ["thanh-vien","tro-chuyen","lich-su","bao-cao"].forEach(x => { document.getElementById("view-" + x).style.display = x === t ? "block" : "none"; document.getElementById("tab-" + x).classList.toggle("active", x === t); });
       if (t === "thanh-vien") renderThanhVien();
       if (t === "tro-chuyen") renderChat();
       if (t === "lich-su") renderLichSu();
       if (t === "bao-cao") renderBaoCao();
     }
-    function toggleFormThemThanhVien() {
-      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền thêm thành viên.");
-      const f = document.getElementById("form-them-thanh-vien");
-      f.style.display = f.style.display === "none" ? "block" : "none";
-    }
+    function toggleFormThemThanhVien() { if (!laChuSoHuu()) return; const f = document.getElementById("form-them-thanh-vien"); f.style.display = f.style.display === "none" ? "block" : "none"; }
     function themThanhVien() {
       if (!laChuSoHuu()) return;
       const ten = document.getElementById("ten-tv-moi").value.trim(), vt = document.getElementById("vai-tro-tv-moi").value, pass = document.getElementById("pass-tv-moi").value.trim();
@@ -956,7 +785,7 @@
       let html = `<div class="admin-box" style="display:flex; justify-content:space-between; align-items:center;"><div><strong>Gia Bảo - Chủ Sở Hữu</strong><div style="font-size:11px; color:#94a3b8;">Tài khoản gốc hệ thống</div></div><span style="font-size:11px; background:#b45309; padding:3px 8px; border-radius:999px;">Mặc định</span></div>`;
       html += ds.map((tv, i) => {
         const nut = isOwner ? `<div style="display:flex; gap:5px;"><button class="btn-admin" onclick="suaThanhVien(${i})" style="background:#eab308; color:#000; padding:5px 8px;">Sửa</button><button class="btn-admin" onclick="xoaThanhVien(${i})" style="background:#ef4444; color:#fff; padding:5px 8px;">Xóa</button></div>` : "";
-        return `<div class="admin-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><strong>${tv.ten} - ${tv.vaiTro}</strong>${isOwner ? `<div style="font-size:11px; color:#94a3b8;">MK: ${tv.pass}</div>` : ""}</div>${nut}</div>`;
+        return `<div class="admin-box" style="display:flex; justify-content:space-between; align-items:center;"><div><strong>${tv.ten} - ${tv.vaiTro}</strong>${isOwner ? `<div style="font-size:11px; color:#94a3b8;">MK: ${tv.pass}</div>` : ""}</div>${nut}</div>`;
       }).join("");
       document.getElementById("danh-sach-thanh-vien").innerHTML = html;
     }
@@ -968,38 +797,37 @@
     }
     function renderChat() {
       const ds = docJson(KEY_CHAT, []), k = document.getElementById("khung-chat");
-      k.innerHTML = ds.length ? ds.map(m => `<div style="background:#1e293b; padding:8px 10px; border-radius:8px;"><div style="font-size:12px; color:#38bdf8; font-weight:600;">${m.nguoi} <span style="color:#64748b; font-weight:400;">• ${m.thoiGian}</span></div><div style="font-size:13px; margin-top:3px;">${m.text}</div></div>`).join("") : `<div style="color:#64748b; font-size:13px;">Chưa có tin nhắn nào.</div>`;
+      k.innerHTML = ds.length ? ds.map(m => `<div style="background:#1e293b; padding:8px 10px; border-radius:8px;"><div style="font-size:12px; color:#38bdf8; font-weight:600;">${m.nguoi} <span style="color:#64748b; font-weight:400;">• ${m.thoiGian}</span></div><div style="font-size:13px; margin-top:3px;">${m.text}</div></div>`).join("") : `<div style="color:#64748b; font-size:13px;">Chưa có tin nhắn.</div>`;
       k.scrollTop = k.scrollHeight;
     }
     function renderLichSu() {
       const ds = docJson(KEY_LS, []), k = document.getElementById("danh-sach-lich-su");
-      k.innerHTML = ds.length ? ds.map(x => `<div class="admin-box" style="font-size:13px;"><div style="color:#fbbf24; font-weight:600;">${x.nguoi}</div><div style="margin:2px 0;">${x.noiDung}</div><div style="font-size:11px; color:#94a3b8;">${x.thoiGian}</div></div>`).join("") : `<div class="admin-box" style="color:#64748b; font-size:13px;">Chưa có lịch sử quản lý.</div>`;
+      k.innerHTML = ds.length ? ds.map(x => `<div class="admin-box" style="font-size:13px;"><div style="color:#fbbf24; font-weight:600;">${x.nguoi}</div><div>${x.noiDung}</div><div style="font-size:11px; color:#94a3b8;">${x.thoiGian}</div></div>`).join("") : `<div class="admin-box" style="color:#64748b; font-size:13px;">Chưa có lịch sử.</div>`;
     }
-    function xoaLichSu() { if (laChuSoHuu() && confirm("Xóa toàn bộ lịch sử quản lý?")) { ghiJson(KEY_LS, []); renderLichSu(); } }
+    function xoaLichSu() { if (laChuSoHuu() && confirm("Xóa lịch sử?")) { ghiJson(KEY_LS, []); renderLichSu(); } }
     function batTatSuaTrangNhom() {
+      if (!laQuanTriHopLe()) return;
       dangSuaHocTap = !dangSuaHocTap;
-      ["heroTitle", "heroDesc", "theoryContent", "questionsContainer"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.contentEditable = dangSuaHocTap ? "true" : "false";
-      });
+      ["heroTitle","heroDesc","questionsContainer"].forEach(id => { const el = document.getElementById(id); if (el) el.contentEditable = dangSuaHocTap ? "true" : "false"; });
       const nut = document.getElementById("nut-sua-trang");
-      nut.textContent = dangSuaHocTap ? "Đang bật sửa chữ (Bấm để tắt)" : "Bật sửa chữ khu học tập";
+      nut.textContent = dangSuaHocTap ? "Đang bật sửa chữ (Tắt)" : "Bật sửa chữ đề";
       nut.style.background = dangSuaHocTap ? "#ea580c" : "#0284c7";
-      ghiLichSu(dangSuaHocTap ? "Bật sửa trực tiếp khu học tập" : "Tắt sửa trực tiếp khu học tập");
+      ghiLichSu((dangSuaHocTap ? "Bật" : "Tắt") + " sửa chữ đề");
     }
     function renderBaoCao() {
       document.getElementById("bc-tong-tv").textContent = docJson(KEY_TV, []).length + 1;
       document.getElementById("bc-tong-ls").textContent = docJson(KEY_LS, []).length;
       document.getElementById("bc-tong-chat").textContent = docJson(KEY_CHAT, []).length;
-      document.getElementById("bc-trang-thai").innerHTML = `• Sửa chữ khu học tập: <strong>${dangSuaHocTap ? "Đang bật" : "Đang tắt"}</strong><br>• Quyền hiện tại: <strong>${nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập"}</strong>`;
+      document.getElementById("bc-trang-thai").innerHTML = `• Bot Toán/Ngữ văn: <strong>${botEnabled ? "Đang BẬT" : "Đang TẮT"}</strong><br>• Quyền hiện tại: <strong>${nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập"}</strong>`;
     }
 
     function renderAll() {
+      saveData();
       renderStats();
       renderSubjectsGrid();
       renderSidebar();
-      renderTheory(currentSubject === "all" ? "all" : currentSubject);
       renderQuestions();
+      capNhatNutQuanLyDe();
     }
 
     document.getElementById("o-mat-khau-nhom").addEventListener("keydown", e => { if (e.key === "Enter") xacNhanDangNhapNhom(); });
