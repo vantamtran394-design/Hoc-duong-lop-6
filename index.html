@@ -451,7 +451,7 @@
   <header>
     <div class="brand" onclick="selectSubject('all')">
       <div class="logo-box">6</div>
-      <div class="brand-text">
+      <div class="brand-text">l
         <h1>Học Đường Lớp 6</h1>
         <span>Cổng học tập & luyện đề trực tuyến</span>
       </div>
@@ -465,7 +465,24 @@
   <!-- MAIN APP LAYOUT -->
   <div class="app-layout">
     <!-- LEFT / CENTER CONTENT -->
-    <main class="main-content">
+    <main class="main-content">      
+      <!-- THEORY SECTION (Bên trong MAIN APP LAYOUT) -->
+      <section class="card" id="theorySection">
+        <div class="section-title">
+          <span>📖 Lý thuyết trọng tâm các môn</span>
+          <div class="tabs" id="theoryTabs">
+            <button class="tab-btn active" data-subject="all" onclick="renderTheory('all')">Tất cả</button>
+            <button class="tab-btn" data-subject="math" onclick="renderTheory('math')">Toán</button>
+            <button class="tab-btn" data-subject="lit" onclick="renderTheory('lit')">Ngữ văn</button>
+            <button class="tab-btn" data-subject="eng" onclick="renderTheory('eng')">Tiếng Anh</button>
+            <button class="tab-btn" data-subject="sci" onclick="renderTheory('sci')">KHTN</button>
+            <button class="tab-btn" data-subject="his" onclick="renderTheory('his')">Sử &amp; Địa</button>
+            <button class="tab-btn" data-subject="gdcd" onclick="renderTheory('gdcd')">GDCD</button>
+          </div>
+        </div>
+        <div id="theoryContent" class="theory-grid"></div>
+      </section>
+
       <!-- HERO BANNER -->
       <section class="hero-card">
         <div>
@@ -1320,6 +1337,54 @@
   document.getElementById("o-mat-khau").addEventListener("keydown", function(e) {
     if (e.key === "Enter") dangNhap();
   });
+</script>
+<script>
+  var THEORY_L6 = [
+    { key: "math", name: "Toán học", note: "Tập hợp, số tự nhiên, thứ tự phép tính, phân số, số thập phân và hình học trực quan." },
+    { key: "lit", name: "Ngữ văn", note: "Truyện truyền thuyết/cổ tích, thơ, ký; từ đơn - từ phức, so sánh, nhân hóa, ẩn dụ." },
+    { key: "eng", name: "Tiếng Anh", note: "Thì hiện tại đơn/tiếp diễn, giới từ chỉ nơi chốn, từ vựng trường học và sinh hoạt." },
+    { key: "sci", name: "Khoa học tự nhiên", note: "Phép đo, các thể của chất, không khí - oxygen, tế bào và lực cơ học." },
+    { key: "his", name: "Lịch sử & Địa lý", note: "Văn minh cổ đại; bản đồ, kinh vĩ tuyến, thời tiết - khí hậu và dân cư." },
+    { key: "gdcd", name: "GDCD", note: "Tự hào truyền thống gia đình, yêu thương con người, siêng năng, kiên trì, tôn trọng lẽ phải." }
+  ];
+
+  function renderTheory(subjectKey) {
+    if (subjectKey === void 0) subjectKey = "all";
+    var box = document.getElementById("theoryContent");
+    if (!box) return;
+
+    document.querySelectorAll("#theoryTabs .tab-btn").forEach(function(btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-subject") === subjectKey);
+    });
+
+    var list = subjectKey === "all"
+      ? THEORY_L6
+      : THEORY_L6.filter(function(item) { return item.key === subjectKey; });
+
+    box.innerHTML = list.map(function(item) {
+      return '<article class="theory-item" data-subject="' + item.key + '">'
+        + '<h4>' + item.name + '</h4>'
+        + '<p>' + item.note + '</p>'
+        + '</article>';
+    }).join("");
+  }
+
+  // Khi bật/tắt sửa chữ từ bảng quản trị: chỉ sửa vùng học tập, không đụng body
+  function setStudyEditable(enabled) {
+    ["heroTitle", "heroDesc", "theoryContent", "questionsContainer"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.contentEditable = enabled ? "true" : "false";
+    });
+    ["homeSubjectsSection", "theorySection", "sidebarMenu"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.style.display = "";
+        el.style.visibility = "visible";
+      }
+    });
+  }
+
+  renderTheory("all");
 </script>
 
 </body>
