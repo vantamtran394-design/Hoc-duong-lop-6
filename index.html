@@ -107,18 +107,18 @@
     .theory-box p { margin-bottom: 8px; font-size: 14.5px; }
     .theory-box ul { padding-left: 20px; font-size: 14px; color: var(--text); }
 
-    /* MỤC SÁCH GIÁO KHOA TẬP 1 + LÝ THUYẾT CHI TIẾT TỪNG BÀI */
-    .sgk-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; margin-top: 12px; align-items: start; }
-    .sgk-grid { display: grid; gap: 12px; }
+    /* MỤC SÁCH GIÁO KHOA TẬP 1 + LÝ THUYẾT CHI TIẾT BÀI 1 -> 14 */
+    .sgk-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; margin-top: 12px; align-items: start; }
+    .sgk-grid { display: grid; gap: 12px; max-height: 76vh; overflow-y: auto; padding-right: 4px; }
     .sgk-chapter {
       border: 1px solid var(--border); border-left: 4px solid var(--primary);
       background: #fafcff; border-radius: 12px; padding: 14px 16px;
     }
-    .sgk-chapter h5 { font-size: 15px; color: var(--primary-dark); margin-bottom: 8px; }
-    .sgk-lesson-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
+    .sgk-chapter h5 { font-size: 14.5px; color: var(--primary-dark); margin-bottom: 8px; }
+    .sgk-lesson-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
     .lesson-btn {
       width: 100%; text-align: left; background: #fff; border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 12px; cursor: pointer; font-size: 13.5px; font-weight: 500;
+      border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 13.5px; font-weight: 500;
       color: var(--text); display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .lesson-btn:hover { border-color: #93c5fd; background: var(--primary-light); }
@@ -127,11 +127,15 @@
       position: sticky; top: 82px; border: 1px solid #bfdbfe; border-radius: 14px;
       background: #f8fbff; padding: 18px;
     }
-    .lesson-detail-card h4 { color: var(--primary-dark); font-size: 16px; margin-bottom: 6px; }
+    .lesson-detail-card h4 { color: var(--primary-dark); font-size: 17px; margin-bottom: 4px; }
     .lesson-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
     .lesson-block { margin-bottom: 12px; }
-    .lesson-block strong { display: block; font-size: 13.5px; color: #0f172a; margin-bottom: 4px; }
-    .lesson-block ul { padding-left: 18px; font-size: 13.8px; display: flex; flex-direction: column; gap: 4px; }
+    .lesson-block strong { display: block; font-size: 13.5px; color: #0f172a; margin-bottom: 5px; }
+    .lesson-block ul { padding-left: 18px; font-size: 13.8px; display: flex; flex-direction: column; gap: 5px; }
+    .lesson-formula {
+      background: #eff6ff; border: 1px solid #93c5fd; border-radius: 10px;
+      padding: 10px 12px; font-size: 13.5px; color: #1e3a8a; white-space: pre-wrap; margin-bottom: 12px;
+    }
     .lesson-example {
       background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
       padding: 10px 12px; font-size: 13.5px; color: #78350f; white-space: pre-wrap;
@@ -202,7 +206,7 @@
     .hidden { display: none !important; }
 
     footer { text-align: center; padding: 18px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); background: var(--card); margin-top: 30px; }
-    @media (max-width: 980px) { .sgk-layout { grid-template-columns: 1fr; } .lesson-detail-card { position: static; } }
+    @media (max-width: 980px) { .sgk-layout { grid-template-columns: 1fr; } .sgk-grid { max-height: none; overflow-y: visible; } .lesson-detail-card { position: static; } }
     @media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .admin-layout { flex-direction: column; } .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; } }
   </style>
@@ -218,7 +222,7 @@
     </div>
     <div class="header-actions">
       <button class="btn btn-outline" onclick="selectSubject('all')">🏠 Trang chủ</button>
-      <button class="btn btn-outline" onclick="switchMainSection('sgk1')">📚 SGK Tập 1</button>
+      <button class="btn btn-outline" onclick="switchMainSection('sgk1')">📚 SGK Tập 1 (Bài 1–14)</button>
       <button class="btn btn-outline" onclick="switchMainSection('theory')">📘 Lý thuyết</button>
       <button class="btn btn-outline" onclick="switchMainSection('notes')">📌 Ghi chú</button>
       <button id="btnManageExam" class="btn btn-accent" onclick="openQuestionAdminModal()">🔒 Quản lý đề (Admin)</button>
@@ -240,7 +244,7 @@
       <section class="hero-card">
         <div>
           <h2 id="heroTitle">Chào mừng đến với Học Đường Lớp 6!</h2>
-          <p id="heroDesc">Học nối tiếp từ đầu đến cuối học kỳ (SGK Tập 1) kèm lý thuyết từng bài • Bot tự động đổi câu sau 24 giờ và sau khi làm đúng trong 1 phút.</p>
+          <p id="heroDesc">Học nối tiếp từ Bài 1 đến Bài 14 đầy đủ công thức &amp; giải thích • Bot tự động đổi câu sau 24 giờ và sau khi làm đúng trong 1 phút.</p>
         </div>
         <div class="hero-stats">
           <div class="stat-pill"><strong id="statSubjects">8</strong><span>Môn học</span></div>
@@ -271,10 +275,10 @@
         </section>
       </section>
 
-      <!-- MỤC SÁCH GIÁO KHOA TẬP 1 + LÝ THUYẾT CHI TIẾT TỪNG BÀI -->
+      <!-- MỤC SÁCH GIÁO KHOA TẬP 1 + LÝ THUYẾT CHI TIẾT BÀI 1 -> 14 -->
       <section id="section-sgk1" class="card hidden">
         <div class="section-title">
-          <span>📚 Sách Giáo Khoa Tập 1 — Bài học &amp; Lý thuyết chi tiết</span>
+          <span>📚 Sách Giáo Khoa Tập 1 — Đầy đủ Bài 1 đến Bài 14 (Công thức &amp; Giải thích)</span>
           <button class="btn btn-outline btn-sm" onclick="switchMainSection('home')">← Quay lại luyện tập</button>
         </div>
         <div class="tabs" id="sgkSubjectTabs"></div>
@@ -549,297 +553,235 @@
 
   <script>
     const defaultSubjects = [
-      { id: "toan", name: "Toán học", icon: "📐", desc: "Tập hợp, lũy thừa, chia hết, ƯCLN-BCNN, số nguyên & hình phẳng." },
-      { id: "van", name: "Ngữ văn", icon: "📖", desc: "Truyện, thơ, từ loại, biện pháp tu từ & viết trải nghiệm." },
-      { id: "anh", name: "Tiếng Anh", icon: "🌐", desc: "Từ vựng, ngữ pháp cơ bản và giao tiếp lớp 6." },
-      { id: "khtn", name: "Khoa học tự nhiên", icon: "🔬", desc: "Đo lường, chất, hỗn hợp, oxygen & tế bào." },
-      { id: "lsdl", name: "Lịch sử & Địa lí", icon: "🌍", desc: "Bản đồ, Trái Đất, thời nguyên thủy & văn minh cổ đại." },
-      { id: "tinhoc", name: "Tin học", icon: "💻", desc: "Thông tin, dữ liệu, mạng máy tính & Internet." },
-      { id: "congnghe", name: "Công nghệ", icon: "🛠️", desc: "Nhà ở, bảo quản và chế biến thực phẩm gia đình." },
-      { id: "gdcd", name: "Giáo dục công dân", icon: "⚖️", desc: "Truyền thống gia đình, yêu thương, siêng năng & tự lập." }
+      { id: "toan", name: "Toán học", icon: "📐", desc: "Tập hợp, lũy thừa, chia hết, ƯCLN-BCNN, số nguyên & hình phẳng (Bài 1–14)." },
+      { id: "van", name: "Ngữ văn", icon: "📖", desc: "Truyện, thơ, từ loại, biện pháp tu từ & viết trải nghiệm (Bài 1–14)." },
+      { id: "anh", name: "Tiếng Anh", icon: "🌐", desc: "Từ vựng, ngữ pháp cơ bản và giao tiếp lớp 6 (Bài 1–14)." },
+      { id: "khtn", name: "Khoa học tự nhiên", icon: "🔬", desc: "Đo lường, chất, hỗn hợp, oxygen & tế bào (Bài 1–14)." },
+      { id: "lsdl", name: "Lịch sử & Địa lí", icon: "🌍", desc: "Bản đồ, Trái Đất, thời nguyên thủy & văn minh cổ đại (Bài 1–14)." },
+      { id: "tinhoc", name: "Tin học", icon: "💻", desc: "Thông tin, dữ liệu, mạng máy tính & Internet (Bài 1–14)." },
+      { id: "congnghe", name: "Công nghệ", icon: "🛠️", desc: "Nhà ở, bảo quản và chế biến thực phẩm gia đình (Bài 1–14)." },
+      { id: "gdcd", name: "Giáo dục công dân", icon: "⚖️", desc: "Truyền thống gia đình, yêu thương, siêng năng & tự lập (Bài 1–14)." }
     ];
 
-    /* SGK TẬP 1 + LÝ THUYẾT CHI TIẾT CHO TỪNG BÀI */
+    function makeLesson(title, chapter, formula, summary, points, example) {
+      return { title, chapter, formula, summary, points, example };
+    }
+
+    /* SGK TẬP 1: ĐẦY ĐỦ BÀI 1 -> 14 CHO TẤT CẢ 8 MÔN, KÈM CÔNG THỨC & GIẢI THÍCH CHI TIẾT */
     const sgkTap1Data = {
       toan: [
         {
-          chapter: "Chương I: Tập hợp các số tự nhiên (Đầu học kỳ)",
+          chapter: "Bài 1 – Bài 5: Tập hợp & Ghi số tự nhiên",
           lessons: [
-            {
-              title: "Bài 1: Tập hợp",
-              summary: "Làm quen cách mô tả, ký hiệu tập hợp và quan hệ thuộc/không thuộc.",
-              points: [
-                "Tập hợp thường đặt tên bằng chữ cái in hoa (A, B, C...). Phần tử viết trong ngoặc nhọn { }.",
-                "Ký hiệu x ∈ A nghĩa là x thuộc A; x ∉ A nghĩa là x không thuộc A.",
-                "Có thể mô tả tập hợp bằng cách liệt kê phần tử hoặc chỉ ra tính chất đặc trưng."
-              ],
-              example: "A = {0; 1; 2; 3; 4} hoặc A = {x ∈ N | x < 5}. 2 ∈ A, 7 ∉ A."
-            },
-            {
-              title: "Bài 6: Lũy thừa với số mũ tự nhiên",
-              summary: "Viết gọn tích của nhiều thừa số giống nhau.",
-              points: [
-                "a^n = a × a × ... × a (n thừa số a, n ≥ 1). a là cơ số, n là số mũ.",
-                "Quy ước: a^1 = a. Bình phương là lũy thừa bậc 2, lập phương là bậc 3.",
-                "Nhân hai lũy thừa cùng cơ số: a^m × a^n = a^(m+n); Chia: a^m : a^n = a^(m-n) (m ≥ n, a ≠ 0)."
-              ],
-              example: "2^3 = 2 × 2 × 2 = 8; 2^3 × 2^2 = 2^5 = 32."
-            },
-            {
-              title: "Bài 7: Thứ tự thực hiện các phép tính",
-              summary: "Quy tắc tính đúng biểu thức có nhiều phép toán.",
-              points: [
-                "Không có ngoặc: Lũy thừa → Nhân, chia → Cộng, trừ.",
-                "Có ngoặc: ( ) → [ ] → { }.",
-                "Chú ý tránh cộng/trừ trước khi nhân/chia nếu không có ngoặc."
-              ],
-              example: "20 + 2^3 × 2 = 20 + 8 × 2 = 20 + 16 = 36."
-            }
+            makeLesson("Bài 1: Tập hợp", "Chương I", "Ký hiệu: x ∈ A (thuộc); x ∉ A (không thuộc); A = {a; b; c}", "Làm quen khái niệm tập hợp và cách mô tả tập hợp.", ["Tập hợp thường đặt bằng chữ in hoa (A, B...).", "Hai cách mô tả: liệt kê phần tử hoặc nêu dấu hiệu đặc trưng.", "Giải thích: khi viết tập hợp, mỗi phần tử chỉ liệt kê một lần."], "A = {0; 1; 2; 3}. 2 ∈ A, 5 ∉ A."),
+            makeLesson("Bài 2: Cách ghi số tự nhiên", "Chương I", "Hệ thập phân: abcd = 1000a + 100b + 10c + d", "Phân biệt số và chữ số, giá trị theo hàng.", ["Có 10 chữ số: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.", "Số La Mã cơ bản: I(1), V(5), X(10).", "Giải thích: số 2026 có chữ số hàng nghìn là 2, hàng chục là 2."], "XIV = 14; XXIV = 24."),
+            makeLesson("Bài 3: Thứ tự trong tập hợp các số tự nhiên", "Chương I", "a < b và b < c ⇒ a < c; tia số: trái nhỏ hơn phải", "So sánh và biểu diễn số tự nhiên trên tia số.", ["Mỗi số tự nhiên có đúng một số liền sau (n + 1).", "Số 0 không có số liền trước trong N.", "Giải thích: trên tia số nằm ngang, số càng xa gốc 0 về bên phải càng lớn."], "0 < 12 < 105."),
+            makeLesson("Bài 4: Phép cộng và phép trừ số tự nhiên", "Chương I", "Giao hoán: a+b = b+a; Kết hợp: (a+b)+c = a+(b+c)", "Tính chất và kỹ năng tính nhẩm, tính hợp lí.", ["Phép trừ thực hiện được khi số bị trừ ≥ số trừ.", "Giải thích: nhóm các số có tổng tròn chục/tròn trăm giúp tránh sai sót."], "37 + 58 + 63 = (37 + 63) + 58 = 158."),
+            makeLesson("Bài 5: Phép nhân và phép chia số tự nhiên", "Chương I", "a × (b + c) = ab + ac; a = b × q + r (0 ≤ r < b)", "Phân phối, chia hết và chia có dư.", ["Không chia cho 0.", "Giải thích: số dư r luôn nhỏ hơn số chia b; nếu r = 0 là phép chia hết."], "25 × 17 × 4 = (25 × 4) × 17 = 1700.")
           ]
         },
         {
-          chapter: "Chương II: Tính chia hết trong N (Giữa học kỳ)",
+          chapter: "Bài 6 – Bài 10: Lũy thừa, Thứ tự tính & Chia hết",
           lessons: [
-            {
-              title: "Bài 11: Ước chung. Ước chung lớn nhất (ƯCLN)",
-              summary: "Tìm ước chung lớn nhất bằng phân tích thừa số nguyên tố.",
-              points: [
-                "ƯCLN(a, b) là số lớn nhất trong tập hợp các ước chung của a và b.",
-                "Cách tìm: Phân tích a, b ra thừa số nguyên tố → chọn thừa số chung → lấy số mũ nhỏ nhất."
-              ],
-              example: "12 = 2²×3; 18 = 2×3² → ƯCLN(12, 18) = 2×3 = 6."
-            },
-            {
-              title: "Bài 12: Bội chung. Bội chung nhỏ nhất (BCNN)",
-              summary: "Tìm bội chung nhỏ nhất phục vụ quy đồng và bài toán chu kỳ.",
-              points: [
-                "BCNN(a, b) là số nhỏ nhất khác 0 trong tập hợp các bội chung.",
-                "Cách tìm: Phân tích ra thừa số nguyên tố → chọn thừa số chung và riêng → lấy số mũ lớn nhất."
-              ],
-              example: "4 = 2²; 6 = 2×3 → BCNN(4, 6) = 2²×3 = 12."
-            }
+            makeLesson("Bài 6: Lũy thừa với số mũ tự nhiên", "Chương I", "a^n = a×a×...×a (n thừa số); a^m·a^n = a^(m+n); a^m:a^n = a^(m-n)", "Viết gọn tích nhiều thừa số bằng nhau.", ["a^1 = a; a^0 = 1 (với a ≠ 0).", "Giải thích: khi chia hai lũy thừa cùng cơ số, ta giữ nguyên cơ số và trừ số mũ."], "2^3 × 2^2 = 2^5 = 32."),
+            makeLesson("Bài 7: Thứ tự thực hiện các phép tính", "Chương I", "Không ngoặc: Lũy thừa → ×, : → +, - ; Có ngoặc: ( ) → [ ] → { }", "Quy tắc tính giá trị biểu thức đúng thứ tự.", ["Giải thích: làm cộng/trừ trước nhân/chia là lỗi phổ biến nhất.", "Kiểm tra lại từng bước xuống dòng."], "20 + 2^3 × 2 = 20 + 16 = 36."),
+            makeLesson("Bài 8: Quan hệ chia hết và tính chất", "Chương II", "Nếu a ⋮ m và b ⋮ m ⇒ (a + b) ⋮ m; (a - b) ⋮ m (a ≥ b)", "Nhận biết chia hết của tổng, hiệu, tích.", ["Nếu a ⋮ m thì k·a ⋮ m.", "Giải thích: nếu chỉ một số hạng chia hết cho m thì tổng chưa chắc chia hết cho m."], "12 ⋮ 3 và 15 ⋮ 3 ⇒ (12 + 15) ⋮ 3."),
+            makeLesson("Bài 9: Dấu hiệu chia hết cho 2, 5, 3, 9", "Chương II", "Chia hết cho 2: tận cùng chẵn; cho 5: 0 hoặc 5; cho 3, 9: tổng chữ số ⋮ 3, 9", "Kiểm tra nhanh tính chia hết.", ["Vừa chia hết cho 2 và 5 ⇔ tận cùng là 0.", "Giải thích: số chia hết cho 9 thì chia hết cho 3, ngược lại chưa chắc."], "405 có tổng chữ số 4+0+5 = 9 ⇒ ⋮ 3 và ⋮ 9."),
+            makeLesson("Bài 10: Số nguyên tố. Hợp số", "Chương II", "Số nguyên tố > 1 chỉ có 2 ước (1 và chính nó); 0 và 1 không là SNT/hợp số", "Phân biệt và phân tích ra thừa số nguyên tố.", ["2 là số nguyên tố chẵn duy nhất.", "Giải thích: hợp số có từ 3 ước trở lên; mọi hợp số đều phân tích được ra TSNT."], "18 = 2 × 3².")
           ]
         },
         {
-          chapter: "Chương III: Số nguyên (Cuối Tập 1)",
+          chapter: "Bài 11 – Bài 14: ƯCLN, BCNN & Số nguyên",
           lessons: [
-            {
-              title: "Bài 14–15: Cộng, trừ số nguyên & Quy tắc dấu ngoặc",
-              summary: "Xử lý dấu âm/dương và phá ngoặc chính xác.",
-              points: [
-                "Cộng hai số nguyên cùng dấu: cộng giá trị tuyệt đối rồi giữ dấu.",
-                "Cộng hai số nguyên khác dấu: lấy số lớn trừ số bé, giữ dấu số lớn hơn.",
-                "Trước ngoặc có dấu '-': đổi dấu tất cả số hạng bên trong; dấu '+': giữ nguyên dấu."
-              ],
-              example: "(-15) + (-25) = -40; -(12 - 5) = -12 + 5 = -7."
-            }
+            makeLesson("Bài 11: Ước chung. ƯCLN", "Chương II", "ƯCLN: tích các TSNT chung với số mũ nhỏ nhất", "Tìm ước chung lớn nhất và rút gọn phân số.", ["Hai số nguyên tố cùng nhau có ƯCLN = 1.", "Giải thích: chỉ lấy thừa số chung, không lấy thừa số riêng khi tìm ƯCLN."], "ƯCLN(12, 18) = 6."),
+            makeLesson("Bài 12: Bội chung. BCNN", "Chương II", "BCNN: tích các TSNT chung và riêng với số mũ lớn nhất", "Tìm bội chung nhỏ nhất và bài toán chu kỳ.", ["Giải thích: khác ƯCLN, BCNN lấy cả thừa số riêng với số mũ lớn nhất."], "BCNN(4, 6) = 12."),
+            makeLesson("Bài 13: Tập hợp các số nguyên", "Chương III", "Z = {..., -2, -1, 0, 1, 2, ...}; số đối của a là -a", "Mở rộng tập số để biểu diễn nhiệt độ, độ cao, nợ.", ["0 không âm cũng không dương.", "Giải thích: hai số đối nhau có tổng bằng 0 và cách đều 0 trên trục số."], "Số đối của -7 là 7."),
+            makeLesson("Bài 14: Phép cộng và phép trừ số nguyên", "Chương III", "Cùng dấu: cộng GTTĐ giữ dấu; Khác dấu: hiệu GTTĐ giữ dấu số lớn; -(a-b) = -a+b", "Tính toán chính xác với số âm.", ["a - b = a + (-b).", "Giải thích: dấu trừ đứng trước ngoặc đổi dấu tất cả các số hạng bên trong."], "(-15) + 28 = +13.")
           ]
         }
       ],
       van: [
         {
-          chapter: "Bài 1: Tôi và các bạn",
+          chapter: "Bài 1 – Bài 14: Đọc hiểu, Tiếng Việt & Viết (Lớp 6)",
           lessons: [
-            {
-              title: "Thực hành tiếng Việt: Từ đơn, từ phức, từ láy",
-              summary: "Phân biệt cấu tạo từ để dùng từ chính xác khi viết văn.",
-              points: [
-                "Từ đơn gồm 1 tiếng; từ phức gồm 2 tiếng trở lên (gồm từ ghép và từ láy).",
-                "Từ láy có quan hệ láy âm đầu hoặc vần (ví dụ: long lanh, lấp lánh, nhỏ nhắn)."
-              ],
-              example: "'long lanh' là từ láy; 'học sinh' là từ ghép."
-            }
-          ]
-        },
-        {
-          chapter: "Bài 2: Gõ cửa trái tim",
-          lessons: [
-            {
-              title: "Biện pháp tu từ so sánh và nhân hóa",
-              summary: "Nhận diện và nêu tác dụng gợi hình, gợi cảm.",
-              points: [
-                "So sánh đối chiếu sự vật này với sự vật khác có nét tương đồng (thường có 'như', 'tựa', 'bằng').",
-                "Nhân hóa dùng từ ngữ chỉ hoạt động, tính chất, cách gọi của con người cho sự vật."
-              ],
-              example: "'Gió thì thầm kể chuyện' → nhân hóa, làm thiên nhiên gần gũi, có hồn."
-            }
+            makeLesson("Bài 1: Tôi và các bạn", "Đọc & Tiếng Việt", "Công thức: Chủ đề + Thông điệp + Biện pháp nghệ thuật", "Kỹ năng đọc truyện đồng thoại và nhận diện người kể chuyện.", ["Ngôi thứ nhất ('tôi') giúp bộc lộ cảm xúc trực tiếp.", "Giải thích: cần chỉ rõ chi tiết nào trong văn bản thể hiện tình bạn."], "Nhận xét tính cách nhân vật qua hành động và lời nói."),
+            makeLesson("Bài 2: Gõ cửa trái tim", "Thơ & Tu từ", "So sánh: A như B | Nhân hóa: gọi/tả vật như người", "Cảm nhận thơ và tác dụng của biện pháp tu từ.", ["Giải thích: khi nêu tác dụng, luôn làm đủ 2 ý: gợi hình/gợi cảm + nhấn mạnh nội dung."], "'Gió thì thầm' → nhân hóa."),
+            makeLesson("Bài 3: Từ đơn, từ phức, từ ghép, từ láy", "Tiếng Việt", "Từ phức = Từ ghép (nghĩa/đẳng lập, chính phụ) + Từ láy (lặp âm/vần)", "Phân loại cấu tạo từ chính xác.", ["Giải thích: 'lung linh' có yếu tố láy âm 'l'; 'xe đạp' là từ ghép."], "Từ láy: lấp lánh, ríu rít."),
+            makeLesson("Bài 4: Yêu thương và chia sẻ", "Đọc & Viết", "Mở bài → Thân bài (sự việc + cảm xúc) → Kết bài", "Viết bài văn kể lại một trải nghiệm đáng nhớ.", ["Giải thích: tránh kể lan man, tập trung vào bước ngoặt cảm xúc."], "Kể lại buổi lao động cùng lớp."),
+            makeLesson("Bài 5: Nghĩa của từ & ngữ cảnh", "Tiếng Việt", "Nghĩa gốc + Nghĩa chuyển (ẩn dụ, hoán dụ) theo ngữ cảnh", "Xác định nghĩa từ trong câu.", ["Giải thích: cùng một từ có thể đổi sắc thái tùy câu văn."], "'Chân bàn' là nghĩa chuyển."),
+            makeLesson("Bài 6: Truyện truyền thuyết", "Văn học dân gian", "Yếu tố kì ảo + Cốt lõi lịch sử + Ý nghĩa tôn vinh", "Hiểu đặc trưng truyền thuyết.", ["Giải thích: yếu tố kì ảo làm tăng sức hấp dẫn và lí tưởng hóa nhân vật."], "Tóm tắt cốt truyện theo trình tự thời gian."),
+            makeLesson("Bài 7: Truyện cổ tích", "Văn học dân gian", "Công thức: Thử thách → Trợ giúp → Chiến thắng cái ác", "Nhận diện mô típ cổ tích.", ["Giải thích: kết thúc có hậu thể hiện ước mơ công bằng của nhân dân."], "Người hiền gặp lành."),
+            makeLesson("Bài 8: Trạng ngữ", "Tiếng Việt", "Trạng ngữ chỉ thời gian, nơi chốn, nguyên nhân, mục đích, phương tiện", "Xác định chức năng trạng ngữ.", ["Giải thích: trạng ngữ có thể đứng đầu, giữa hoặc cuối câu, ngăn cách bằng dấu phẩy."], "Sáng nay, lớp 6A kiểm tra."),
+            makeLesson("Bài 9: Nghị luận ngắn / nêu ý kiến", "Tập làm văn", "Luận điểm rõ ràng + Lí lẽ + Bằng chứng cụ thể", "Trình bày quan điểm thuyết phục.", ["Giải thích: lí lẽ phải gắn trực tiếp với bằng chứng."], "Nêu ý kiến về thói quen đọc sách."),
+            makeLesson("Bài 10: Ca dao & dân ca", "Thơ dân gian", "Thể lục bát (6/8) + Vần lưng + Nhịp điệu", "Cảm thụ vẻ đẹp quê hương.", ["Giải thích: chú ý điệp từ và hình ảnh biểu tượng."], "Câu 6 tiếng, câu 8 tiếng."),
+            makeLesson("Bài 11: Dấu câu (dấu ngoặc kép, dấu hai chấm)", "Tiếng Việt", "Dấu hai chấm báo hiệu giải thích/liệt kê; ngoặc kép dẫn lời/tên tác phẩm", "Dùng dấu câu đúng chuẩn.", ["Giải thích: không lạm dụng dấu ngoặc kép ở từ thông thường."], "Bác Hồ từng dạy: 'Không có gì quý hơn độc lập, tự do.'"),
+            makeLesson("Bài 12: Văn bản thông tin", "Đọc hiểu", "Nhan đề + Sa pô + Đề mục + Bảng/sơ đồ minh họa", "Đọc lấy thông tin nhanh và chính xác.", ["Giải thích: chú ý nguồn số liệu và tính khách quan."], "Tóm tắt ý chính bằng gạch đầu dòng."),
+            makeLesson("Bài 13: Tóm tắt văn bản", "Kỹ năng viết", "Giữ ý chính + Bỏ chi tiết phụ + Đúng trình tự", "Rèn khả năng cô đọng thông tin.", ["Giải thích: không đưa ý kiến cá nhân vào phần tóm tắt thuần túy."], "Tóm tắt truyện trong 4–5 câu."),
+            makeLesson("Bài 14: Ôn tập & mở rộng đọc viết", "Tổng hợp", "Kiểm tra: Đọc hiểu (4đ) + Tiếng Việt (2đ) + Viết (4đ)", "Hệ thống hóa kỹ năng cả giai đoạn.", ["Giải thích: đọc kĩ yêu cầu đề và chia thời gian hợp lí."], "Lập dàn ý trước khi viết đoạn.")
           ]
         }
       ],
       anh: [
         {
-          chapter: "Units 1–3 (Đầu & giữa học kỳ)",
+          chapter: "Bài 1 – Bài 14: Ngữ pháp & Giao tiếp lớp 6",
           lessons: [
-            {
-              title: "Unit 1: My New School — Present Simple",
-              summary: "Thì hiện tại đơn diễn tả thói quen, sự thật hiển nhiên.",
-              points: [
-                "I/You/We/They + V; He/She/It + V(s/es).",
-                "Phủ định: don't / doesn't + V nguyên mẫu.",
-                "Trạng từ tần suất (always, usually, sometimes...) đứng trước động từ thường."
-              ],
-              example: "She goes to school by bike every day. She doesn't ride a bus."
-            }
-          ]
-        },
-        {
-          chapter: "Units 4–6 (Tiếp nối học kỳ)",
-          lessons: [
-            {
-              title: "Unit 4 & 6: So sánh hơn & should/shouldn't",
-              summary: "So sánh tính chất và đưa ra lời khuyên.",
-              points: [
-                "Tính từ ngắn: adj-er + than (bigger, taller). Tính từ dài: more + adj + than.",
-                "should: nên làm gì; shouldn't: không nên làm gì."
-              ],
-              example: "We should clean our house before Tet."
-            }
+            makeLesson("Bài 1: My New School – Present Simple", "Unit 1", "S + V(s/es) | Don't/Doesn't + V | Do/Does + S + V?", "Thói quen, lịch trình và sự thật.", ["Giải thích: he/she/it thêm -s/-es; câu phủ định/nghi vấn trả về V nguyên mẫu."], "She walks to school every day."),
+            makeLesson("Bài 2: Adverbs of Frequency", "Unit 1", "always (100%) > usually > often > sometimes > never (0%)", "Vị trí trạng từ tần suất.", ["Giải thích: đứng trước động từ thường, sau 'to be'."], "I am never late for class."),
+            makeLesson("Bài 3: My House – Prepositions of Place", "Unit 2", "in, on, under, next to, behind, in front of, between", "Mô tả vị trí đồ vật.", ["Giải thích: phân biệt 'in front of' (trước) và 'behind' (sau)."], "The lamp is next to the bed."),
+            makeLesson("Bài 4: Possessive Case & Room Vocab", "Unit 2", "Singular: Name's | Plural ending -s: students'", "Sở hữu cách trong tiếng Anh.", ["Giải thích: dùng để chỉ đồ vật thuộc về ai."], "Nam's desk is clean."),
+            makeLesson("Bài 5: My Friends – Present Continuous", "Unit 3", "S + am/is/are + V-ing | Signal: now, right now, look!", "Hành động đang diễn ra.", ["Giải thích: không nhầm với hiện tại đơn chỉ thói quen."], "They are playing football now."),
+            makeLesson("Bài 6: Contrast Present Simple & Continuous", "Unit 3", "Habit (Simple) vs Happening now (Continuous)", "Phân biệt hai thì cơ bản.", ["Giải thích: dựa vào dấu hiệu thời gian để chọn thì."], "He usually reads, but now he is drawing."),
+            makeLesson("Bài 7: My Neighbourhood – Comparatives", "Unit 4", "Short adj: adj-er + than | Long adj: more + adj + than", "So sánh hơn.", ["Giải thích: good → better; bad → worse; big → bigger."], "This street is wider than that one."),
+            makeLesson("Bài 8: Asking for Directions", "Unit 4", "Turn left/right, Go straight, on the corner", "Giao tiếp chỉ đường.", ["Giải thích: dùng câu mệnh lệnh ngắn gọn, rõ ràng."], "Go straight and turn left."),
+            makeLesson("Bài 9: Natural Wonders – Countable/Uncountable", "Unit 5", "Countable (a/an/many) | Uncountable (much/some)", "Danh từ đếm được và không đếm được.", ["Giải thích: water, rice, information không thêm -s."], "There is some water in the bottle."),
+            makeLesson("Bài 10: Must / Mustn't", "Unit 5", "Must = bắt buộc | Mustn't = cấm", "Quy định và an toàn.", ["Giải thích: mustn't mạnh hơn shouldn't."], "You mustn't litter here."),
+            makeLesson("Bài 11: Our Tet Holiday – Should/Shouldn't", "Unit 6", "Should = nên | Shouldn't = không nên", "Đưa ra lời khuyên.", ["Giải thích: sau should/shouldn't luôn là V nguyên mẫu."], "We should clean our house."),
+            makeLesson("Bài 12: Some / Any", "Unit 6", "Some (+ / lời mời) | Any (- / ?)", "Xác định lượng từ.", ["Giải thích: dùng 'some' khi mời/đề nghị lịch sự."], "Would you like some tea?"),
+            makeLesson("Bài 13: Reading & Writing Emails", "Skills", "Greeting → Main ideas → Closing", "Viết thư ngắn về trường/nhà.", ["Giải thích: chia đoạn rõ ràng, viết câu đủ chủ vị."], "Hi Minh, let me tell you about my school."),
+            makeLesson("Bài 14: Review & Speaking Practice", "Consolidation", "Check tenses, comparatives, modals", "Củng cố phản xạ giao tiếp.", ["Giải thích: tự đọc to ví dụ để nhớ cấu trúc."], "Compare two places in your town.")
           ]
         }
       ],
       khtn: [
         {
-          chapter: "Mở đầu & Đo lường",
+          chapter: "Bài 1 – Bài 14: Mở đầu, Đo lường, Chất & Tế bào",
           lessons: [
-            {
-              title: "Bài 3–7: Đo chiều dài, khối lượng, thời gian, nhiệt độ",
-              summary: "Đơn vị SI và cách đọc số đo đúng vạch chia.",
-              points: [
-                "Đơn vị chuẩn SI: mét (m), kilôgam (kg), giây (s), Kenvin (K).",
-                "Đặt mắt vuông góc với mặt thước/thang đo và ghi đơn vị sau kết quả."
-              ],
-              example: "Đo chiều dài bàn học bằng thước có ĐCNN 1 mm."
-            }
-          ]
-        },
-        {
-          chapter: "Chất & Tế bào",
-          lessons: [
-            {
-              title: "Bài 16 & 17: Hỗn hợp và Tế bào",
-              summary: "Phân biệt hỗn hợp đồng nhất/không đồng nhất và cấu tạo tế bào.",
-              points: [
-                "Hỗn hợp đồng nhất có thành phần đồng đều (nước muối loãng).",
-                "Tế bào là đơn vị cơ sở của sự sống; tế bào thực vật có thành tế bào và lục lạp."
-              ],
-              example: "Lọc cát khỏi hỗn hợp cát và nước bằng phễu có giấy lọc."
-            }
+            makeLesson("Bài 1: Giới thiệu KHTN", "Mở đầu", "Các lĩnh vực: Vật lí, Hóa học, Sinh học, Trái Đất, Thiên văn", "Hiểu đối tượng nghiên cứu của KHTN.", ["Giải thích: các lĩnh vực liên kết chặt chẽ với nhau."], "Nghiên cứu sự bay hơi của nước."),
+            makeLesson("Bài 2: An toàn trong phòng thực hành", "Mở đầu", "Kí hiệu cảnh báo + Đọc nhãn hóa chất + Tuân thủ hướng dẫn", "Phòng tránh tai nạn thí nghiệm.", ["Giải thích: không tự ý pha trộn hóa chất."], "Đeo kính bảo hộ khi làm thí nghiệm."),
+            makeLesson("Bài 3: Kính lúp & Kính hiển vi", "Mở đầu", "Độ bội giác = kích thước ảnh / kích thước vật", "Quan sát vật nhỏ và tế bào.", ["Giải thích: điều chỉnh từ vật kính nhỏ đến lớn."], "Quan sát tế bào biểu bì hành."),
+            makeLesson("Bài 4: Đo chiều dài", "Đo lường", "Đơn vị SI: mét (m) | ĐCNN: độ chia nhỏ nhất", "Đo chiều dài chính xác.", ["Giải thích: đặt mắt vuông góc với thước."], "1 m = 100 cm = 1000 mm."),
+            makeLesson("Bài 5: Đo khối lượng", "Đo lường", "Đơn vị SI: kilôgam (kg) | GHĐ: giới hạn đo", "Sử dụng cân đúng cách.", ["Giải thích: hiệu chỉnh cân về vạch 0 trước khi cân."], "1 kg = 1000 g."),
+            makeLesson("Bài 6: Đo thời gian", "Đo lường", "Đơn vị SI: giây (s) | 1 phút = 60 s", "Đo thời gian bằng đồng hồ.", ["Giải thích: bấm bắt đầu/kết thúc đúng thời điểm."], "Dùng đồng hồ bấm giây đo chạy cự li ngắn."),
+            makeLesson("Bài 7: Đo nhiệt độ", "Đo lường", "t(°C) = T(K) - 273,15", "Nhận biết các loại nhiệt kế.", ["Giải thích: không dùng nhiệt kế y tế đo nước sôi."], "0°C = 273,15 K."),
+            makeLesson("Bài 8: Sự đa dạng của chất", "Chất", "Vật thể (tự nhiên/nhân tạo) cấu tạo từ chất", "Phân biệt vật thể và chất.", ["Giải thích: một chất có thể tạo nên nhiều vật thể."], "Nhôm làm nồi, dây điện."),
+            makeLesson("Bài 9: Tính chất của chất", "Chất", "Tính chất vật lí (màu, mùi, nhiệt độ sôi) & hóa học", "Nhận biết tính chất chất.", ["Giải thích: quan sát trực tiếp hoặc đo lường."], "Nước tinh khiết không màu, không mùi."),
+            makeLesson("Bài 10: Ba thể của chất", "Chất", "Rắn (hình dạng, thể tích cố định) — Lỏng — Khí", "Giải thích sự chuyển thể.", ["Giải thích: thay đổi nhiệt độ làm thay đổi chuyển động hạt."], "Nóng chảy, đông đặc, bay hơi, ngưng tụ."),
+            makeLesson("Bài 11: Oxygen & Không khí", "Chất", "Không khí ≈ 78% N2, 21% O2, 1% khí khác", "Vai trò của oxygen.", ["Giải thích: oxygen duy trì sự cháy và hô hấp."], "Dập tắt đám cháy nhỏ bằng cách cách li O2."),
+            makeLesson("Bài 12: Một số vật liệu phổ biến", "Chất", "Kim loại, nhựa, gỗ, thủy tinh, gốm", "Chọn vật liệu phù hợp.", ["Giải thích: cân nhắc độ bền, dẫn điện, giá thành."], "Dùng nhựa cách điện bọc dây dẫn."),
+            makeLesson("Bài 13: Nhiên liệu & Nguyên liệu", "Chất", "Nhiên liệu (tỏa nhiệt) | Nguyên liệu (chế biến)", "Sử dụng tiết kiệm, an toàn.", ["Giải thích: đốt cháy không hoàn toàn sinh khí độc."], "Than đá, khí gas, quặng sắt."),
+            makeLesson("Bài 14: Hỗn hợp & Tách chất", "Chất", "Lọc, cô cạn, chiết, lắng", "Tách chất ra khỏi hỗn hợp.", ["Giải thích: chọn phương pháp dựa vào tính chất khác nhau."], "Lọc cát khỏi nước bằng phễu.")
           ]
         }
       ],
       lsdl: [
         {
-          chapter: "Bản đồ & Trái Đất",
+          chapter: "Bài 1 – Bài 14: Bản đồ, Trái Đất & Lịch sử cổ đại",
           lessons: [
-            {
-              title: "Kinh tuyến, vĩ tuyến & Chuyển động của Trái Đất",
-              summary: "Xác định tọa độ và giải thích ngày đêm.",
-              points: [
-                "Kinh tuyến gốc 0°; vĩ tuyến gốc là Xích đạo 0°.",
-                "Trái Đất tự quay từ Tây sang Đông trong khoảng 24 giờ → sinh ra ngày và đêm luân phiên."
-              ],
-              example: "Việt Nam nằm ở bán cầu Bắc và bán cầu Đông."
-            }
-          ]
-        },
-        {
-          chapter: "Lịch sử cổ đại",
-          lessons: [
-            {
-              title: "Các nền văn minh cổ đại phương Đông",
-              summary: "Ai Cập, Lưỡng Hà, Ấn Độ, Trung Quốc.",
-              points: [
-                "Hình thành bên lưu vực các sông lớn nhờ đất phù sa và nguồn nước.",
-                "Đóng góp sớm về chữ viết, lịch pháp, toán học và kiến trúc."
-              ],
-              example: "Văn minh Ai Cập gắn với sông Nin."
-            }
+            makeLesson("Bài 1: Lịch sử là gì?", "Lịch sử", "Thời gian lịch sử: năm, thập kỉ, thế kỉ, thiên niên kỉ", "Hiểu cách tính thời gian.", ["Giải thích: 1 thế kỉ = 100 năm."], "Năm 2026 thuộc thế kỉ XXI."),
+            makeLesson("Bài 2: Nguồn sử liệu", "Lịch sử", "Tư liệu hiện vật, chữ viết, truyền miệng, gốc", "Phân biệt các loại tư liệu.", ["Giải thích: đối chiếu nhiều nguồn để tăng độ tin cậy."], "Trống đồng là tư liệu hiện vật."),
+            makeLesson("Bài 3: Hệ thống kinh, vĩ tuyến & Tọa độ", "Địa lí", "Kinh tuyến gốc 0°; Vĩ tuyến gốc Xích đạo 0°", "Xác định tọa độ địa lí.", ["Giải thích: ghi vĩ độ trước, kinh độ sau."], "Việt Nam ở bán cầu Bắc và Đông."),
+            makeLesson("Bài 4: Kí hiệu & Bảng chú giải bản đồ", "Địa lí", "Điểm, đường, diện tích; Tỉ lệ bản đồ", "Đọc thông tin trên bản đồ.", ["Giải thích: luôn xem chú giải trước khi đọc bản đồ."], "Tỉ lệ 1:100.000."),
+            makeLesson("Bài 5: Tìm đường đi trên bản đồ", "Địa lí", "4 hướng chính (B, N, Đ, T) & hướng trung gian", "Xác định phương hướng.", ["Giải thích: áp dụng khi đi thực địa hoặc đọc lược đồ."], "Đông Bắc nằm giữa Đông và Bắc."),
+            makeLesson("Bài 6: Trái Đất trong Hệ Mặt Trời", "Địa lí", "Hành tinh thứ 3 tính từ Mặt Trời", "Điều kiện sự sống trên Trái Đất.", ["Giải thích: có nước lỏng, khí quyển và nhiệt độ phù hợp."], "Khoảng cách vừa phải với Mặt Trời."),
+            makeLesson("Bài 7: Chuyển động tự quay của Trái Đất", "Địa lí", "Quay Tây → Đông (24h) | Lực Coriolis", "Hiện tượng ngày đêm luân phiên.", ["Giải thích: nhờ trục nghiêng và tự quay nên có ngày đêm."], "Giờ địa phương thay đổi theo kinh độ."),
+            makeLesson("Bài 8: Chuyển động quanh Mặt Trời", "Địa lí", "365 ngày 6 giờ | 5 mùa/vĩ độ & các mùa", "Hiện tượng các mùa và ngày đêm dài ngắn.", ["Giải thích: trục nghiêng không đổi khi chuyển động."], "Bán cầu Bắc hạ chí vào tháng 6."),
+            makeLesson("Bài 9: Cấu tạo bên trong Trái Đất", "Địa lí", "Vỏ Trái Đất → Manti → Nhân", "Đặc điểm các lớp.", ["Giải thích: lớp vỏ mỏng nhất nhưng là nơi con người sinh sống."], "Động đất, núi lửa liên quan vỏ Trái Đất."),
+            makeLesson("Bài 10: Xã hội nguyên thủy", "Lịch sử", "Công cụ đá → Kim loại → Công xã thị tộc", "Sự tiến bộ của con người.", ["Giải thích: công cụ tốt hơn giúp tăng năng suất lao động."], "Phát minh ra lửa và trồng trọt."),
+            makeLesson("Bài 11: Xã hội có giai cấp & Nhà nước", "Lịch sử", "Tư hữu xuất hiện → Phân hóa giàu nghèo", "Hình thành nhà nước sơ khai.", ["Giải thích: cần luật lệ và quản lí thủy lợi."], "Nhà nước cổ đại Ai Cập, Lưỡng Hà."),
+            makeLesson("Bài 12: Ai Cập & Lưỡng Hà cổ đại", "Lịch sử", "Gắn với sông Nin, Tigris & Euphrates", "Thành tựu văn minh.", ["Giải thích: chữ tượng hình, lịch mặt trời, kim tự tháp."], "Kim tự tháp Giza."),
+            makeLesson("Bài 13: Ấn Độ cổ đại", "Lịch sử", "Sông Ấn, sông Hằng | Chữ số 0, Phật giáo", "Đóng góp văn hóa phương Đông.", ["Giải thích: ảnh hưởng sâu rộng tới khu vực."], "Hệ thống chữ số Ả Rập có nguồn gốc Ấn Độ."),
+            makeLesson("Bài 14: Trung Quốc cổ đại", "Lịch sử", "Hoàng Hà, Trường Giang | Giấy, la bàn, thuốc súng", "Tứ đại phát minh.", ["Giải thích: thúc đẩy giao lưu văn hóa thế giới."], "Vạn Lý Trường Thành.")
           ]
         }
       ],
       tinhoc: [
         {
-          chapter: "Thông tin & Mạng máy tính",
+          chapter: "Bài 1 – Bài 14: Thông tin, Dữ liệu & Mạng máy tính",
           lessons: [
-            {
-              title: "Bài 1–3: Thông tin, dữ liệu & đơn vị đo",
-              summary: "Phân biệt thông tin/dữ liệu và quy đổi Bit - Byte.",
-              points: [
-                "Dữ liệu là vật mang tin (chữ, số, hình ảnh, âm thanh); thông tin là ý nghĩa hiểu được.",
-                "1 Byte = 8 Bit; 1 KB = 1024 Byte."
-              ],
-              example: "File ảnh 2 KB có dung lượng khoảng 2 × 1024 Byte."
-            }
+            makeLesson("Bài 1: Thông tin và dữ liệu", "Chủ đề A", "Dữ liệu → Xử lí → Thông tin", "Phân biệt dữ liệu và thông tin.", ["Giải thích: dữ liệu là dạng thể hiện, thông tin là ý nghĩa."], "Điểm số là dữ liệu; kết quả xếp loại là thông tin."),
+            makeLesson("Bài 2: Xử lí thông tin", "Chủ đề A", "Thu nhận → Xử lí → Lưu trữ / Truyền", "Quy trình thông tin.", ["Giải thích: máy tính hỗ trợ xử lí nhanh và chính xác."], "Tra cứu từ điển trực tuyến."),
+            makeLesson("Bài 3: Đơn vị đo dung lượng thông tin", "Chủ đề A", "1 Byte = 8 bit; 1 KB ≈ 1024 B; 1 MB ≈ 1024 KB", "Quy đổi dung lượng tệp.", ["Giải thích: dùng để ước lượng bộ nhớ."], "Ảnh 2 MB chứa được nhiều hơn ảnh 500 KB."),
+            makeLesson("Bài 4: Máy tính – những người bạn", "Chủ đề B", "Phần cứng (CPU, RAM, I/O) + Phần mềm", "Cấu tạo cơ bản máy tính.", ["Giải thích: bàn phím là thiết bị vào, màn hình là thiết bị ra."], "Chuột, bàn phím, loa, máy in."),
+            makeLesson("Bài 5: Làm quen với hệ điều hành", "Chủ đề C", "Quản lí tệp, thư mục, thiết bị và ứng dụng", "Tổ chức lưu trữ khoa học.", ["Giải thích: đặt tên tệp rõ nghĩa, phân thư mục theo môn."], "Thư mục Lop6/Toan/Bai1."),
+            makeLesson("Bài 6: Mạng máy tính & Internet", "Chủ đề D", "LAN / WAN / Internet | Giao thức TCP/IP", "Kết nối và chia sẻ tài nguyên.", ["Giải thích: giúp trao đổi thông tin toàn cầu."], "Học trực tuyến qua trình duyệt."),
+            makeLesson("Bài 7: An toàn thông tin trên mạng", "Chủ đề D", "Mật khẩu mạnh + Không bấm link lạ + 2FA", "Tự bảo vệ tài khoản.", ["Giải thích: không chia sẻ mã OTP cho người khác."], "Kết hợp chữ hoa, thường, số, kí tự đặc biệt."),
+            makeLesson("Bài 8: Bản quyền & Ứng xử số", "Chủ đề E", "Tôn trọng tác giả + Trích nguồn + Văn minh", "Ứng xử có trách nhiệm.", ["Giải thích: không sao chép nguyên văn không ghi nguồn."], "Xin phép khi dùng ảnh của người khác."),
+            makeLesson("Bài 9: Tìm kiếm thông tin hiệu quả", "Chủ đề F", "Từ khóa ngắn gọn + Dấu ngoặc kép cho cụm từ", "Lọc nguồn đáng tin cậy.", ["Giải thích: kiểm chứng thông tin ở nhiều nguồn."], "Tìm 'SGK Toan 6 Tap 1'."),
+            makeLesson("Bài 10: Soạn thảo văn bản cơ bản", "Chủ đề F", "Định dạng đoạn, căn lề, chèn bảng/hình", "Trình bày tài liệu đẹp.", ["Giải thích: thống nhất phông và cỡ chữ."], "Báo cáo nhóm môn Khoa học tự nhiên."),
+            makeLesson("Bài 11: Trình bày thông tin trực quan", "Chủ đề F", "Sơ đồ tư duy, bảng so sánh, biểu đồ", "Dễ hiểu, dễ nhớ.", ["Giải thích: ưu tiên ý ngắn gọn thay vì chữ dày đặc."], "Sơ đồ phân loại số tự nhiên."),
+            makeLesson("Bài 12: Thuật toán & Mô tả", "Chủ đề G", "Input → Các bước tuần tự/rẽ nhánh → Output", "Tư duy giải quyết vấn đề.", ["Giải thích: bước rõ ràng, không mơ hồ."], "Thuật toán tìm số lớn nhất."),
+            makeLesson("Bài 13: Cấu trúc rẽ nhánh trong thuật toán", "Chủ đề G", "Nếu <điều kiện> thì <việc 1> [ngược lại <việc 2>]", "Ra quyết định trong thuật toán.", ["Giải thích: kiểm tra điều kiện đúng/sai trước khi thực hiện."], "Nếu điểm ≥ 5 thì Đạt."),
+            makeLesson("Bài 14: Thực hành tổng hợp Tin học", "Tổng hợp", "Kết hợp tìm kiếm, xử lí, trình bày", "Hoàn thiện sản phẩm số.", ["Giải thích: kiểm tra lỗi chính tả và định dạng trước khi nộp."], "Tạo bản tóm tắt bài học.")
           ]
         }
       ],
       congnghe: [
         {
-          chapter: "Nhà ở & Thực phẩm",
+          chapter: "Bài 1 – Bài 14: Nhà ở, Thực phẩm & An toàn gia đình",
           lessons: [
-            {
-              title: "Bài 1–5: Ngôi nhà thông minh & bảo quản thực phẩm",
-              summary: "Nguyên tắc giữ vệ sinh và an toàn trong gia đình.",
-              points: [
-                "Không đưa đồ nóng vào tủ lạnh ngay vì làm tăng nhiệt độ và giảm chất lượng thực phẩm.",
-                "Phân loại thực phẩm sống/chín và giữ nhiệt độ phù hợp."
-              ],
-              example: "Để canh nguội bớt trước khi đậy nắp và cất tủ lạnh."
-            }
+            makeLesson("Bài 1: Các khu vực chức năng trong nhà", "Nhà ở", "Tiếp khách, nấu ăn, ngủ nghỉ, vệ sinh, học tập", "Bố trí không gian hợp lí.", ["Giải thích: tách biệt khu ẩm ướt và khu khô ráo."], "Bếp gần nguồn nước và thông gió."),
+            makeLesson("Bài 2: Xây dựng nhà ở", "Nhà ở", "Vật liệu + Quy trình (móng, khung, hoàn thiện)", "Hiểu kết cấu nhà.", ["Giải thích: chọn vật liệu phù hợp khí hậu."], "Chống nóng mái nhà."),
+            makeLesson("Bài 3: Ngôi nhà thông minh", "Nhà ở", "Cảm biến + Điều khiển tự động + Tiết kiệm năng lượng", "Ứng dụng công nghệ.", ["Giải thích: tăng tiện nghi và an toàn."], "Tự tắt đèn khi không có người."),
+            makeLesson("Bài 4: Thực phẩm & Dinh dưỡng", "Thực phẩm", "4 nhóm chất: chất đạm, đường bột, chất béo, vitamin & khoáng", "Ăn uống cân đối.", ["Giải thích: đa dạng thực phẩm mỗi bữa."], "Rau xanh cung cấp chất xơ và vitamin."),
+            makeLesson("Bài 5: Bảo quản thực phẩm", "Thực phẩm", "Làm lạnh, làm khô, đóng hộp, ướp muối/đường", "Kéo dài thời gian sử dụng.", ["Giải thích: để nguội thức ăn trước khi cất tủ lạnh."], "Rã đông đúng cách."),
+            makeLesson("Bài 6: Chế biến thực phẩm", "Thực phẩm", "Không dùng nhiệt (trộn) | Dùng nhiệt (luộc, hấp, chiên, xào)", "Giữ giá trị dinh dưỡng.", ["Giải thích: kiểm soát nhiệt độ và thời gian nấu."], "Luộc rau đậy vung ban đầu, mở vung giữ màu xanh."),
+            makeLesson("Bài 7: An toàn thực phẩm", "Thực phẩm", "Tách riêng sống/chín + Rửa tay + Nấu chín kỹ", "Phòng ngộ độc.", ["Giải thích: dùng riêng dao, thớt cho thực phẩm sống."], "Kiểm tra hạn sử dụng."),
+            makeLesson("Bài 8: Xây dựng thực đơn", "Thực phẩm", "Đủ món, cân đối dinh dưỡng, phù hợp ngân sách", "Lập thực đơn gia đình.", ["Giải thích: tính đến sở thích và khẩu vị thành viên."], "Thực đơn bữa trưa cuối tuần."),
+            makeLesson("Bài 9: Trang phục & Chức năng", "Trang phục", "Bảo vệ cơ thể + Thẩm mỹ + Phù hợp hoàn cảnh", "Chọn trang phục đúng.", ["Giải thích: ưu tiên thoáng mát khi vận động."], "Đồng phục đi học, đồ thể thao."),
+            makeLesson("Bài 10: Lựa chọn & Bảo quản trang phục", "Trang phục", "Đọc nhãn mác giặt là + Phân loại màu", "Giữ quần áo bền đẹp.", ["Giải thích: tránh phơi nắng gắt làm bạc màu."], "Giặt riêng đồ trắng và đồ màu."),
+            makeLesson("Bài 11: Đồ dùng điện trong gia đình", "An toàn", "Công suất (W) | Điện năng A = P × t", "Sử dụng an toàn, tiết kiệm.", ["Giải thích: rút phích cắm khi không dùng lâu."], "Tắt quạt, đèn khi rời phòng."),
+            makeLesson("Bài 12: Phòng tránh tai nạn điện", "An toàn", "Không chạm tay ướt vào ổ cắm + Kiểm tra dây", "Bảo vệ tính mạng.", ["Giải thích: ngắt cầu dao trước khi sửa chữa."], "Dùng bút thử điện khi cần."),
+            makeLesson("Bài 13: Phòng cháy chữa cháy tại nhà", "An toàn", "Ngắt nguồn → Báo động → Thoát nạn đúng cách", "Kĩ năng ứng phó.", ["Giải thích: cúi thấp người tránh hít khói độc."], "Không dùng nước dập cháy điện/xăng."),
+            makeLesson("Bài 14: Thực hành gia đình", "Tổng hợp", "Lập kế hoạch dọn dẹp & nấu ăn an toàn", "Vận dụng thực tế.", ["Giải thích: ghi lại lưu ý sau mỗi lần thực hành."], "Checklist an toàn nhà bếp.")
           ]
         }
       ],
       gdcd: [
         {
-          chapter: "Phẩm chất & Kỹ năng",
+          chapter: "Bài 1 – Bài 14: Phẩm chất, Đạo đức & Kĩ năng sống",
           lessons: [
-            {
-              title: "Bài 1–4: Truyền thống gia đình & tôn trọng sự thật",
-              summary: "Ứng xử đúng mực trong gia đình và trường lớp.",
-              points: [
-                "Giữ gìn truyền thống tốt đẹp qua việc làm thiết thực hằng ngày.",
-                "Tôn trọng sự thật: nói đúng, không che giấu lỗi sai, bảo vệ điều đúng."
-              ],
-              example: "Nhận lỗi khi làm sai và sửa lại bài đúng hạn."
-            }
+            makeLesson("Bài 1: Tự hào về truyền thống gia đình, dòng họ", "Đạo đức", "Biết ơn → Giữ gìn → Phát huy", "Trân trọng cội nguồn.", ["Giải thích: thể hiện qua việc làm thiết thực hằng ngày."], "Chăm sóc ông bà, giữ gìn kỉ vật."),
+            makeLesson("Bài 2: Yêu thương con người", "Đạo đức", "Đồng cảm + Tôn trọng + Giúp đỡ đúng cách", "Xây dựng tập thể đoàn kết.", ["Giải thích: giúp đỡ không kèm kì thị hay phô trương."], "Hỗ trợ bạn học yếu."),
+            makeLesson("Bài 3: Siêng năng, kiên trì", "Đạo đức", "Chăm chỉ + Bền bỉ vượt khó", "Rèn thói quen học tập.", ["Giải thích: kiên trì giúp đạt mục tiêu dài hạn."], "Lập thời gian biểu ôn bài đều đặn."),
+            makeLesson("Bài 4: Tôn trọng sự thật", "Đạo đức", "Trung thực + Nhận lỗi + Bảo vệ điều đúng", "Xây dựng niềm tin.", ["Giải thích: nói thật dù đôi khi khó khăn."], "Không gian lận kiểm tra."),
+            makeLesson("Bài 5: Tự lập", "Đạo đức", "Tự làm việc của mình + Chịu trách nhiệm", "Trưởng thành trong cuộc sống.", ["Giải thích: biết nhờ hỗ trợ khi thật sự cần."], "Tự chuẩn bị sách vở, đồ dùng."),
+            makeLesson("Bài 6: Biết ơn", "Đạo đức", "Ghi nhận công lao + Đáp lại bằng hành động", "Nuôi dưỡng lòng nhân ái.", ["Giải thích: lời cảm ơn chân thành và thái độ kính trọng."], "Tri ân thầy cô, cha mẹ."),
+            makeLesson("Bài 7: Yêu thiên nhiên", "Đạo đức", "Bảo vệ môi trường + Tiết kiệm tài nguyên", "Sống hài hòa với tự nhiên.", ["Giải thích: hành động nhỏ tạo tác động lớn."], "Phân loại rác, trồng cây."),
+            makeLesson("Bài 8: Công dân nước Cộng hòa XHCN Việt Nam", "Pháp luật", "Quyền và nghĩa vụ cơ bản", "Nhận thức công dân.", ["Giải thích: gắn quyền lợi với trách nhiệm."], "Thực hiện nội quy trường lớp."),
+            makeLesson("Bài 9: Quyền và nghĩa vụ học tập", "Pháp luật", "Được học tập + Nghĩa vụ chuyên cần, tôn trọng", "Bảo vệ quyền lợi chính đáng.", ["Giải thích: học tập suốt đời là nền tảng."], "Hoàn thành nhiệm vụ học tập."),
+            makeLesson("Bài 10: Quyền và nghĩa vụ bảo vệ Tổ quốc", "Pháp luật", "Yêu nước + Cảnh giác + Rèn luyện", "Trách nhiệm công dân trẻ.", ["Giải thích: học tốt và giữ gìn an ninh trật tự."], "Tham gia hoạt động truyền thống."),
+            makeLesson("Bài 11: Kĩ năng nhận diện nguy cơ bị xâm hại", "Kĩ năng", "Quy tắc vùng an toàn + Từ chối + Tìm giúp đỡ", "Tự bảo vệ bản thân.", ["Giải thích: nói ngay với người lớn tin cậy."], "Không đi theo người lạ."),
+            makeLesson("Bài 12: Kĩ năng phòng tránh bạo lực học đường", "Kĩ năng", "Kiềm chế cảm xúc + Giải quyết hòa bình", "Xây dựng trường học an toàn.", ["Giải thích: báo thầy cô khi thấy dấu hiệu bất thường."], "Lắng nghe và tôn trọng khác biệt."),
+            makeLesson("Bài 13: Phòng tránh tệ nạn xã hội", "Kĩ năng", "Nói không + Chọn bạn tốt + Hoạt động lành mạnh", "Giữ vững lối sống tích cực.", ["Giải thích: nhận diện sớm rủ rê xấu."], "Tham gia câu lạc bộ thể thao."),
+            makeLesson("Bài 14: Thực hành ứng xử & đánh giá", "Tổng hợp", "Tình huống → Phân tích → Hành động đúng", "Củng cố thái độ sống.", ["Giải thích: đặt mình vào vị trí người khác trước khi phản ứng."], "Đóng vai xử lí mâu thuẫn nhóm.")
           ]
         }
       ]
     };
 
     const theoryLessons = {
-      toan: { title: "📐 Lý thuyết tổng quan Toán học lớp 6", summary: "Tập hợp, lũy thừa, chia hết, ƯCLN - BCNN, số nguyên và hình phẳng cơ bản.", points: ["a^n = a × a × ... × a (n thừa số a).", "Thứ tự phép tính: Ngoặc → Lũy thừa → Nhân, chia → Cộng, trừ.", "ƯCLN & BCNN dùng phân tích thừa số nguyên tố.", "Cộng trừ số nguyên cần chú ý dấu ngoặc."] },
-      van: { title: "📖 Lý thuyết tổng quan Ngữ văn lớp 6", summary: "Cấu tạo từ, biện pháp tu từ và viết bài kể trải nghiệm.", points: ["Phân biệt từ đơn, từ ghép, từ láy.", "So sánh và nhân hóa giúp tăng sức gợi hình.", "Câu văn cần đủ chủ ngữ, vị ngữ và đúng chính tả."] },
-      anh: { title: "🌐 Lý thuyết tổng quan Tiếng Anh lớp 6", summary: "Present Simple, Present Continuous, so sánh hơn và should/shouldn't.", points: ["He/She/It + V(s/es) ở hiện tại đơn.", "Tính từ ngắn thêm -er; tính từ dài dùng more + adj.", "Dùng should/shouldn't khi đưa ra lời khuyên."] },
-      khtn: { title: "🔬 Lý thuyết tổng quan Khoa học tự nhiên lớp 6", summary: "Đo lường SI, các thể của chất, hỗn hợp và tế bào.", points: ["Đơn vị SI: m, kg, s, K.", "Phân biệt chất tinh khiết và hỗn hợp.", "Tế bào là đơn vị cơ sở của sự sống."] },
-      lsdl: { title: "🌍 Lý thuyết tổng quan Lịch sử & Địa lí lớp 6", summary: "Bản đồ, chuyển động Trái Đất và văn minh cổ đại.", points: ["Trái Đất tự quay từ Tây sang Đông.", "Kinh tuyến gốc 0°, vĩ tuyến gốc Xích đạo.", "Văn minh cổ đại gắn với các lưu vực sông lớn."] },
-      tinhoc: { title: "💻 Lý thuyết tổng quan Tin học lớp 6", summary: "Thông tin, dữ liệu, đơn vị đo và Internet.", points: ["1 Byte = 8 Bit.", "Quy trình: Thu nhận → Xử lí → Lưu trữ/Truyền.", "Bảo vệ tài khoản và tìm kiếm thông tin có chọn lọc."] },
-      congnghe: { title: "🛠️ Lý thuyết tổng quan Công nghệ lớp 6", summary: "Nhà ở, ngôi nhà thông minh và bảo quản thực phẩm.", points: ["Tổ chức không gian sống gọn gàng, đủ ánh sáng.", "Bảo quản thực phẩm đúng nhiệt độ và vệ sinh.", "An toàn điện và nhiệt trong gia đình."] },
-      gdcd: { title: "⚖️ Lý thuyết tổng quan Giáo dục công dân lớp 6", summary: "Truyền thống gia đình, yêu thương, siêng năng, tôn trọng sự thật và tự lập.", points: ["Tôn trọng sự thật và dám nhận trách nhiệm.", "Rèn tính tự lập trong học tập hằng ngày.", "Gắn kết yêu thương với gia đình và bạn bè."] }
+      toan: { title: "📐 Lý thuyết tổng quan Toán học lớp 6", summary: "Tập hợp, lũy thừa, chia hết, ƯCLN - BCNN, số nguyên (Bài 1–14).", points: ["a^n = a×a×...×a; a^m·a^n = a^(m+n); a^m:a^n = a^(m-n).", "Thứ tự phép tính: Ngoặc → Lũy thừa → ×, : → +, -.", "ƯCLN lấy TSNT chung mũ nhỏ nhất; BCNN lấy chung & riêng mũ lớn nhất.", "Cộng trừ số nguyên chú ý dấu ngoặc và quy tắc dấu."] },
+      van: { title: "📖 Lý thuyết tổng quan Ngữ văn lớp 6", summary: "Đọc hiểu, từ loại, biện pháp tu từ và viết bài (Bài 1–14).", points: ["Phân biệt từ đơn, từ ghép, từ láy.", "So sánh và nhân hóa giúp tăng sức gợi hình, gợi cảm.", "Nêu tác dụng tu từ luôn đủ 2 ý: nghệ thuật + nội dung."] },
+      anh: { title: "🌐 Lý thuyết tổng quan Tiếng Anh lớp 6", summary: "Present Simple, Continuous, Comparatives, Modals (Bài 1–14).", points: ["He/She/It + V(s/es) ở hiện tại đơn; am/is/are + V-ing ở hiện tại tiếp diễn.", "So sánh hơn: adj-er / more + adj + than.", "Must/mustn't (bắt buộc/cấm), should/shouldn't (lời khuyên)."] },
+      khtn: { title: "🔬 Lý thuyết tổng quan Khoa học tự nhiên lớp 6", summary: "Đo lường SI, ba thể của chất, hỗn hợp & tách chất (Bài 1–14).", points: ["Đơn vị SI: m, kg, s, K; đặt mắt vuông góc khi đọc số đo.", "t(°C) = T(K) - 273,15.", "Tách chất dựa vào tính chất khác nhau (lọc, cô cạn)."] },
+      lsdl: { title: "🌍 Lý thuyết tổng quan Lịch sử & Địa lí lớp 6", summary: "Bản đồ, chuyển động Trái Đất & văn minh cổ đại (Bài 1–14).", points: ["Trái Đất tự quay Tây → Đông (24h); 1 thế kỉ = 100 năm.", "Kinh tuyến gốc 0°, vĩ tuyến gốc Xích đạo 0°.", "Văn minh cổ đại gắn với lưu vực sông lớn."] },
+      tinhoc: { title: "💻 Lý thuyết tổng quan Tin học lớp 6", summary: "Thông tin, dữ liệu, dung lượng, mạng & thuật toán (Bài 1–14).", points: ["1 Byte = 8 bit; 1 KB ≈ 1024 B.", "Quy trình: Thu nhận → Xử lí → Lưu trữ/Truyền.", "Thuật toán có Input, các bước rõ ràng, Output."] },
+      congnghe: { title: "🛠️ Lý thuyết tổng quan Công nghệ lớp 6", summary: "Nhà ở, thực phẩm, trang phục & an toàn điện (Bài 1–14).", points: ["A = P × t; ngắt nguồn trước khi sửa điện.", "Tách riêng thực phẩm sống và chín.", "Để nguội thức ăn trước khi cất tủ lạnh."] },
+      gdcd: { title: "⚖️ Lý thuyết tổng quan Giáo dục công dân lớp 6", summary: "Truyền thống, yêu thương, siêng năng, tự lập & pháp luật (Bài 1–14).", points: ["Tôn trọng sự thật và nhận trách nhiệm.", "Quyền học tập đi đôi với nghĩa vụ chuyên cần.", "Kĩ năng phòng tránh xâm hại và bạo lực học đường."] }
     };
 
     const defaultQuestions = [
-      { id: "q1", stage: "Giữa học kỳ", subjectId: "toan", type: "mcq", text: "Giá trị của biểu thức a^n + b × c với a=2, n=3, b=5, c=2 là:", options: ["18", "26", "16", "20"], correct: 0, explain: "2^3 + 5×2 = 8 + 10 = 18." },
-      { id: "q2", stage: "Cuối Tập 1", subjectId: "toan", type: "tf", text: "Số 0 là số nguyên dương nhỏ nhất.", correct: "false", explain: "Sai! Số nguyên dương nhỏ nhất là 1; số 0 không là số nguyên âm cũng không là số nguyên dương." },
-      { id: "q3", stage: "Giữa học kỳ", subjectId: "toan", type: "mcq", text: "ƯCLN(12, 18) bằng bao nhiêu?", options: ["3", "6", "9", "12"], correct: 1, explain: "12 = 2²×3, 18 = 2×3² => ƯCLN(12, 18) = 2×3 = 6." },
-      { id: "q_toan_e1", stage: "Cuối Tập 1", subjectId: "toan", type: "essay", text: "Tính hợp lí: (-15) + 28 + (-25) + 12.", explain: "Nhóm (-15 + -25) = -40; (28 + 12) = 40; tổng = (-40) + 40 = 0." },
-      { id: "q4", stage: "Đầu học kỳ", subjectId: "van", type: "mcq", text: "Câu 'Mặt trời xuống biển như hòn lửa' dùng biện pháp tu từ nào?", options: ["So sánh", "Nhân hóa", "Ẩn dụ", "Hoán dụ"], correct: 0, explain: "Từ so sánh 'như' đối chiếu mặt trời với hòn lửa => So sánh." },
-      { id: "q5", stage: "Giữa học kỳ", subjectId: "van", type: "essay", text: "Viết 2 câu nêu cảm nhận về tình bạn ở lớp 6 có sử dụng ít nhất một từ láy.", explain: "Đảm bảo đúng chủ đề, đủ chủ ngữ - vị ngữ và có từ láy (vd: ríu rít, gắn bó, thân thiết)." },
-      { id: "q_van_m2", stage: "Đầu học kỳ", subjectId: "van", type: "mcq", text: "Từ nào sau đây là từ láy?", options: ["long lanh", "học sinh", "bảng đen", "thước kẻ"], correct: 0, explain: "'long lanh' lặp âm đầu 'l' đặc trưng của từ láy." },
-      { id: "q6", stage: "Đầu học kỳ", subjectId: "anh", type: "mcq", text: "She ____ to school by bike every day.", options: ["go", "goes", "going", "went"], correct: 1, explain: "Hiện tại đơn với chủ ngữ số ít 'She' dùng 'goes'." },
-      { id: "q7", stage: "Giữa học kỳ", subjectId: "anh", type: "tf", text: "Comparative form of 'big' is 'biger'.", correct: "false", explain: "Sai! Phải gấp đôi phụ âm cuối thành 'bigger'." },
-      { id: "q_anh_e1", stage: "Cuối Tập 1", subjectId: "anh", type: "essay", text: "Write 2 sentences using 'should' or 'shouldn't' about Tet holiday.", explain: "Example: We should clean our house before Tet. We shouldn't break things." },
-      { id: "q8", stage: "Đầu học kỳ", subjectId: "khtn", type: "tf", text: "Đơn vị đo chiều dài hợp pháp trong hệ SI là mét (m).", correct: "true", explain: "Đúng!" },
-      { id: "q9", stage: "Giữa học kỳ", subjectId: "khtn", type: "mcq", text: "Nước ở thể rắn thường gọi là gì?", options: ["Hơi nước", "Nước đá", "Sương mù", "Khí oxygen"], correct: 1, explain: "Thể rắn của nước là nước đá." },
-      { id: "q_khtn_e1", stage: "Cuối Tập 1", subjectId: "khtn", type: "essay", text: "Nêu 2 điểm khác nhau giữa hỗn hợp đồng nhất và hỗn hợp không đồng nhất.", explain: "Hỗn hợp đồng nhất có thành phần giống nhau ở mọi vị trí; không đồng nhất thì phân lớp hoặc nhìn rõ từng thành phần." },
-      { id: "q10", stage: "Đầu học kỳ", subjectId: "lsdl", type: "mcq", text: "Trái Đất tự quay quanh trục theo hướng nào?", options: ["Đông sang Tây", "Tây sang Đông", "Bắc xuống Nam", "Nam lên Bắc"], correct: 1, explain: "Trái Đất quay từ Tây sang Đông." },
-      { id: "q_lsdl_e1", stage: "Giữa học kỳ", subjectId: "lsdl", type: "essay", text: "Vì sao các nền văn minh cổ đại phương Đông thường hình thành bên lưu vực các dòng sông lớn?", explain: "Có nguồn nước tưới tiêu, đất phù sa màu mỡ và thuận lợi giao thông đường thủy." },
-      { id: "q11", stage: "Đầu học kỳ", subjectId: "tinhoc", type: "mcq", text: "Đơn vị nhỏ nhất dùng để đo dung lượng thông tin là?", options: ["Byte", "Bit", "KB", "MB"], correct: 1, explain: "Bit là đơn vị nhỏ nhất; 1 Byte = 8 Bit." },
-      { id: "q_tinhoc_e1", stage: "Giữa học kỳ", subjectId: "tinhoc", type: "essay", text: "Nêu 2 lợi ích của việc sử dụng mạng Internet trong học tập lớp 6.", explain: "Tra cứu tài liệu nhanh chóng, học trực tuyến và trao đổi bài với thầy cô, bạn bè." },
-      { id: "q12", stage: "Giữa học kỳ", subjectId: "congnghe", type: "tf", text: "Nên để thức ăn còn nóng vào tủ lạnh ngay.", correct: "false", explain: "Sai! Nên để thức ăn nguội trước khi cho vào tủ lạnh." },
-      { id: "q_cn_e1", stage: "Cuối Tập 1", subjectId: "congnghe", type: "essay", text: "Nêu 2 đặc điểm của ngôi nhà thông minh (SGK Công nghệ 6 Tập 1).", explain: "Có hệ thống điều khiển tự động/bán tự động, tiện ích, an toàn và tiết kiệm năng lượng." },
-      { id: "q13", stage: "Cuối Tập 1", subjectId: "gdcd", type: "essay", text: "Nêu 1 hành động cụ thể thể hiện tính tự lập trong học tập ở nhà.", explain: "Tự giác chuẩn bị bài, sắp xếp sách vở và làm bài tập không đợi nhắc nhở." },
-      { id: "q14", stage: "Giữa học kỳ", subjectId: "gdcd", type: "tf", text: "Tôn trọng sự thật là dám nhận lỗi và bảo vệ điều đúng.", correct: "true", explain: "Đúng!" }
+      { id: "q1", stage: "Bài 6–7", subjectId: "toan", type: "mcq", text: "Giá trị của biểu thức a^n + b × c với a=2, n=3, b=5, c=2 là:", options: ["18", "26", "16", "20"], correct: 0, explain: "2^3 + 5×2 = 8 + 10 = 18." },
+      { id: "q2", stage: "Bài 13", subjectId: "toan", type: "tf", text: "Số 0 là số nguyên dương nhỏ nhất.", correct: "false", explain: "Sai! Số nguyên dương nhỏ nhất là 1; số 0 không âm cũng không dương." },
+      { id: "q3", stage: "Bài 11", subjectId: "toan", type: "mcq", text: "ƯCLN(12, 18) bằng bao nhiêu?", options: ["3", "6", "9", "12"], correct: 1, explain: "12 = 2²×3, 18 = 2×3² => ƯCLN(12, 18) = 2×3 = 6." },
+      { id: "q_toan_e1", stage: "Bài 14", subjectId: "toan", type: "essay", text: "Tính hợp lí: (-15) + 28 + (-25) + 12.", explain: "Nhóm (-15 + -25) = -40; (28 + 12) = 40; tổng = (-40) + 40 = 0." },
+      { id: "q4", stage: "Bài 2", subjectId: "van", type: "mcq", text: "Câu 'Mặt trời xuống biển như hòn lửa' dùng biện pháp tu từ nào?", options: ["So sánh", "Nhân hóa", "Ẩn dụ", "Hoán dụ"], correct: 0, explain: "Từ so sánh 'như' đối chiếu mặt trời với hòn lửa => So sánh." },
+      { id: "q5", stage: "Bài 3–4", subjectId: "van", type: "essay", text: "Viết 2 câu nêu cảm nhận về tình bạn ở lớp 6 có sử dụng ít nhất một từ láy.", explain: "Đảm bảo đúng chủ đề, đủ chủ ngữ - vị ngữ và có từ láy (vd: ríu rít, gắn bó)." },
+      { id: "q_van_m2", stage: "Bài 3", subjectId: "van", type: "mcq", text: "Từ nào sau đây là từ láy?", options: ["long lanh", "học sinh", "bảng đen", "thước kẻ"], correct: 0, explain: "'long lanh' lặp âm đầu 'l' đặc trưng của từ láy." },
+      { id: "q6", stage: "Bài 1", subjectId: "anh", type: "mcq", text: "She ____ to school by bike every day.", options: ["go", "goes", "going", "went"], correct: 1, explain: "Hiện tại đơn với chủ ngữ số ít 'She' dùng 'goes'." },
+      { id: "q7", stage: "Bài 7", subjectId: "anh", type: "tf", text: "Comparative form of 'big' is 'biger'.", correct: "false", explain: "Sai! Phải gấp đôi phụ âm cuối thành 'bigger'." },
+      { id: "q_anh_e1", stage: "Bài 11", subjectId: "anh", type: "essay", text: "Write 2 sentences using 'should' or 'shouldn't' about Tet holiday.", explain: "Example: We should clean our house before Tet. We shouldn't break things." },
+      { id: "q8", stage: "Bài 4", subjectId: "khtn", type: "tf", text: "Đơn vị đo chiều dài hợp pháp trong hệ SI là mét (m).", correct: "true", explain: "Đúng!" },
+      { id: "q9", stage: "Bài 10", subjectId: "khtn", type: "mcq", text: "Nước ở thể rắn thường gọi là gì?", options: ["Hơi nước", "Nước đá", "Sương mù", "Khí oxygen"], correct: 1, explain: "Thể rắn của nước là nước đá." },
+      { id: "q_khtn_e1", stage: "Bài 14", subjectId: "khtn", type: "essay", text: "Nêu 2 điểm khác nhau giữa hỗn hợp đồng nhất và hỗn hợp không đồng nhất.", explain: "Hỗn hợp đồng nhất có thành phần giống nhau ở mọi vị trí; không đồng nhất thì phân lớp hoặc nhìn rõ từng thành phần." },
+      { id: "q10", stage: "Bài 7", subjectId: "lsdl", type: "mcq", text: "Trái Đất tự quay quanh trục theo hướng nào?", options: ["Đông sang Tây", "Tây sang Đông", "Bắc xuống Nam", "Nam lên Bắc"], correct: 1, explain: "Trái Đất quay từ Tây sang Đông." },
+      { id: "q_lsdl_e1", stage: "Bài 12", subjectId: "lsdl", type: "essay", text: "Vì sao các nền văn minh cổ đại phương Đông thường hình thành bên lưu vực các dòng sông lớn?", explain: "Có nguồn nước tưới tiêu, đất phù sa màu mỡ và thuận lợi giao thông đường thủy." },
+      { id: "q11", stage: "Bài 3", subjectId: "tinhoc", type: "mcq", text: "Đơn vị nhỏ nhất dùng để đo dung lượng thông tin là?", options: ["Byte", "Bit", "KB", "MB"], correct: 1, explain: "Bit là đơn vị nhỏ nhất; 1 Byte = 8 Bit." },
+      { id: "q_tinhoc_e1", stage: "Bài 6", subjectId: "tinhoc", type: "essay", text: "Nêu 2 lợi ích của việc sử dụng mạng Internet trong học tập lớp 6.", explain: "Tra cứu tài liệu nhanh chóng, học trực tuyến và trao đổi bài với thầy cô, bạn bè." },
+      { id: "q12", stage: "Bài 5", subjectId: "congnghe", type: "tf", text: "Nên để thức ăn còn nóng vào tủ lạnh ngay.", correct: "false", explain: "Sai! Nên để thức ăn nguội trước khi cho vào tủ lạnh." },
+      { id: "q_cn_e1", stage: "Bài 3", subjectId: "congnghe", type: "essay", text: "Nêu 2 đặc điểm của ngôi nhà thông minh (SGK Công nghệ 6).", explain: "Có hệ thống điều khiển tự động/bán tự động, tiện ích, an toàn và tiết kiệm năng lượng." },
+      { id: "q13", stage: "Bài 5", subjectId: "gdcd", type: "essay", text: "Nêu 1 hành động cụ thể thể hiện tính tự lập trong học tập ở nhà.", explain: "Tự giác chuẩn bị bài, sắp xếp sách vở và làm bài tập không đợi nhắc nhở." },
+      { id: "q14", stage: "Bài 4", subjectId: "gdcd", type: "tf", text: "Tôn trọng sự thật là dám nhận lỗi và bảo vệ điều đúng.", correct: "true", explain: "Đúng!" }
     ];
 
     const MAT_KHAU_CHU_SO_HUU = "GiaBao5089";
@@ -970,7 +912,7 @@
       chapters.forEach((ch, cIdx) => {
         ch.lessons.forEach((ls, lIdx) => {
           if (typeof ls === "string") {
-            list.push({ key: `${cIdx}-${lIdx}`, chapter: ch.chapter, title: ls, summary: "Bài học trong SGK Tập 1.", points: [], example: "" });
+            list.push({ key: `${cIdx}-${lIdx}`, chapter: ch.chapter, title: ls, formula: "", summary: "Bài học trong SGK Tập 1.", points: [], example: "" });
           } else {
             list.push({ key: `${cIdx}-${lIdx}`, chapter: ch.chapter, ...ls });
           }
@@ -996,7 +938,7 @@
       let flatCounter = 0;
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-          <strong style="color:var(--primary-dark);">${escapeHtml(sub ? `${sub.icon} ${sub.name} — Sách giáo khoa Tập 1` : "SGK Tập 1")}</strong>
+          <strong style="color:var(--primary-dark);">${escapeHtml(sub ? `${sub.icon} ${sub.name} — Đầy đủ ${lessons.length} bài` : "SGK Tập 1")}</strong>
           <button class="btn btn-primary btn-sm" onclick="selectSubject('${escapeHtml(currentSgkSubject)}')">📝 Làm bài tập ${escapeHtml(sub ? sub.name : "")}</button>
         </div>
         <div class="sgk-layout">
@@ -1009,7 +951,7 @@
                     const idx = flatCounter++;
                     const title = typeof l === "string" ? l : l.title;
                     const active = idx === currentSgkLessonIndex;
-                    return `<li><button class="lesson-btn ${active ? "active" : ""}" onclick="currentSgkLessonIndex=${idx}; renderSgk1Section();"><span>${escapeHtml(title)}</span><span>${active ? "Đang xem" : "Lý thuyết →"}</span></button></li>`;
+                    return `<li><button class="lesson-btn ${active ? "active" : ""}" onclick="currentSgkLessonIndex=${idx}; renderSgk1Section();"><span>${escapeHtml(title)}</span><span>${active ? "Đang xem" : "Xem →"}</span></button></li>`;
                   }).join("")}
                 </ul>
               </div>
@@ -1019,12 +961,13 @@
             ${activeLesson ? `
               <h4>${escapeHtml(activeLesson.title)}</h4>
               <div class="lesson-meta">${escapeHtml(activeLesson.chapter)}</div>
+              ${activeLesson.formula ? `<div class="lesson-formula"><strong>Công thức / Quy tắc / Cấu trúc cốt lõi:</strong>\n${escapeHtml(activeLesson.formula)}</div>` : ""}
               <div class="lesson-block">
-                <strong>Tóm tắt bài học</strong>
+                <strong>Tóm tắt trọng tâm</strong>
                 <p style="font-size:14px;">${escapeHtml(activeLesson.summary)}</p>
               </div>
               <div class="lesson-block">
-                <strong>Lý thuyết chi tiết</strong>
+                <strong>Lý thuyết &amp; giải thích chi tiết</strong>
                 <ul>${(activeLesson.points || []).map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
               </div>
               ${activeLesson.example ? `<div class="lesson-example"><strong>Ví dụ minh họa:</strong>\n${escapeHtml(activeLesson.example)}</div>` : ""}
@@ -1086,7 +1029,7 @@
       if (!el) return;
       el.innerHTML = `
         <div class="menu-item ${currentSection === 'home' && currentSubject === 'all' ? 'active' : ''}" onclick="selectSubject('all')"><span>🏠 Trang chủ (Tổng hợp)</span></div>
-        <div class="menu-item ${currentSection === 'sgk1' ? 'active' : ''}" onclick="switchMainSection('sgk1')"><span>📚 Sách giáo khoa Tập 1</span></div>
+        <div class="menu-item ${currentSection === 'sgk1' ? 'active' : ''}" onclick="switchMainSection('sgk1')"><span>📚 SGK Tập 1 (Bài 1–14)</span></div>
         <div class="menu-item ${currentSection === 'theory' ? 'active' : ''}" onclick="switchMainSection('theory')"><span>📘 Lý thuyết trọng tâm</span></div>
         <div class="menu-item ${currentSection === 'notes' ? 'active' : ''}" onclick="switchMainSection('notes')"><span>📌 Ghi chú cố định</span></div>
       `;
