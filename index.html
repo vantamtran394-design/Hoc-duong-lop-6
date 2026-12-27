@@ -95,6 +95,9 @@
     .explain-box { margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #78350f; font-size: 13.5px; white-space: pre-wrap; }
     .empty-state { text-align: center; padding: 28px 16px; border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); }
 
+    .math-expr { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; padding: 0 2px; color: #0f172a; }
+    .math-expr sup { font-size: 0.75em; line-height: 0; font-style: normal; }
+
     .notice-banner {
       display: none; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 16px; border-radius: 14px; margin-bottom: 16px;
@@ -437,7 +440,6 @@
           <div id="bot-member-alert" class="admin-box" style="margin-bottom:10px; border-color:#16a34a; color:#86efac; font-size:13px;"></div>
           <p id="member-mod-note" style="font-size:12.5px; color:#fde68a; margin-bottom:10px;"></p>
 
-          <!-- Thêm nhanh tài khoản thành viên -->
           <div class="admin-box" style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <input id="quick-acc-name" class="owner-input" placeholder="Tên tài khoản mới..." style="flex:1; min-width:140px;" />
             <input id="quick-acc-pass" class="owner-input" placeholder="Mật khẩu..." style="width:130px;" />
@@ -677,7 +679,7 @@
       lsdl: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Bản đồ & Cổ đại", "SGK Tập 1", "Kinh tuyến 0°, Xích đạo 0°", "Tự quay 24h Tây → Đông.", ["1 thế kỉ = 100 năm."], "Việt Nam ở bán cầu Bắc.")]}],
       tinhoc: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Thông tin & Thuật toán", "SGK Tập 1", "1 Byte = 8 bit; Input → Xử lí → Output", "Mạng & an toàn thông tin.", ["Mật khẩu mạnh, 2FA."], "1 KB ≈ 1024 B.")]}],
       congnghe: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Nhà ở & Thực phẩm", "SGK Tập 1", "A = P × t", "Bảo quản & an toàn điện.", ["Để nguội trước khi cất."], "Ngắt nguồn khi sửa.")]}],
-      gdcd: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Phẩm chất & Pháp luật", "SGK Tập 1", "Quyền gắn với nghĩa vụ", "Tôn trọng sự thật & tự lập.", ["Kĩ năng phòng tránh xâm hại."], "Nhận lỗi trung thực.")]} ]
+      gdcd: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Phẩm chất & Pháp luật", "SGK Tập 1", "Quyền gắn với nghĩa vụ", "Tôn trọng sự thật & tự lập.", ["Kĩ năng phòng tránh xâm hại."], "Nhận lỗi trung thực.")]}]
     };
 
     const theoryLessons = {
@@ -685,24 +687,24 @@
         title: "📐 Lý thuyết trọng tâm Toán học lớp 6 (Bài 1–14)",
         summary: "Nắm chắc tập hợp, lũy thừa, quan hệ chia hết, ƯCLN - BCNN và phép tính trên tập hợp số nguyên Z.",
         points: [
-          "<strong>Lũy thừa &amp; Thứ tự tính:</strong> $a^m \\cdot a^n = a^{m+n}$, $a^m : a^n = a^{m-n}$ ($a \\neq 0$). Tính trong ngoặc trước → lũy thừa → nhân/chia → cộng/trừ.",
-          "<strong>Dấu hiệu chia hết:</strong> Chia hết cho 2 (tận cùng chẵn), cho 5 (0 hoặc 5), cho 3 và 9 (tổng chữ số chia hết cho 3 hoặc 9).",
-          "<strong>ƯCLN &amp; BCNN:</strong> Phân tích ra thừa số nguyên tố. ƯCLN lấy thừa số chung với số mũ nhỏ nhất; BCNN lấy cả chung lẫn riêng với số mũ lớn nhất.",
-          "<strong>Số nguyên:</strong> Số đối của $a$ là $-a$. Cộng hai số nguyên khác dấu: lấy hiệu hai giá trị tuyệt đối và mang dấu của số có giá trị tuyệt đối lớn hơn."
+          { lead: "Lũy thừa & Thứ tự tính:", text: "a^m · a^n = a^(m+n), a^m : a^n = a^(m-n) (a ≠ 0). Tính trong ngoặc trước → lũy thừa → nhân/chia → cộng/trừ." },
+          { lead: "Dấu hiệu chia hết:", text: "Chia hết cho 2 (tận cùng chẵn), cho 5 (0 hoặc 5), cho 3 và 9 (tổng chữ số chia hết cho 3 hoặc 9)." },
+          { lead: "ƯCLN & BCNN:", text: "Phân tích ra thừa số nguyên tố. ƯCLN lấy thừa số chung với số mũ nhỏ nhất; BCNN lấy cả chung lẫn riêng với số mũ lớn nhất." },
+          { lead: "Số nguyên:", text: "Số đối của a là -a. Cộng hai số nguyên khác dấu: lấy hiệu hai giá trị tuyệt đối và mang dấu của số có giá trị tuyệt đối lớn hơn." }
         ],
         cards: [
-          { title: "Ví dụ lũy thừa", body: "$2^3 + 5 \\times 2 = 8 + 10 = 18$. Sai lầm hay gặp: tính $2^3 = 6$." },
-          { title: "Ví dụ ƯCLN / BCNN", body: "$12 = 2^2 \\cdot 3$, $18 = 2 \\cdot 3^2 \\Rightarrow$ ƯCLN = $6$, BCNN = $36$." }
+          { title: "Ví dụ lũy thừa", body: "2^3 + 5 × 2 = 8 + 10 = 18. Sai lầm hay gặp: tính 2^3 = 6." },
+          { title: "Ví dụ ƯCLN / BCNN", body: "12 = 2^2 · 3, 18 = 2 · 3^2 ⇒ ƯCLN = 6, BCNN = 36." }
         ]
       },
       van: {
         title: "📖 Lý thuyết trọng tâm Ngữ văn lớp 6 (Bài 1–14)",
         summary: "Đọc hiểu văn bản truyện/thơ, phân biệt cấu tạo từ và phân tích tác dụng biện pháp tu từ.",
         points: [
-          "<strong>Cấu tạo từ:</strong> Từ đơn (1 tiếng có nghĩa), từ ghép (ghép các tiếng có nghĩa), từ láy (láy âm/vần để tạo nhạc tính).",
-          "<strong>So sánh:</strong> Đối chiếu hai sự vật có nét tương đồng qua từ so sánh (như, tựa...) nhằm gợi hình ảnh sinh động.",
-          "<strong>Nhân hóa:</strong> Gọi hoặc tả sự vật bằng từ ngữ vốn dùng cho con người giúp sự vật gần gũi, có hồn hơn.",
-          "<strong>Viết bài:</strong> Luôn đủ 3 phần (Mở - Thân - Kết), bám sát trải nghiệm thực tế và cảm xúc chân thật."
+          { lead: "Cấu tạo từ:", text: "Từ đơn (1 tiếng có nghĩa), từ ghép (ghép các tiếng có nghĩa), từ láy (láy âm/vần để tạo nhạc tính)." },
+          { lead: "So sánh:", text: "Đối chiếu hai sự vật có nét tương đồng qua từ so sánh (như, tựa...) nhằm gợi hình ảnh sinh động." },
+          { lead: "Nhân hóa:", text: "Gọi hoặc tả sự vật bằng từ ngữ vốn dùng cho con người giúp sự vật gần gũi, có hồn hơn." },
+          { lead: "Viết bài:", text: "Luôn đủ 3 phần (Mở - Thân - Kết), bám sát trải nghiệm thực tế và cảm xúc chân thật." }
         ],
         cards: [
           { title: "Mẹo nêu tác dụng tu từ", body: "Luôn đủ 2 ý: (1) Gợi hình/gợi cảm/nhấn mạnh điều gì + (2) Bộc lộ thái độ, tình cảm của tác giả." },
@@ -713,23 +715,23 @@
         title: "🌐 Lý thuyết trọng tâm Tiếng Anh lớp 6 (Bài 1–14)",
         summary: "Phân biệt thì hiện tại, tính từ so sánh và động từ khuyết thiếu trong giao tiếp hằng ngày.",
         points: [
-          "<strong>Present Simple:</strong> Thói quen, sự thật hiển nhiên. Chủ ngữ số ít (he/she/it) thêm <em>-s/-es</em>; phủ định dùng <em>don't/doesn't</em>.",
-          "<strong>Present Continuous:</strong> Hành động đang diễn ra lúc nói (<em>am/is/are + V-ing</em>), thường đi với <em>now, at the moment</em>.",
-          "<strong>Comparatives:</strong> Tính từ ngắn + <em>-er + than</em>; tính từ dài dùng <em>more + adj + than</em>.",
-          "<strong>Modals:</strong> <em>should/shouldn't</em> (lời khuyên), <em>must/mustn't</em> (bắt buộc/cấm)."
+          { lead: "Present Simple:", text: "Thói quen, sự thật hiển nhiên. Chủ ngữ số ít (he/she/it) thêm -s/-es; phủ định dùng don't/doesn't." },
+          { lead: "Present Continuous:", text: "Hành động đang diễn ra lúc nói (am/is/are + V-ing), thường đi với now, at the moment." },
+          { lead: "Comparatives:", text: "Tính từ ngắn + -er + than; tính từ dài dùng more + adj + than." },
+          { lead: "Modals:", text: "should/shouldn't (lời khuyên), must/mustn't (bắt buộc/cấm)." }
         ],
         cards: [
-          { title: "Dấu hiệu nhận biết", body: "<em>every day, usually</em> → Hiện tại đơn; <em>look!/listen!</em> → Hiện tại tiếp diễn." },
-          { title: "Ví dụ", body: "She <strong>goes</strong> to school every day." }
+          { title: "Dấu hiệu nhận biết", body: "every day, usually → Hiện tại đơn; look!/listen! → Hiện tại tiếp diễn." },
+          { title: "Ví dụ", body: "She goes to school every day." }
         ]
       },
       khtn: {
         title: "🔬 Lý thuyết trọng tâm Khoa học tự nhiên lớp 6",
         summary: "Đo lường chuẩn SI, phân loại chất và hỗn hợp, quy tắc an toàn phòng thí nghiệm.",
         points: [
-          "<strong>Đơn vị SI:</strong> Chiều dài (m), khối lượng (kg), thời gian (s), nhiệt độ (K; đổi sang °C: $t = T - 273,15$).",
-          "<strong>Ba thể của chất:</strong> Rắn (hình dạng, thể tích cố định), lỏng (thể tích cố định, theo bình), khí (chiếm đầy bình).",
-          "<strong>Hỗn hợp &amp; tách chất:</strong> Lọc (rắn không tan khỏi lỏng), cô cạn (chất rắn tan khỏi dung dịch), chiết (lỏng không trộn lẫn)."
+          { lead: "Đơn vị SI:", text: "Chiều dài (m), khối lượng (kg), thời gian (s), nhiệt độ (K; đổi sang °C: t = T - 273,15)." },
+          { lead: "Ba thể của chất:", text: "Rắn (hình dạng, thể tích cố định), lỏng (thể tích cố định, theo bình), khí (chiếm đầy bình)." },
+          { lead: "Hỗn hợp & tách chất:", text: "Lọc (rắn không tan khỏi lỏng), cô cạn (chất rắn tan khỏi dung dịch), chiết (lỏng không trộn lẫn)." }
         ],
         cards: [
           { title: "Thao tác đo chuẩn", body: "Đặt mắt vuông góc với vạch chia để tránh sai số thị sai." },
@@ -740,9 +742,9 @@
         title: "🌍 Lý thuyết trọng tâm Lịch sử & Địa lí lớp 6",
         summary: "Đọc bản đồ, chuyển động của Trái Đất và các nền văn minh cổ đại gắn với lưu vực sông lớn.",
         points: [
-          "<strong>Hệ tọa độ:</strong> Vĩ tuyến gốc (Xích đạo 0°), kinh tuyến gốc (0°). Xác định vị trí dựa vào bán cầu Bắc/Nam, Đông/Tây.",
-          "<strong>Chuyển động Trái Đất:</strong> Tự quay quanh trục 24 giờ theo hướng Tây sang Đông → sinh ra ngày đêm và giờ địa phương.",
-          "<strong>Lịch sử:</strong> 1 thập kỉ = 10 năm, 1 thế kỉ = 100 năm, 1 thiên niên kỉ = 1000 năm."
+          { lead: "Hệ tọa độ:", text: "Vĩ tuyến gốc (Xích đạo 0°), kinh tuyến gốc (0°). Xác định vị trí dựa vào bán cầu Bắc/Nam, Đông/Tây." },
+          { lead: "Chuyển động Trái Đất:", text: "Tự quay quanh trục 24 giờ theo hướng Tây sang Đông → sinh ra ngày đêm và giờ địa phương." },
+          { lead: "Lịch sử:", text: "1 thập kỉ = 10 năm, 1 thế kỉ = 100 năm, 1 thiên niên kỉ = 1000 năm." }
         ],
         cards: [
           { title: "Cổ đại & sông lớn", body: "Ai Cập (sông Nin), Lưỡng Hà (Tigris - Euphrates), Ấn Độ, Trung Hoa." },
@@ -753,9 +755,9 @@
         title: "💻 Lý thuyết trọng tâm Tin học lớp 6",
         summary: "Thông tin - dữ liệu, đơn vị lưu trữ, lợi ích mạng máy tính và an toàn số.",
         points: [
-          "<strong>Phân biệt:</strong> Thông tin là ý nghĩa hiểu được; dữ liệu là dạng biểu diễn (chữ, số, hình ảnh, âm thanh).",
-          "<strong>Dung lượng:</strong> 1 Byte = 8 bit; xấp xỉ 1 KB ≈ 1024 Byte, 1 MB ≈ 1024 KB.",
-          "<strong>An toàn thông tin:</strong> Dùng mật khẩu mạnh, bật xác thực 2 lớp, không bấm liên kết lạ."
+          { lead: "Phân biệt:", text: "Thông tin là ý nghĩa hiểu được; dữ liệu là dạng biểu diễn (chữ, số, hình ảnh, âm thanh)." },
+          { lead: "Dung lượng:", text: "1 Byte = 8 bit; xấp xỉ 1 KB ≈ 1024 Byte, 1 MB ≈ 1024 KB." },
+          { lead: "An toàn thông tin:", text: "Dùng mật khẩu mạnh, bật xác thực 2 lớp, không bấm liên kết lạ." }
         ],
         cards: [
           { title: "Quy trình xử lí", body: "Input (Thu nhận) → Xử lí → Output (Xuất thông tin)." },
@@ -766,9 +768,9 @@
         title: "🛠️ Lý thuyết trọng tâm Công nghệ lớp 6",
         summary: "Nhà ở xanh, bảo quản - chế biến thực phẩm an toàn và sử dụng điện tiết kiệm.",
         points: [
-          "<strong>An toàn thực phẩm:</strong> Phân loại thực phẩm sống/chín, rửa tay sạch, để thức ăn nguội trước khi cất tủ lạnh.",
-          "<strong>An toàn điện:</strong> Ngắt nguồn điện trước khi sửa chữa, không chạm tay ướt vào ổ cắm.",
-          "<strong>Điện năng tiêu thụ:</strong> $A = P \\cdot t$ (công suất nhân thời gian)."
+          { lead: "An toàn thực phẩm:", text: "Phân loại thực phẩm sống/chín, rửa tay sạch, để thức ăn nguội trước khi cất tủ lạnh." },
+          { lead: "An toàn điện:", text: "Ngắt nguồn điện trước khi sửa chữa, không chạm tay ướt vào ổ cắm." },
+          { lead: "Điện năng tiêu thụ:", text: "A = P · t (công suất nhân thời gian)." }
         ],
         cards: [
           { title: "Nhà ở tiết kiệm", body: "Tận dụng ánh sáng tự nhiên, thông gió và cây xanh." },
@@ -779,9 +781,9 @@
         title: "⚖️ Lý thuyết trọng tâm Giáo dục công dân lớp 6",
         summary: "Phẩm chất đạo đức, quyền - nghĩa vụ của trẻ em và kĩ năng ứng xử văn minh.",
         points: [
-          "<strong>Tôn trọng sự thật:</strong> Nói đúng, dám nhận lỗi và bảo vệ lẽ phải.",
-          "<strong>Tự lập &amp; siêng năng:</strong> Chủ động sắp xếp thời gian học, hoàn thành nhiệm vụ được giao.",
-          "<strong>Quyền &amp; nghĩa vụ:</strong> Quyền luôn đi kèm nghĩa vụ; biết tự bảo vệ bản thân trước nguy cơ xâm hại."
+          { lead: "Tôn trọng sự thật:", text: "Nói đúng, dám nhận lỗi và bảo vệ lẽ phải." },
+          { lead: "Tự lập & siêng năng:", text: "Chủ động sắp xếp thời gian học, hoàn thành nhiệm vụ được giao." },
+          { lead: "Quyền & nghĩa vụ:", text: "Quyền luôn đi kèm nghĩa vụ; biết tự bảo vệ bản thân trước nguy cơ xâm hại." }
         ],
         cards: [
           { title: "Ứng xử thực tế", body: "Nhận lỗi kịp thời thể hiện trách nhiệm, không phải sự yếu đuối." },
@@ -820,6 +822,17 @@
     function escapeHtml(val) {
       return String(val ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
+
+    function formatMathText(val) {
+      let s = escapeHtml(val);
+      s = s.replace(/\$([^$]+)\$/g, (_, inner) => `<span class="math-expr">${inner}</span>`);
+      s = s.replace(/([A-Za-z0-9\)\]])\^(\([^)]+\)|[A-Za-z0-9+-]+)/g, (_, base, exp) => {
+        const cleanExp = exp.startsWith("(") && exp.endsWith(")") ? exp.slice(1, -1) : exp;
+        return `<span class="math-expr">${base}<sup>${cleanExp}</sup></span>`;
+      });
+      return s.replace(/⇒/g, "→").replace(/·/g, "⋅");
+    }
+
     function makeBotId() { return "bot_" + Date.now() + "_" + Math.floor(Math.random() * 100000); }
     function docJson(k, d) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
     function ghiJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -1129,11 +1142,10 @@
           : l.result === "wrong"
           ? `<span class="badge" style="background:var(--danger-bg);color:var(--danger);">✕ Làm sai</span>`
           : `<span class="badge badge-essay">✎ Tự luận</span>`;
-        return `<div class="log-row"><div><strong>${escapeHtml(l.subjectName)}</strong> ${tag}<div style="margin-top:3px;">${escapeHtml(l.questionText)}</div></div><small style="color:var(--muted);">${escapeHtml(l.time)}</small></div>`;
+        return `<div class="log-row"><div><strong>${escapeHtml(l.subjectName)}</strong> ${tag}<div style="margin-top:3px;">${formatMathText(l.questionText)}</div></div><small style="color:var(--muted);">${escapeHtml(l.time)}</small></div>`;
       }).join("");
     }
 
-    /* QUẢN LÝ THÀNH VIÊN + CẤM / XÓA / YÊU CẦU TÀI KHOẢN */
     function themNhanhThanhVien() {
       if (!laQuanTriHopLe()) return alert("Không có quyền!");
       const name = document.getElementById("quick-acc-name").value.trim();
@@ -1302,16 +1314,20 @@
       const active = lessons[currentSgkLessonIndex];
       const box = document.getElementById("sgkContentBox");
       if (!lessons.length) { box.innerHTML = `<div class="empty-state">Chưa có bài học cho môn này.</div>`; return; }
-      box.innerHTML = `<div class="sgk-layout"><div class="sgk-grid">${lessons.map((l, idx) => `<button class="lesson-btn ${idx === currentSgkLessonIndex ? 'active' : ''}" onclick="currentSgkLessonIndex=${idx}; renderSgk1Section();"><span>${escapeHtml(l.title)}</span><span>${idx === currentSgkLessonIndex ? 'Đang xem' : 'Xem →'}</span></button>`).join("")}</div><div class="lesson-detail-card">${active ? `<h4>${escapeHtml(active.title)}</h4><div class="lesson-meta">${escapeHtml(active.chapter)}</div>${active.formula ? `<div class="lesson-formula"><strong>Công thức / Quy tắc:</strong>\n${escapeHtml(active.formula)}</div>` : ""}<div class="lesson-block"><strong>Tóm tắt</strong><p>${escapeHtml(active.summary)}</p></div><div class="lesson-block"><strong>Giải thích</strong><ul>${(active.points || []).map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>${active.example ? `<div class="lesson-example"><strong>Ví dụ:</strong>\n${escapeHtml(active.example)}</div>` : ""}` : ""}</div></div>`;
+      box.innerHTML = `<div class="sgk-layout"><div class="sgk-grid">${lessons.map((l, idx) => `<button class="lesson-btn ${idx === currentSgkLessonIndex ? 'active' : ''}" onclick="currentSgkLessonIndex=${idx}; renderSgk1Section();"><span>${escapeHtml(l.title)}</span><span>${idx === currentSgkLessonIndex ? 'Đang xem' : 'Xem →'}</span></button>`).join("")}</div><div class="lesson-detail-card">${active ? `<h4>${escapeHtml(active.title)}</h4><div class="lesson-meta">${escapeHtml(active.chapter)}</div>${active.formula ? `<div class="lesson-formula"><strong>Công thức / Quy tắc:</strong>\n${formatMathText(active.formula)}</div>` : ""}<div class="lesson-block"><strong>Tóm tắt</strong><p>${formatMathText(active.summary)}</p></div><div class="lesson-block"><strong>Giải thích</strong><ul>${(active.points || []).map(p => `<li>${formatMathText(p)}</li>`).join("")}</ul></div>${active.example ? `<div class="lesson-example"><strong>Ví dụ:</strong>\n${formatMathText(active.example)}</div>` : ""}` : ""}</div></div>`;
     }
 
     function renderTheorySection() {
       document.getElementById("theorySubjectTabs").innerHTML = subjects.map(s => `<button class="tab-btn ${s.id === currentTheorySubject ? 'active' : ''}" onclick="currentTheorySubject='${escapeHtml(s.id)}'; renderTheorySection();">${escapeHtml(s.icon)} ${escapeHtml(s.name)}</button>`).join("");
       const lesson = theoryLessons[currentTheorySubject] || { title: "📘 Lý thuyết", summary: "", points: [], cards: [] };
       const cardsHtml = (lesson.cards || []).length
-        ? `<div class="theory-subgrid">${lesson.cards.map(c => `<div class="theory-card"><strong>${escapeHtml(c.title)}</strong><div>${escapeHtml(c.body)}</div></div>`).join("")}</div>`
+        ? `<div class="theory-subgrid">${lesson.cards.map(c => `<div class="theory-card"><strong>${escapeHtml(c.title)}</strong><div>${formatMathText(c.body)}</div></div>`).join("")}</div>`
         : "";
-      document.getElementById("theoryContentBox").innerHTML = `<h4>${escapeHtml(lesson.title)}</h4><p>${escapeHtml(lesson.summary)}</p><ul>${lesson.points.map(p => `<li>${p}</li>`).join("")}</ul>${cardsHtml}`;
+      const pointsHtml = (lesson.points || []).map(p => {
+        if (typeof p === "string") return `<li>${formatMathText(p)}</li>`;
+        return `<li><strong>${escapeHtml(p.lead)}</strong> ${formatMathText(p.text)}</li>`;
+      }).join("");
+      document.getElementById("theoryContentBox").innerHTML = `<h4>${escapeHtml(lesson.title)}</h4><p>${formatMathText(lesson.summary)}</p><ul>${pointsHtml}</ul>${cardsHtml}`;
     }
 
     function renderStickyNotesSection() {
@@ -1387,10 +1403,10 @@
         const safeId = escapeHtml(q.id);
         const typeBadge = q.type === "mcq" ? `<span class="badge badge-mcq">Trắc nghiệm</span>` : q.type === "tf" ? `<span class="badge badge-tf">Đúng / Sai</span>` : `<span class="badge badge-essay">Tự luận</span>`;
         let bodyHtml = "";
-        if (q.type === "mcq") bodyHtml = `<div class="options-list">${(q.options || []).map((opt, i) => `<label class="option-label"><input type="radio" name="ans_${safeId}" value="${i}" /><span><strong>${String.fromCharCode(65 + i)}.</strong> ${escapeHtml(opt)}</span></label>`).join("")}</div><button class="btn btn-primary btn-sm" onclick="checkMCQ('${safeId}', ${Number(q.correct)})">✅ Kiểm tra đáp án</button>`;
+        if (q.type === "mcq") bodyHtml = `<div class="options-list">${(q.options || []).map((opt, i) => `<label class="option-label"><input type="radio" name="ans_${safeId}" value="${i}" /><span><strong>${String.fromCharCode(65 + i)}.</strong> ${formatMathText(opt)}</span></label>`).join("")}</div><button class="btn btn-primary btn-sm" onclick="checkMCQ('${safeId}', ${Number(q.correct)})">✅ Kiểm tra đáp án</button>`;
         else if (q.type === "tf") bodyHtml = `<div class="options-list"><label class="option-label"><input type="radio" name="ans_${safeId}" value="true" /><span><strong>Đúng</strong></span></label><label class="option-label"><input type="radio" name="ans_${safeId}" value="false" /><span><strong>Sai</strong></span></label></div><button class="btn btn-primary btn-sm" onclick="checkTF('${safeId}', '${q.correct === "true" ? "true" : "false"}')">✅ Kiểm tra đáp án</button>`;
         else bodyHtml = `<textarea class="essay-input" id="essay_${safeId}" placeholder="Nhập bài làm tự luận..."></textarea><button class="btn btn-primary btn-sm" onclick="completeEssay('${safeId}')">💡 Nộp bài &amp; xem gợi ý</button>`;
-        return `<div class="question-card"><div class="q-header"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><strong>Câu ${idx + 1}</strong>${typeBadge}<span class="badge badge-stage">${escapeHtml(q.stage || "Học tập")}</span>${q.byBot ? `<span class="badge badge-bot">🤖 Bot</span>` : ""}<span class="badge badge-subject">${escapeHtml(sub ? sub.name : "Khác")}</span></div></div><div class="q-text">${escapeHtml(q.text)}</div>${bodyHtml}<div id="feedback_${safeId}"></div><div id="explain_${safeId}" class="explain-box" style="display:none;"><strong>📖 Giải thích:</strong><br/>${escapeHtml(q.explain || "Chưa có giải thích.")}</div></div>`;
+        return `<div class="question-card"><div class="q-header"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><strong>Câu ${idx + 1}</strong>${typeBadge}<span class="badge badge-stage">${escapeHtml(q.stage || "Học tập")}</span>${q.byBot ? `<span class="badge badge-bot">🤖 Bot</span>` : ""}<span class="badge badge-subject">${escapeHtml(sub ? sub.name : "Khác")}</span></div></div><div class="q-text">${formatMathText(q.text)}</div>${bodyHtml}<div id="feedback_${safeId}"></div><div id="explain_${safeId}" class="explain-box" style="display:none;"><strong>📖 Giải thích:</strong><br/>${formatMathText(q.explain || "Chưa có giải thích.")}</div></div>`;
       }).join("");
     }
 
@@ -1443,7 +1459,6 @@
       document.getElementById("trackName").textContent = "Đang phát: " + file.name; audio.play().catch(() => {});
     });
 
-    /* QUẢN LÝ ĐỀ & DUYỆT YÊU CẦU */
     function capNhatGiaoDienQuyenQuanLyDe() {
       const isOwner = laChuSoHuu();
       const subTab = document.getElementById("subtab-subjects");
@@ -1467,7 +1482,14 @@
     }
     function populateAdminSubjectSelect() { document.getElementById("qSubject").innerHTML = subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon)} ${escapeHtml(s.name)}</option>`).join(""); }
     function toggleAdminQTypeFields() { const t = document.getElementById("qType").value; document.getElementById("mcqFields").style.display = t === "mcq" ? "block" : "none"; document.getElementById("tfFields").style.display = t === "tf" ? "block" : "none"; }
-    function resetAdminForm() { document.getElementById("editQId").value = ""; document.getElementById("qText").value = ""; document.getElementById("qExplain").value = ""; [0,1,2,3].forEach(i => document.getElementById("opt" + i).value = ""); }
+    function resetAdminForm() {
+      document.getElementById("editQId").value = "";
+      document.getElementById("qText").value = "";
+      document.getElementById("qExplain").value = "";
+      document.getElementById("mcqCorrect").value = "0";
+      document.getElementById("tfCorrect").value = "true";
+      [0,1,2,3].forEach(i => document.getElementById("opt" + i).value = "");
+    }
     function guiYeuCauDuyetDe(action, payload, targetId = null, summary = "") {
       const reqs = docJson(KEY_REQ, []);
       const sender = nguoiDangNhapNhom ? `${nguoiDangNhapNhom.ten} (${nguoiDangNhapNhom.vaiTro})` : "Quản trị viên";
@@ -1491,13 +1513,24 @@
       document.getElementById("adminQuestionsList").innerHTML = questions.map(q => {
         const sub = subjects.find(s => s.id === q.subjectId);
         const delBtn = isOwner ? `<button class="btn btn-danger btn-sm" onclick="deleteQuestion('${escapeHtml(q.id)}')">Xóa</button>` : `<button class="btn btn-accent btn-sm" onclick="requestDeleteQuestion('${escapeHtml(q.id)}')">📨 Yêu cầu xóa</button>`;
-        return `<div class="admin-list-item"><div><strong>${escapeHtml(sub ? sub.name : "Khác")}</strong> • <span style="font-size:12px; color:#94a3b8;">${escapeHtml(q.type.toUpperCase())}</span><p style="font-size:14px; margin-top:4px; white-space:pre-wrap;">${escapeHtml(q.text)}</p></div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="editQuestion('${escapeHtml(q.id)}')">Sửa</button>${delBtn}</div></div>`;
+        return `<div class="admin-list-item"><div><strong>${escapeHtml(sub ? sub.name : "Khác")}</strong> • <span style="font-size:12px; color:#94a3b8;">${escapeHtml(q.type.toUpperCase())}</span><p style="font-size:14px; margin-top:4px; white-space:pre-wrap;">${formatMathText(q.text)}</p></div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="editQuestion('${escapeHtml(q.id)}')">Sửa</button>${delBtn}</div></div>`;
       }).join("");
     }
     function editQuestion(id) {
       const q = questions.find(x => x.id === id); if (!q) return;
-      switchAdminTab("addQ"); document.getElementById("editQId").value = q.id; document.getElementById("qSubject").value = q.subjectId; document.getElementById("qType").value = q.type; document.getElementById("qText").value = q.text; document.getElementById("qExplain").value = q.explain || ""; toggleAdminQTypeFields();
-      if (q.type === "mcq") (q.options || []).forEach((opt, i) => { const el = document.getElementById("opt" + i); if (el) el.value = opt; });
+      switchAdminTab("addQ");
+      document.getElementById("editQId").value = q.id;
+      document.getElementById("qSubject").value = q.subjectId;
+      document.getElementById("qType").value = q.type;
+      document.getElementById("qText").value = q.text;
+      document.getElementById("qExplain").value = q.explain || "";
+      toggleAdminQTypeFields();
+      if (q.type === "mcq") {
+        (q.options || []).forEach((opt, i) => { const el = document.getElementById("opt" + i); if (el) el.value = opt; });
+        document.getElementById("mcqCorrect").value = String(q.correct ?? 0);
+      } else if (q.type === "tf") {
+        document.getElementById("tfCorrect").value = q.correct === "false" ? "false" : "true";
+      }
     }
     function requestDeleteQuestion(id) { const q = questions.find(x => x.id === id); if (q) guiYeuCauDuyetDe("delete_question", { id }, id, `Xóa câu hỏi: ${q.text}`); }
     function deleteQuestion(id) { if (!laChuSoHuu() || !confirm("Xóa câu hỏi này?")) return; questions = questions.filter(q => q.id !== id); saveData(); ghiLichSu("Xóa câu hỏi trực tiếp"); renderAll(); renderAdminQuestionsList(); }
@@ -1512,7 +1545,6 @@
     function deleteSubject(subId) { if (!laChuSoHuu()) return; const s = subjects.find(x => x.id === subId); if (!s || !confirm(`Xóa môn "${s.name}"?`)) return; subjects = subjects.filter(x => x.id !== subId); questions = questions.filter(q => q.subjectId !== subId); if (currentSubject === subId) currentSubject = "all"; saveData(); ghiLichSu(`Xóa môn học: ${s.name}`); renderAll(); populateAdminSubjectSelect(); renderOwnerSubjectDeleteList(); }
     function resetToDefaultData() { if (!laChuSoHuu() || !confirm("Khôi phục đề gốc?")) return; subjects = defaultSubjects.slice(); questions = defaultQuestions.slice(); saveData(); renderAll(); renderAdminQuestionsList(); }
 
-    /* LỊCH SỬ YÊU CẦU (ĐỀ + CẤM/XÓA TÀI KHOẢN) */
     function renderOwnerRequests() {
       capNhatBadgeYeuCau();
       const reqs = docJson(KEY_REQ, []), box = document.getElementById("owner-requests-list");
@@ -1552,7 +1584,6 @@
     }
     function xoaYeuCauDaXuLy() { if (!laChuSoHuu()) return; ghiJson(KEY_REQ, docJson(KEY_REQ, []).filter(r => r.status === "pending")); renderOwnerRequests(); }
 
-    /* BOT & ĐIỀU HƯỚNG NHÓM */
     function toggleBotAuto() { if (!laChuSoHuu()) return; botEnabled = !botEnabled; try { localStorage.setItem(KEY_BOT, String(botEnabled)); } catch (e) {} renderAutoSystemTab(); }
     function botThemCauMonChon(type) { if (!laChuSoHuu()) return; const subId = document.getElementById("bot-subject-select").value || "toan"; questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(subId, type))); saveData(); renderAll(); renderAutoSystemTab(); }
     function botSinhTatCaMon() { if (!laChuSoHuu()) return; subjects.forEach(s => questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq")))); saveData(); renderAll(); renderAutoSystemTab(); }
