@@ -818,4 +818,137 @@
       const nhap = document.getElementById("o-mat-khau-nhom").value.trim(), loi = document.getElementById("thong-bao-loi-nhom");
       const tvKhop = docJson(KEY_TV, []).find(t => t.pass === nhap && !t.banned);
       if (cheDoMoNhom === "owner") {
-        if (nhap === MAT_KHAU_CHU_SO_HUU || (tvKhop && tvKhop.vaiTro === "Chủ Sở Hữu")) nguoiDangNhapNhom = { ten: tvK
+        if (nhap === MAT_KHAU_CHU_SO_HUU || (tvKhop && tvKhop.vaiTro === "Chủ Sở Hữu")) nguoiDangNhapNhom = { ten: tvKhop ? tvKhop.ten : "Gia Bảo", vaiTro: "Chủ Sở Hữu" };
+        else return (loi.textContent = "Sai mật khẩu Chủ sở hữu!");
+      } else {
+        if (nhap === MAT_KHAU_CHU_SO_HUU) nguoiDangNhapNhom = { ten: "Gia Bảo", vaiTro: "Chủ Sở Hữu" };
+        else if (tvKhop) nguoiDangNhapNhom = { ten: tvKhop.ten, vaiTro: tvKhop.vaiTro };
+        else return (loi.textContent = "Sai mật khẩu quản trị viên!");
+      }
+      dongDangNhapNhom(); ghiLichSu("Đăng nhập"); capNhatQuyenNhom(); capNhatNutQuanLyDe();
+      if (cheDoMoNhom === "owner") moGiaoDienChuSoHuu(); else moBangQuanTriNhom();
+    }
+    function capNhatQuyenNhom() {
+      document.getElementById("vai-tro-hien-tai").textContent = nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "";
+      document.getElementById("nut-quan-tri").textContent = nguoiDangNhapNhom ? "⚙️ Quản trị viên" : "🛡️ Quản trị viên";
+      const nutBot = document.getElementById("nut-bot-auto");
+      nutBot.textContent = "Bot tự động: " + (botEnabled ? "BẬT" : "TẮT");
+      nutBot.style.background = botEnabled ? "#16a34a" : "#475569";
+      document.getElementById("nut-chu-so-huu").classList.toggle("hidden", !laChuSoHuu());
+    }
+    function moBangQuanTriNhom() { capNhatQuyenNhom(); chuyenTabNhom("thanh-vien"); document.getElementById("panel-quan-tri").style.display = "flex"; }
+    function dongBangQuanTriNhom() { document.getElementById("panel-quan-tri").style.display = "none"; }
+    function moGiaoDienChuSoHuu() {
+      if (!laChuSoHuu()) return moDangNhapNhom("owner");
+      dongBangQuanTriNhom(); chuyenTabChuSoHuu("members");
+      document.getElementById("panel-chu-so-huu").style.display = "flex";
+    }
+    function dongGiaoDienChuSoHuu() { document.getElementById("panel-chu-so-huu").style.display = "none"; }
+    function dangXuatNhom() {
+      nguoiDangNhapNhom = null; dangSuaHocTap = false;
+      closeQuestionAdminModal(); dongBangQuanTriNhom(); dongGiaoDienChuSoHuu(); capNhatNutQuanLyDe();
+    }
+
+    function chuyenTabNhom(t) {
+      ["thanh-vien","tro-chuyen","lich-su","bao-cao"].forEach(x => { document.getElementById("view-" + x).style.display = x === t ? "block" : "none"; document.getElementById("tab-" + x).classList.toggle("active", x === t); });
+      if (t === "thanh-vien") renderThanhVien();
+      if (t === "tro-chuyen") renderChat();
+      if (t === "lich-su") renderLichSu();
+      if (t === "bao-cao") renderBaoCao();
+    }
+    function chuyenTabChuSoHuu(t) {
+      document.querySelectorAll(".owner-tab").forEach(b => b.classList.toggle("active", b.dataset.otab === t));
+      document.getElementById("owner-view-members").classList.toggle("hidden", t !== "members");
+      document.getElementById("owner-view-power").classList.toggle("hidden", t !== "power");
+      if (t === "members") renderOwnerMembers();
+    }
+
+    // CHỈ HIỆN TÊN VÀ VAI TRÒ Ở NHÓM QUẢN TRỊ
+    function renderThanhVien() {
+      const ds = docJson(KEY_TV, []).filter(tv => !tv.banned);
+      let html = `<div class="admin-box"><strong>Gia Bảo</strong> • <span style="color:#fbbf24;">Chủ Sở Hữu</span></div>`;
+      html += ds.map(tv => `<div class="admin-box"><strong>${escapeHtml(tv.ten)}</strong> • <span style="color:#38bdf8;">${escapeHtml(tv.vaiTro)}</span></div>`).join("");
+      document.getElementById("danh-sach-thanh-vien").innerHTML = html;
+    }
+
+    // QUẢN LÝ THÀNH VIÊN ĐẦY ĐỦ CHỈ NẰM Ở CHỦ SỞ HỮU
+    function renderOwnerMembers() {
+      const ds = docJson(KEY_TV, []);
+      document.getElementById("owner-count-sub").textContent = `Tổng số lượng: ${ds.length + 1} thành viên (gồm Chủ sở hữu gốc)`;
+      const rows = [
+        `<div class="owner-row"><div><strong>👑 Gia Bảo</strong> • <span style="color:#fde68a;">Chủ Sở Hữu</span></div><span class="badge" style="background:#b45309;color:#fff;">Gốc</span></div>`
+      ];
+      ds.forEach((tv, i) => {
+        rows.push(`
+          <div class="owner-row">
+            <div>
+              <strong>${escapeHtml(tv.ten)}</strong> • <span style="color:#93c5fd;">${escapeHtml(tv.vaiTro)}</span>
+              ${tv.banned ? `<span style="color:#f87171; margin-left:6px;">(Đã cấm)</span>` : ""}
+              <div style="font-size:11.5px; color:#94a3b8;">MK: ${escapeHtml(tv.pass)}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="camBoCamOwner(${i})">${tv.banned ? "Bỏ cấm" : "Cấm"}</button>
+              ${tv.vaiTro !== "Chủ Sở Hữu" ? `<button class="btn btn-owner btn-sm" onclick="chuyenSangOwner(${i})">Chuyển Chủ sở hữu</button>` : ""}
+              <button class="btn btn-danger btn-sm" onclick="xoaMemberOwner(${i})">Xóa</button>
+            </div>
+          </div>
+        `);
+      });
+      document.getElementById("owner-members-list").innerHTML = rows.join("");
+    }
+
+    function themThanhVienChuSoHuu() {
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền thêm thành viên!");
+      const ten = document.getElementById("o-ten-tv").value.trim(), vaiTro = document.getElementById("o-vaitro-tv").value, pass = document.getElementById("o-pass-tv").value.trim();
+      if (!ten || !pass) return alert("Nhập đủ tên và mật khẩu!");
+      const ds = docJson(KEY_TV, []); ds.push({ ten, vaiTro, pass, banned: false }); ghiJson(KEY_TV, ds);
+      document.getElementById("o-ten-tv").value = ""; document.getElementById("o-pass-tv").value = "";
+      ghiLichSu(`Chủ sở hữu thêm thành viên quản trị: ${ten} - ${vaiTro}`);
+      renderOwnerMembers(); renderThanhVien();
+    }
+    function camBoCamOwner(i) { if (!laChuSoHuu()) return; const ds = docJson(KEY_TV, []); if (!ds[i]) return; ds[i].banned = !ds[i].banned; ghiJson(KEY_TV, ds); ghiLichSu(`${ds[i].banned ? "Cấm" : "Bỏ cấm"} ${ds[i].ten}`); renderOwnerMembers(); renderThanhVien(); }
+    function chuyenSangOwner(i) { if (!laChuSoHuu()) return; const ds = docJson(KEY_TV, []); if (!ds[i]) return; ds[i].vaiTro = "Chủ Sở Hữu"; ghiJson(KEY_TV, ds); ghiLichSu(`Chuyển ${ds[i].ten} sang Chủ Sở Hữu`); renderOwnerMembers(); renderThanhVien(); }
+    function xoaMemberOwner(i) { if (!laChuSoHuu()) return; const ds = docJson(KEY_TV, []); if (!ds[i] || !confirm("Xóa thành viên này?")) return; const ten = ds[i].ten; ds.splice(i, 1); ghiJson(KEY_TV, ds); ghiLichSu(`Xóa thành viên ${ten}`); renderOwnerMembers(); renderThanhVien(); }
+
+    function dangThongBaoQuyenLuc() {
+      if (!laChuSoHuu()) return;
+      const text = document.getElementById("o-notice-text").value.trim();
+      const mins = Math.max(1, Number(document.getElementById("o-notice-mins").value) || 60);
+      if (!text) return alert("Nhập nội dung thông báo!");
+      ghiJson(KEY_NOTICE, { text, expiresAt: Date.now() + mins * 60000 });
+      document.getElementById("o-notice-text").value = ""; ghiLichSu(`Phát thông báo (${mins} phút)`); renderNoticeBanner();
+    }
+    function xoaThongBaoQuyenLuc() { if (!laChuSoHuu()) return; localStorage.removeItem(KEY_NOTICE); renderNoticeBanner(); }
+    function themGhiChuVinhVien() {
+      if (!laChuSoHuu()) return;
+      const text = document.getElementById("o-note-text").value.trim(); if (!text) return alert("Nhập ghi chú!");
+      const notes = docJson(KEY_NOTES, []); notes.unshift({ id: Date.now(), text }); ghiJson(KEY_NOTES, notes);
+      document.getElementById("o-note-text").value = ""; ghiLichSu("Thêm ghi chú vĩnh viễn"); renderStickyNotesSection();
+    }
+    function xoaGhiChuVinhVien(id) { if (!laChuSoHuu()) return; ghiJson(KEY_NOTES, docJson(KEY_NOTES, []).filter(n => n.id !== id)); renderStickyNotesSection(); }
+
+    function guiTinNhan() { const o = document.getElementById("o-nhap-chat"), text = o.value.trim(); if (!text || !nguoiDangNhapNhom) return; const ds = docJson(KEY_CHAT, []); ds.push({ nguoi: nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro, text, thoiGian: thoiGianHienTai() }); ghiJson(KEY_CHAT, ds.slice(-200)); o.value = ""; renderChat(); }
+    function renderChat() { const ds = docJson(KEY_CHAT, []), k = document.getElementById("khung-chat"); k.innerHTML = ds.length ? ds.map(m => `<div style="background:#1e293b; padding:8px 10px; border-radius:8px;"><div style="font-size:12px; color:#38bdf8; font-weight:600;">${escapeHtml(m.nguoi)} • ${escapeHtml(m.thoiGian)}</div><div style="font-size:13px; margin-top:3px; white-space:pre-wrap;">${escapeHtml(m.text)}</div></div>`).join("") : `<div style="color:#64748b; font-size:13px;">Chưa có tin nhắn.</div>`; }
+    function renderLichSu() { const ds = docJson(KEY_LS, []), k = document.getElementById("danh-sach-lich-su"); k.innerHTML = ds.length ? ds.map(x => `<div class="admin-box" style="font-size:13px;"><div style="color:#fbbf24; font-weight:600;">${escapeHtml(x.nguoi)}</div><div>${escapeHtml(x.noiDung)}</div><div style="font-size:11px; color:#94a3b8;">${escapeHtml(x.thoiGian)}</div></div>`).join("") : `<div class="admin-box" style="color:#64748b; font-size:13px;">Chưa có lịch sử.</div>`; }
+    function batTatSuaTrangNhom() { if (!laQuanTriHopLe()) return; dangSuaHocTap = !dangSuaHocTap; ["heroTitle","heroDesc","questionsContainer"].forEach(id => { const el = document.getElementById(id); if (el) el.contentEditable = dangSuaHocTap ? "true" : "false"; }); }
+    function renderBaoCao() {
+      document.getElementById("bc-tong-tv").textContent = docJson(KEY_TV, []).filter(tv => !tv.banned).length + 1;
+      document.getElementById("bc-tong-ls").textContent = docJson(KEY_LS, []).length;
+      document.getElementById("bc-tong-chat").textContent = docJson(KEY_CHAT, []).length;
+      document.getElementById("bc-trang-thai").innerHTML = `• Bot 24h &amp; 1 phút: <strong>${botEnabled ? "Đang BẬT" : "Đang TẮT"}</strong><br>• Quyền hiện tại: <strong>${escapeHtml(nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập")}</strong>`;
+    }
+
+    function renderAll() { saveData(); renderStats(); renderSubjectsGrid(); renderSidebar(); renderQuestions(); renderNoticeBanner(); capNhatNutQuanLyDe(); }
+    setInterval(() => {
+      kiemTraChuKy24h(); renderNoticeBanner();
+      const left24 = Math.max(0, MS_24H - (Date.now() - last24hCycle));
+      document.getElementById("stat24h").textContent = [3600000,60000,1000].map((u,i)=>String(Math.floor((left24%(i?u*60:1e9))/u)).padStart(2,"0")).join(":");
+      const cd = Math.max(0, memberCooldownUntil - Date.now());
+      document.getElementById("statCooldown").textContent = cd > 0 ? `${Math.ceil(cd / 1000)}s` : "Sẵn sàng";
+    }, 1000);
+    document.getElementById("o-mat-khau-nhom").addEventListener("keydown", e => { if (e.key === "Enter") xacNhanDangNhapNhom(); });
+    document.getElementById("o-nhap-chat").addEventListener("keydown", e => { if (e.key === "Enter") guiTinNhan(); });
+    renderAll();
+  </script>
+</body>
+</html>
