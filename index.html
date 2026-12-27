@@ -349,6 +349,7 @@
         <button class="btn btn-outline btn-sm" onclick="dongModalTaiKhoan()">Đóng</button>
       </div>
 
+      <!-- Giao diện 2 bên khi chưa đăng nhập -->
       <div id="tk-view-auth" class="auth-split-grid">
         <div class="auth-col">
           <h4 style="color:var(--primary-dark); margin-bottom:6px;">👤 Thành viên bình thường</h4>
@@ -385,11 +386,13 @@
         </div>
       </div>
 
+      <!-- Hoạt động học tập -->
       <div id="tk-view-activity" class="hidden">
         <div id="tk-activity-summary" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;"></div>
         <div id="tk-activity-list"></div>
       </div>
 
+      <!-- Tài khoản cá nhân -->
       <div id="tk-view-profile" class="hidden">
         <div class="card" style="padding:14px; margin-bottom:12px; background:#f8fbff;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
@@ -432,14 +435,12 @@
           <h3 style="margin:0 0 10px; font-size:17px;">Thành viên quản trị</h3>
           <div id="danh-sach-thanh-vien" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
-
         <div id="view-quan-ly-thanh-vien" style="display:none;">
           <h3 style="margin:0 0 6px; font-size:17px;">🪪 Quản lý thành viên (Bot tự động báo ID)</h3>
           <div id="bot-member-alert" class="admin-box" style="margin-bottom:10px; border-color:#16a34a; color:#86efac; font-size:13px;"></div>
           <p id="member-mod-note" style="font-size:12.5px; color:#fde68a; margin-bottom:10px;"></p>
           <div id="danh-sach-tai-khoan-tv" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
-
         <div id="view-tro-chuyen" style="display:none;">
           <h3 style="margin:0 0 10px; font-size:17px;">Trò chuyện Nhóm Quản Trị</h3>
           <div id="khung-chat" class="admin-box" style="height:270px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
@@ -558,7 +559,7 @@
       </div>
       <div id="owner-view-requests" class="owner-card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <div><h4 style="color:#fde68a;">📨 Lịch sử yêu cầu duyệt</h4><p style="font-size:12.5px; color:#cbd5e1;">Yêu cầu sửa/xóa đề hoặc cấm/xóa tài khoản thành viên do Quản trị viên gửi lên.</p></div>
+          <div><h4 style="color:#fde68a;">📨 Lịch sử yêu cầu duyệt</h4><p style="font-size:12.5px; color:#cbd5e1;">Các yêu cầu thêm, sửa, xóa câu hỏi hoặc cấm/xóa tài khoản thành viên do Quản trị viên gửi lên.</p></div>
           <button class="btn btn-outline btn-sm" onclick="xoaYeuCauDaXuLy()">🧹 Xóa yêu cầu đã xử lý</button>
         </div>
         <div id="owner-requests-list"></div>
@@ -626,7 +627,7 @@
     </div>
   </div>
 
-  <footer>© 2026 Học Đường Lớp 6 — Mọi thay đổi đề &amp; xử lý tài khoản của Quản trị viên đều cần Chủ sở hữu duyệt.</footer>
+  <footer>© 2026 Học Đường Lớp 6 — Mọi thay đổi đề và xử lý tài khoản của Quản trị viên đều cần Chủ sở hữu duyệt.</footer>
 
   <script>
     const defaultSubjects = [
@@ -815,20 +816,20 @@
     }
     function makeBotId() { return "bot_" + Date.now() + "_" + Math.floor(Math.random() * 100000); }
     function docJson(k, d) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
-    function ghiJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function ghiJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
     function thoiGianHienTai() { return new Date().toLocaleString("vi-VN"); }
 
     const DEFAULT_BOT_CFG = { prefix: "Bot", mathFormula: "a^n + b×c" };
     let botCfg = Object.assign({}, DEFAULT_BOT_CFG, docJson(KEY_BOT_CFG, DEFAULT_BOT_CFG));
     let botErrors = docJson(KEY_BOT_ERR, []);
 
-    let subjects = JSON.parse(localStorage.getItem("hd6_subjects")) || defaultSubjects;
-    let questions = JSON.parse(localStorage.getItem("hd6_questions")) || defaultQuestions;
+    let subjects = docJson("hd6_subjects", defaultSubjects);
+    let questions = docJson("hd6_questions", defaultQuestions);
     defaultQuestions.forEach(q => { if (!questions.some(x => x.id === q.id)) questions.push(q); });
     let botEnabled = localStorage.getItem(KEY_BOT) !== "false";
     let last24hCycle = Number(localStorage.getItem(KEY_24H)) || Date.now();
-    if (!localStorage.getItem(KEY_24H)) localStorage.setItem(KEY_24H, String(last24hCycle));
-    if (!localStorage.getItem(KEY_NOTES)) localStorage.setItem(KEY_NOTES, JSON.stringify([{ id: 1, text: "Ghi chú cố định: Chào mừng đến với Học Đường Lớp 6." }]));
+    if (!localStorage.getItem(KEY_24H)) try { localStorage.setItem(KEY_24H, String(last24hCycle)); } catch (e) {}
+    if (!localStorage.getItem(KEY_NOTES)) ghiJson(KEY_NOTES, [{ id: 1, text: "Ghi chú cố định: Chào mừng đến với Học Đường Lớp 6." }]);
 
     let currentSection = "home", currentTheorySubject = "toan", currentSgkSubject = "toan", currentSgkLessonIndex = 0, currentSubject = "all", currentType = "all";
     let nguoiDangNhapNhom = null, questionStartTimes = {}, memberCooldownUntil = 0;
@@ -842,7 +843,12 @@
       const id = localStorage.getItem(KEY_CUR_ACC);
       if (!id) return null;
       if (id === OWNER_ROOT_ACCOUNT.id) return OWNER_ROOT_ACCOUNT;
-      return getAccounts().find(a => a.id === id) || null;
+      const acc = getAccounts().find(a => a.id === id) || null;
+      if (acc && acc.banned) {
+        try { localStorage.removeItem(KEY_CUR_ACC); } catch (e) {}
+        return null;
+      }
+      return acc;
     }
     function generateAccountId() {
       const used = new Set(getAccounts().map(a => String(a.id)));
@@ -926,10 +932,10 @@
       const newAcc = { id, name, pass, role: "Thành viên", banned: false, banReason: "", createdAt: thoiGianHienTai() };
       list.unshift(newAcc);
       saveAccounts(list);
-      localStorage.setItem(KEY_CUR_ACC, id);
+      try { localStorage.setItem(KEY_CUR_ACC, id); } catch (e) {}
 
       const botReport = `🤖 Bot báo: ${name} - id ${id}`;
-      localStorage.setItem(KEY_BOT_MEMBER_MSG, botReport);
+      try { localStorage.setItem(KEY_BOT_MEMBER_MSG, botReport); } catch (e) {}
       ghiLichSuTuDong(`Bot ghi nhận tài khoản mới: ${name} - id ${id}`);
       const chat = docJson(KEY_CHAT, []);
       chat.push({ nguoi: "Bot Hệ Thống", text: `Thành viên mới gia nhập: ${name} - id ${id}`, thoiGian: thoiGianHienTai() });
@@ -947,7 +953,7 @@
       const pass = document.getElementById("tk-login-pass").value.trim();
       const msg = document.getElementById("tk-login-msg");
       if (name === OWNER_ROOT_ACCOUNT.name && pass === OWNER_ROOT_ACCOUNT.pass) {
-        localStorage.setItem(KEY_CUR_ACC, OWNER_ROOT_ACCOUNT.id);
+        try { localStorage.setItem(KEY_CUR_ACC, OWNER_ROOT_ACCOUNT.id); } catch (e) {}
         capNhatNutTaiKhoan();
         moModalTaiKhoan("profile");
         return;
@@ -955,7 +961,7 @@
       const acc = getAccounts().find(a => a.name.toLowerCase() === name.toLowerCase() && a.pass === pass);
       if (!acc) { msg.textContent = "Sai tên tài khoản hoặc mật khẩu!"; return; }
       if (acc.banned) { msg.textContent = `Tài khoản đã bị cấm! Lý do: ${acc.banReason || "Vi phạm quy định"}`; return; }
-      localStorage.setItem(KEY_CUR_ACC, acc.id);
+      try { localStorage.setItem(KEY_CUR_ACC, acc.id); } catch (e) {}
       capNhatNutTaiKhoan();
       moModalTaiKhoan("profile");
     }
@@ -967,7 +973,7 @@
       if (!name || !pass) { msg.textContent = "Nhập tên tài khoản và mật khẩu quản trị!"; return; }
 
       if (name === OWNER_ROOT_ACCOUNT.name && pass === OWNER_ROOT_ACCOUNT.pass) {
-        localStorage.setItem(KEY_CUR_ACC, OWNER_ROOT_ACCOUNT.id);
+        try { localStorage.setItem(KEY_CUR_ACC, OWNER_ROOT_ACCOUNT.id); } catch (e) {}
         nguoiDangNhapNhom = { ten: OWNER_ROOT_ACCOUNT.name, vaiTro: "Chủ Sở Hữu" };
         dongModalTaiKhoan();
         ghiLichSu("Đăng nhập Chủ sở hữu gốc");
@@ -992,7 +998,7 @@
         linked.role = tv.vaiTro;
         saveAccounts(accounts);
       }
-      localStorage.setItem(KEY_CUR_ACC, linked.id);
+      try { localStorage.setItem(KEY_CUR_ACC, linked.id); } catch (e) {}
       nguoiDangNhapNhom = { ten: tv.ten, vaiTro: tv.vaiTro };
       dongModalTaiKhoan();
       ghiLichSu("Đăng nhập");
@@ -1002,7 +1008,7 @@
 
     function dangXuatTatCa() {
       nguoiDangNhapNhom = null;
-      localStorage.removeItem(KEY_CUR_ACC);
+      try { localStorage.removeItem(KEY_CUR_ACC); } catch (e) {}
       document.getElementById("accountMenu").classList.add("hidden");
       dongModalTaiKhoan();
       dongBangQuanTriNhom();
@@ -1100,7 +1106,6 @@
       const box = document.getElementById("danh-sach-tai-khoan-tv");
       if (!box) return;
       if (!list.length) { box.innerHTML = `<div class="admin-box" style="color:#94a3b8;">Chưa có thành viên nào tạo tài khoản.</div>`; return; }
-
       box.innerHTML = list.map(a => {
         const isMemberRole = (a.role || "Thành viên") === "Thành viên";
         const statusBadge = a.banned
@@ -1121,14 +1126,7 @@
             `;
           }
         }
-        return `<div class="admin-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <div>
-            <strong>${escapeHtml(a.name)} - id ${escapeHtml(a.id)}</strong> ${statusBadge}
-            <div style="font-size:11.5px; color:#94a3b8;">Tạo lúc: ${escapeHtml(a.createdAt)}</div>
-            ${reasonLine}
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">${actionsHtml}</div>
-        </div>`;
+        return `<div class="admin-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;"><div><strong>${escapeHtml(a.name)} - id ${escapeHtml(a.id)}</strong> ${statusBadge}<div style="font-size:11.5px; color:#94a3b8;">Tạo lúc: ${escapeHtml(a.createdAt)}</div>${reasonLine}</div><div style="display:flex; gap:6px; flex-wrap:wrap;">${actionsHtml}</div></div>`;
       }).join("");
     }
 
@@ -1155,7 +1153,7 @@
         if (reason === null) return;
         acc.banned = true;
         acc.banReason = reason.trim() || "Vi phạm quy định";
-        if (localStorage.getItem(KEY_CUR_ACC) === acc.id) localStorage.removeItem(KEY_CUR_ACC);
+        if (localStorage.getItem(KEY_CUR_ACC) === acc.id) try { localStorage.removeItem(KEY_CUR_ACC); } catch (e) {}
         ghiLichSu(`Chủ sở hữu CẤM tài khoản ${acc.name} - id ${acc.id} (Lý do: ${acc.banReason})`);
       } else {
         acc.banned = false;
@@ -1176,7 +1174,7 @@
       if (reason === null) return;
       if (!confirm(`Xóa vĩnh viễn tài khoản "${acc.name} - id ${acc.id}"?`)) return;
       saveAccounts(list.filter(a => a.id !== accId));
-      if (localStorage.getItem(KEY_CUR_ACC) === accId) localStorage.removeItem(KEY_CUR_ACC);
+      if (localStorage.getItem(KEY_CUR_ACC) === accId) try { localStorage.removeItem(KEY_CUR_ACC); } catch (e) {}
       const rTxt = reason.trim() ? ` — Lý do: ${reason.trim()}` : "";
       ghiLichSu(`Chủ sở hữu XÓA tài khoản ${acc.name} - id ${acc.id}${rTxt}`);
       capNhatNutTaiKhoan();
@@ -1191,8 +1189,8 @@
     }
     function ghiLichSuTuDong(nd) { ghiLichSu(nd, "Hệ thống tự động"); }
     function saveData() {
-      localStorage.setItem("hd6_subjects", JSON.stringify(subjects));
-      localStorage.setItem("hd6_questions", JSON.stringify(questions));
+      ghiJson("hd6_subjects", subjects);
+      ghiJson("hd6_questions", questions);
     }
 
     function capNhatBadgeYeuCau() {
@@ -1213,7 +1211,7 @@
       if (!botEnabled || Date.now() - last24hCycle < MS_24H) return;
       subjects.forEach(s => questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq"))));
       last24hCycle = Date.now();
-      localStorage.setItem(KEY_24H, String(last24hCycle));
+      try { localStorage.setItem(KEY_24H, String(last24hCycle)); } catch (e) {}
       saveData();
       renderAll();
     }
@@ -1265,7 +1263,7 @@
     function renderNoticeBanner() {
       const notice = docJson(KEY_NOTICE, null);
       const banner = document.getElementById("noticeBanner");
-      if (!notice || Date.now() > notice.expiresAt) { if (notice) localStorage.removeItem(KEY_NOTICE); banner.classList.remove("show"); return; }
+      if (!notice || Date.now() > notice.expiresAt) { if (notice) try { localStorage.removeItem(KEY_NOTICE); } catch (e) {} banner.classList.remove("show"); return; }
       document.getElementById("noticeText").textContent = notice.text;
       document.getElementById("noticeCountdown").textContent = `(Tự ẩn sau ~${Math.max(1, Math.ceil((notice.expiresAt - Date.now()) / 60000))} phút)`;
       banner.classList.add("show");
@@ -1472,4 +1470,138 @@
       if (accept) {
         if (r.action === "add_question" && r.payload) questions.unshift(r.payload);
         else if (r.action === "update_question" && r.payload) { const qIdx = questions.findIndex(q => q.id === r.payload.id); if (qIdx !== -1) questions[qIdx] = r.payload; else questions.unshift(r.payload); }
-        else if
+        else if (r.action === "delete_question" && r.targetId) questions = questions.filter(q => q.id !== r.targetId);
+        else if (r.action === "ban_account" && r.payload) {
+          const list = getAccounts();
+          const aIdx = list.findIndex(a => a.id === r.payload.accountId);
+          if (aIdx !== -1) {
+            list[aIdx].banned = true;
+            list[aIdx].banReason = r.payload.reason || "Vi phạm quy định";
+            if (localStorage.getItem(KEY_CUR_ACC) === list[aIdx].id) try { localStorage.removeItem(KEY_CUR_ACC); } catch (e) {}
+            saveAccounts(list);
+          }
+        } else if (r.action === "delete_account" && r.targetId) {
+          saveAccounts(getAccounts().filter(a => a.id !== r.targetId));
+          if (localStorage.getItem(KEY_CUR_ACC) === r.targetId) try { localStorage.removeItem(KEY_CUR_ACC); } catch (e) {}
+        }
+        saveData(); r.status = "approved"; ghiLichSu(`Chủ sở hữu CHẤP NHẬN yêu cầu: ${r.summary}`);
+      } else { r.status = "rejected"; ghiLichSu(`Chủ sở hữu TỪ CHỐI yêu cầu: ${r.summary}`); }
+      r.reviewedAt = thoiGianHienTai(); r.reviewer = nguoiDangNhapNhom.ten; ghiJson(KEY_REQ, reqs);
+      renderAll(); renderOwnerRequests(); renderAdminQuestionsList(); renderMemberManagement();
+    }
+    function xoaYeuCauDaXuLy() { if (!laChuSoHuu()) return; ghiJson(KEY_REQ, docJson(KEY_REQ, []).filter(r => r.status === "pending")); renderOwnerRequests(); }
+
+    /* BOT & ĐIỀU HƯỚNG NHÓM */
+    function toggleBotAuto() { if (!laChuSoHuu()) return; botEnabled = !botEnabled; try { localStorage.setItem(KEY_BOT, String(botEnabled)); } catch (e) {} renderAutoSystemTab(); }
+    function botThemCauMonChon(type) { if (!laChuSoHuu()) return; const subId = document.getElementById("bot-subject-select").value || "toan"; questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(subId, type))); saveData(); renderAll(); renderAutoSystemTab(); }
+    function botSinhTatCaMon() { if (!laChuSoHuu()) return; subjects.forEach(s => questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq")))); saveData(); renderAll(); renderAutoSystemTab(); }
+    function luuCauHinhBot() { if (!laChuSoHuu()) return; botCfg = { prefix: document.getElementById("bot-prefix-input").value.trim() || "Bot", mathFormula: document.getElementById("bot-math-formula-input").value.trim() || "a^n + b×c" }; ghiJson(KEY_BOT_CFG, botCfg); renderAutoSystemTab(); }
+    function datLaiCauHinhBot() { if (!laChuSoHuu()) return; botCfg = Object.assign({}, DEFAULT_BOT_CFG); ghiJson(KEY_BOT_CFG, botCfg); renderAutoSystemTab(); }
+    function kiemTraVaSuaLoiBot() { if (!laChuSoHuu()) return; botErrors = []; ghiJson(KEY_BOT_ERR, botErrors); renderAutoSystemTab(); }
+    function xoaLoiBot() { if (!laChuSoHuu()) return; botErrors = []; ghiJson(KEY_BOT_ERR, botErrors); renderAutoSystemTab(); }
+    function renderAutoSystemTab() {
+      const badge = document.getElementById("auto-status-badge"), detail = document.getElementById("auto-status-detail"), errBox = document.getElementById("auto-error-report");
+      if (!badge || !detail || !errBox) return;
+      badge.className = botEnabled ? "status-pill-ok" : "status-pill-off"; badge.textContent = botEnabled ? "Đang hoạt động" : "Đang tắt";
+      detail.innerHTML = `• Chế độ: <strong>${botEnabled ? "Đang hoạt động" : "Tạm tắt"}</strong><br>• Tổng câu Bot: <strong>${questions.filter(q => q.byBot).length}</strong>`;
+      errBox.textContent = botErrors.length ? botErrors.map(e => e.msg).join("\n") : "Không có lỗi gì";
+    }
+
+    function capNhatQuyenNhom() {
+      const isStaff = laQuanTriHopLe();
+      document.getElementById("vai-tro-hien-tai").textContent = isStaff ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "";
+      document.getElementById("nut-quan-tri").classList.toggle("hidden", !isStaff);
+      document.getElementById("nut-chu-so-huu").classList.toggle("hidden", !laChuSoHuu());
+      capNhatBadgeYeuCau(); capNhatGiaoDienQuyenQuanLyDe();
+    }
+    function moBangQuanTriNhom() {
+      document.getElementById("accountMenu").classList.add("hidden");
+      if (!laQuanTriHopLe()) { moModalTaiKhoan("auth"); return; }
+      capNhatQuyenNhom(); chuyenTabNhom("thanh-vien"); document.getElementById("panel-quan-tri").style.display = "flex";
+    }
+    function dongBangQuanTriNhom() { document.getElementById("panel-quan-tri").style.display = "none"; }
+    function moGiaoDienChuSoHuu() {
+      document.getElementById("accountMenu").classList.add("hidden");
+      if (!laChuSoHuu()) { moModalTaiKhoan("auth"); return; }
+      dongBangQuanTriNhom(); chuyenTabChuSoHuu("members"); document.getElementById("panel-chu-so-huu").style.display = "flex";
+    }
+    function dongGiaoDienChuSoHuu() { document.getElementById("panel-chu-so-huu").style.display = "none"; }
+
+    function chuyenTabNhom(t) {
+      ["thanh-vien","quan-ly-thanh-vien","tro-chuyen","lich-su","bao-cao","quan-ly-de"].forEach(x => {
+        document.getElementById("view-" + x).style.display = x === t ? "block" : "none";
+        document.getElementById("tab-" + x).classList.toggle("active", x === t);
+      });
+      if (t === "thanh-vien") renderThanhVien();
+      if (t === "quan-ly-thanh-vien") renderMemberManagement();
+      if (t === "tro-chuyen") renderChat();
+      if (t === "lich-su") renderLichSu();
+      if (t === "bao-cao") renderBaoCao();
+      if (t === "quan-ly-de") { capNhatGiaoDienQuyenQuanLyDe(); populateAdminSubjectSelect(); switchAdminTab("addQ"); }
+    }
+    function chuyenTabChuSoHuu(t) {
+      document.querySelectorAll(".owner-tab").forEach(b => b.classList.toggle("active", b.dataset.otab === t));
+      ["members","requests","power","auto-system"].forEach(v => document.getElementById("owner-view-" + v).classList.toggle("hidden", v !== t));
+      if (t === "members") renderOwnerMembers();
+      if (t === "requests") renderOwnerRequests();
+      if (t === "auto-system") renderAutoSystemTab();
+    }
+
+    function renderThanhVien() {
+      const ds = docJson(KEY_TV, []).filter(tv => !tv.banned);
+      document.getElementById("danh-sach-thanh-vien").innerHTML = `<div class="admin-box"><strong>Gia Bảo</strong> • <span style="color:#fbbf24;">Chủ Sở Hữu (Gốc)</span></div>` + ds.map(tv => `<div class="admin-box"><strong>${escapeHtml(tv.ten)}</strong> • <span style="color:#38bdf8;">${escapeHtml(tv.vaiTro)}</span></div>`).join("");
+    }
+    function renderOwnerMembers() {
+      const ds = docJson(KEY_TV, []);
+      document.getElementById("owner-count-sub").textContent = `Tổng số lượng: ${ds.length + 1} thành viên QT • ${getAccounts().length} tài khoản`;
+      const rows = [`<div class="owner-row"><div><strong>👑 Gia Bảo</strong> • <span style="color:#fde68a;">Chủ Sở Hữu</span></div><span class="badge" style="background:#b45309;color:#fff;">Gốc</span></div>`];
+      ds.forEach((tv, i) => rows.push(`<div class="owner-row"><div><strong>${escapeHtml(tv.ten)}</strong> • ${escapeHtml(tv.vaiTro)}</div><div style="display:flex; gap:6px;"><button class="btn btn-outline btn-sm" onclick="camBoCamOwner(${i})">${tv.banned ? "Bỏ cấm" : "Cấm"}</button><button class="btn btn-danger btn-sm" onclick="xoaMemberOwner(${i})">Xóa</button></div></div>`));
+      document.getElementById("owner-members-list").innerHTML = rows.join("");
+    }
+    function themThanhVienChuSoHuu() {
+      if (!laChuSoHuu()) return;
+      const ten = document.getElementById("o-ten-tv").value.trim(), vaiTro = document.getElementById("o-vaitro-tv").value, pass = document.getElementById("o-pass-tv").value.trim();
+      if (!ten || !pass) return alert("Nhập đủ tên và mật khẩu!");
+      const ds = docJson(KEY_TV, []); ds.push({ ten, vaiTro, pass, banned: false }); ghiJson(KEY_TV, ds);
+      document.getElementById("o-ten-tv").value = ""; document.getElementById("o-pass-tv").value = "";
+      ghiLichSu(`Cấp tài khoản ${vaiTro}: ${ten}`);
+      renderOwnerMembers(); renderThanhVien();
+    }
+    function camBoCamOwner(i) { const ds = docJson(KEY_TV, []); if (!ds[i]) return; ds[i].banned = !ds[i].banned; ghiJson(KEY_TV, ds); renderOwnerMembers(); }
+    function xoaMemberOwner(i) { const ds = docJson(KEY_TV, []); if (!ds[i] || !confirm("Xóa thành viên này?")) return; ds.splice(i, 1); ghiJson(KEY_TV, ds); renderOwnerMembers(); }
+
+    function dangThongBaoQuyenLuc() { if (!laChuSoHuu()) return; const text = document.getElementById("o-notice-text").value.trim(); const mins = Math.max(1, Number(document.getElementById("o-notice-mins").value) || 60); if (!text) return; ghiJson(KEY_NOTICE, { text, expiresAt: Date.now() + mins * 60000 }); document.getElementById("o-notice-text").value = ""; renderNoticeBanner(); }
+    function xoaThongBaoQuyenLuc() { if (!laChuSoHuu()) return; try { localStorage.removeItem(KEY_NOTICE); } catch (e) {} renderNoticeBanner(); }
+    function themGhiChuVinhVien() { if (!laChuSoHuu()) return; const text = document.getElementById("o-note-text").value.trim(); if (!text) return; const notes = docJson(KEY_NOTES, []); notes.unshift({ id: Date.now(), text }); ghiJson(KEY_NOTES, notes); document.getElementById("o-note-text").value = ""; renderStickyNotesSection(); }
+    function xoaGhiChuVinhVien(id) { if (!laChuSoHuu()) return; ghiJson(KEY_NOTES, docJson(KEY_NOTES, []).filter(n => n.id !== id)); renderStickyNotesSection(); }
+
+    function guiTinNhan() { const o = document.getElementById("o-nhap-chat"), text = o.value.trim(); if (!text || !nguoiDangNhapNhom) return; const ds = docJson(KEY_CHAT, []); ds.push({ nguoi: nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro, text, thoiGian: thoiGianHienTai() }); ghiJson(KEY_CHAT, ds.slice(-200)); o.value = ""; renderChat(); }
+    function renderChat() { const ds = docJson(KEY_CHAT, []); document.getElementById("khung-chat").innerHTML = ds.length ? ds.map(m => `<div style="background:#1e293b; padding:8px 10px; border-radius:8px;"><div style="font-size:12px; color:#38bdf8;">${escapeHtml(m.nguoi)} • ${escapeHtml(m.thoiGian)}</div><div>${escapeHtml(m.text)}</div></div>`).join("") : `<div style="color:#64748b;">Chưa có tin nhắn.</div>`; }
+    function renderLichSu() { const ds = docJson(KEY_LS, []); document.getElementById("danh-sach-lich-su").innerHTML = ds.length ? ds.map(x => `<div class="admin-box" style="font-size:13px;"><div style="color:#fbbf24;">${escapeHtml(x.nguoi)}</div><div>${escapeHtml(x.noiDung)}</div><div style="font-size:11px; color:#94a3b8;">${escapeHtml(x.thoiGian)}</div></div>`).join("") : `<div class="admin-box" style="color:#64748b;">Chưa có lịch sử.</div>`; }
+    function renderBaoCao() {
+      const reqPending = docJson(KEY_REQ, []).filter(r => r.status === "pending").length;
+      document.getElementById("bc-tong-tv").textContent = docJson(KEY_TV, []).filter(tv => !tv.banned).length + 1;
+      document.getElementById("bc-tong-acc").textContent = getAccounts().length;
+      document.getElementById("bc-tong-ls").textContent = docJson(KEY_LS, []).length;
+      document.getElementById("bc-tong-chat").textContent = docJson(KEY_CHAT, []).length;
+      document.getElementById("bc-trang-thai").innerHTML = `• Yêu cầu đang chờ duyệt: <strong>${reqPending}</strong><br>• Quyền hiện tại: <strong>${escapeHtml(nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập")}</strong>`;
+    }
+
+    function renderAll() { saveData(); renderStats(); renderSubjectsGrid(); renderSidebar(); renderQuestions(); renderNoticeBanner(); capNhatQuyenNhom(); capNhatNutTaiKhoan(); renderAutoSystemTab(); }
+    setInterval(() => {
+      kiemTraChuKy24h(); renderNoticeBanner();
+      const left24 = Math.max(0, MS_24H - (Date.now() - last24hCycle));
+      const h = Math.floor(left24 / 3600000), m = Math.floor((left24 % 3600000) / 60000), s = Math.floor((left24 % 60000) / 1000);
+      document.getElementById("stat24h").textContent = [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+      const cd = Math.max(0, memberCooldownUntil - Date.now());
+      document.getElementById("statCooldown").textContent = cd > 0 ? `${Math.ceil(cd / 1000)}s` : "Sẵn sàng";
+    }, 1000);
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".account-wrap")) document.getElementById("accountMenu").classList.add("hidden");
+    });
+    document.getElementById("adm-login-pass").addEventListener("keydown", e => { if (e.key === "Enter") dangNhapQuanTriHoacChuSoHuu(); });
+    document.getElementById("o-nhap-chat").addEventListener("keydown", e => { if (e.key === "Enter") guiTinNhan(); });
+    renderAll();
+  </script>
+</body>
+</html>
