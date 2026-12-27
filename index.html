@@ -357,7 +357,7 @@
         <div class="auth-col">
           <h4 style="color:var(--primary-dark); margin-bottom:6px;">👤 Thành viên bình thường</h4>
           <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
-            Không bắt buộc tạo tài khoản vẫn làm bài bình thường. Tạo xong Bot tự cấp ID ngẫu nhiên.
+            Không bắt buộc tạo tài khoản vẫn làm bài bình thường. Tạo xong Bot tự phát hiện &amp; cấp vai trò Thành viên + ID ngẫu nhiên.
           </p>
           <div class="tabs" style="margin-bottom:10px;">
             <button id="subauth-create" class="tab-btn active" onclick="switchAuthLeft('create')">Tạo tài khoản</button>
@@ -438,7 +438,7 @@
           <div id="danh-sach-thanh-vien" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
         <div id="view-quan-ly-thanh-vien" style="display:none;">
-          <h3 style="margin:0 0 6px; font-size:17px;">🪪 Quản lý thành viên (Bot tự động báo ID)</h3>
+          <h3 style="margin:0 0 6px; font-size:17px;">🪪 Quản lý thành viên (Bot tự động báo ID &amp; cấp vai trò)</h3>
           <div id="bot-member-alert" class="admin-box" style="margin-bottom:10px; border-color:#16a34a; color:#86efac; font-size:13px;"></div>
           <p id="member-mod-note" style="font-size:12.5px; color:#fde68a; margin-bottom:10px;"></p>
 
@@ -911,17 +911,26 @@
       if (role === "Quản Trị Viên") return "role-admin";
       return "role-member";
     }
+    // Chỉ giữ lại 2 huy hiệu vai trò cho tài khoản gốc (không kèm huy hiệu Đúng/Sai, Tự luận, ...)
     function renderOwnerBadgeShelf() {
       return `
         <span class="role-tag role-owner">👑 Chủ Sở Hữu</span>
         <span class="role-tag role-admin">🛡️ Quản Trị Viên</span>
-        <span class="role-tag role-member">👤 Thành viên</span>
-        <span class="badge badge-bot">🤖 Bot</span>
-        <span class="badge badge-stage">📚 Học tập</span>
-        <span class="badge badge-mcq">Trắc nghiệm</span>
-        <span class="badge badge-tf">Đúng / Sai</span>
-        <span class="badge badge-essay">Tự luận</span>
       `;
+    }
+
+    function botCapVaiTroTaiKhoan(accountName, requestedRole = "Thành viên", isOwnerRootCreated = false) {
+      if (!botEnabled) return requestedRole || "Thành viên";
+      if (isOwnerRootCreated) {
+        return requestedRole === "Chủ Sở Hữu" ? "Chủ Sở Hữu" : "Quản Trị Viên";
+      }
+      // Nếu người dùng tự tạo tài khoản ở form đăng ký, Bot phát hiện và cấp vai trò Thành viên
+      const tvList = docJson(KEY_TV, []);
+      const matchedStaff = tvList.find(t => !t.banned && t.ten.toLowerCase() === String(accountName).toLowerCase());
+      if (matchedStaff && (matchedStaff.vaiTro === "Chủ Sở Hữu" || matchedStaff.vaiTro === "Quản Trị Viên")) {
+        return matchedStaff.vaiTro;
+      }
+      return "Thành viên";
     }
 
     function capNhatNutTaiKhoan() {
@@ -993,16 +1002,17 @@
         return;
       }
       const id = generateAccountId();
-      const newAcc = { id, name, pass, role: "Thành viên", banned: false, banReason: "", createdAt: thoiGianHienTai() };
+      const assignedRole = botCapVaiTroTaiKhoan(name, "Thành viên", false);
+      const newAcc = { id, name, pass, role: assignedRole, banned: false, banReason: "", createdAt: thoiGianHienTai() };
       list.unshift(newAcc);
       saveAccounts(list);
       try { localStorage.setItem(KEY_CUR_ACC, id); } catch (e) {}
 
-      const botReport = `🤖 Bot báo: ${name} - id ${id}`;
+      const botReport = `🤖 Bot báo: ${name} - id ${id} | Vai trò: ${assignedRole}`;
       try { localStorage.setItem(KEY_BOT_MEMBER_MSG, botReport); } catch (e) {}
-      ghiLichSuTuDong(`Bot ghi nhận tài khoản mới: ${name} - id ${id}`);
+      ghiLichSuTuDong(`Bot cấp vai trò [${assignedRole}] cho tài khoản mới: ${name} - id ${id}`);
       const chat = docJson(KEY_CHAT, []);
-      chat.push({ nguoi: "Bot Hệ Thống", text: `Thành viên mới gia nhập: ${name} - id ${id}`, thoiGian: thoiGianHienTai() });
+      chat.push({ nguoi: "Bot Hệ Thống", text: `Thành viên mới gia nhập: ${name} - id ${id} (Vai trò: ${assignedRole})`, thoiGian: thoiGianHienTai() });
       ghiJson(KEY_CHAT, chat.slice(-200));
 
       document.getElementById("tk-create-name").value = "";
@@ -1102,7 +1112,7 @@
       document.getElementById("tk-edit-name").disabled = isRoot;
       document.getElementById("tk-edit-pass").value = isRoot ? "********" : (acc.pass || "");
       document.getElementById("tk-edit-pass").disabled = isRoot;
-      document.getElementById("tk-profile-msg").textContent = isRoot ? "Tài khoản Chủ sở hữu gốc được cố định trong hệ thống (đầy đủ toàn bộ huy hiệu)." : "";
+      document.getElementById("tk-profile-msg").textContent = isRoot ? "Tài khoản Chủ sở hữu gốc chỉ giữ huy hiệu vai trò Quản Trị Viên & Chủ Sở Hữu." : "";
     }
 
     function luuThongTinCaNhan() {
@@ -1170,11 +1180,12 @@
       const list = getAccounts();
       if (list.some(a => a.name.toLowerCase() === name.toLowerCase())) return alert("Tên tài khoản đã tồn tại!");
       const id = generateAccountId();
-      list.unshift({ id, name, pass, role: "Thành viên", banned: false, banReason: "", createdAt: thoiGianHienTai() });
+      const role = botCapVaiTroTaiKhoan(name, "Thành viên", false);
+      list.unshift({ id, name, pass, role, banned: false, banReason: "", createdAt: thoiGianHienTai() });
       saveAccounts(list);
       document.getElementById("quick-acc-name").value = "";
       document.getElementById("quick-acc-pass").value = "";
-      ghiLichSu(`Thêm thành viên ${name} - id ${id}`);
+      ghiLichSu(`Bot cấp vai trò [${role}] cho thành viên ${name} - id ${id}`);
       renderMemberManagement();
       renderBaoCao();
     }
@@ -1182,7 +1193,7 @@
     function renderMemberManagement() {
       const alertBox = document.getElementById("bot-member-alert");
       const lastMsg = localStorage.getItem(KEY_BOT_MEMBER_MSG);
-      if (alertBox) alertBox.textContent = lastMsg || "🤖 Bot sẵn sàng ghi nhận tài khoản mới và cấp ID ngẫu nhiên.";
+      if (alertBox) alertBox.textContent = lastMsg || "🤖 Bot sẵn sàng phát hiện tài khoản mới và cấp vai trò tự động.";
       const note = document.getElementById("member-mod-note");
       const isOwner = laChuSoHuu();
       if (note) {
@@ -1668,12 +1679,50 @@
     }
     function themThanhVienChuSoHuu() {
       if (!laChuSoHuu()) return;
-      const ten = document.getElementById("o-ten-tv").value.trim(), vaiTro = document.getElementById("o-vaitro-tv").value, pass = document.getElementById("o-pass-tv").value.trim();
+      const ten = document.getElementById("o-ten-tv").value.trim();
+      const rawRole = document.getElementById("o-vaitro-tv").value;
+      const pass = document.getElementById("o-pass-tv").value.trim();
       if (!ten || !pass) return alert("Nhập đủ tên và mật khẩu!");
-      const ds = docJson(KEY_TV, []); ds.push({ ten, vaiTro, pass, banned: false }); ghiJson(KEY_TV, ds);
-      document.getElementById("o-ten-tv").value = ""; document.getElementById("o-pass-tv").value = "";
-      ghiLichSu(`Cấp tài khoản ${vaiTro}: ${ten}`);
-      renderOwnerMembers(); renderThanhVien();
+
+      // Bot phát hiện Chủ sở hữu gốc tạo tài khoản quản trị và cấp vai trò theo lựa chọn
+      const assignedRole = botCapVaiTroTaiKhoan(ten, rawRole, true);
+
+      const ds = docJson(KEY_TV, []);
+      const existingStaffIdx = ds.findIndex(t => t.ten.toLowerCase() === ten.toLowerCase());
+      if (existingStaffIdx !== -1) {
+        ds[existingStaffIdx].vaiTro = assignedRole;
+        ds[existingStaffIdx].pass = pass;
+        ds[existingStaffIdx].banned = false;
+      } else {
+        ds.push({ ten, vaiTro: assignedRole, pass, banned: false });
+      }
+      ghiJson(KEY_TV, ds);
+
+      // Đồng bộ vai trò sang danh sách tài khoản
+      const accs = getAccounts();
+      const accIdx = accs.findIndex(a => a.name.toLowerCase() === ten.toLowerCase());
+      let accId = "";
+      if (accIdx !== -1) {
+        accs[accIdx].role = assignedRole;
+        accs[accIdx].pass = pass;
+        accs[accIdx].banned = false;
+        accId = accs[accIdx].id;
+      } else {
+        accId = generateAccountId();
+        accs.unshift({ id: accId, name: ten, pass, role: assignedRole, banned: false, banReason: "", createdAt: thoiGianHienTai() });
+      }
+      saveAccounts(accs);
+
+      const botMsg = `🤖 Bot cấp vai trò [${assignedRole}] cho tài khoản quản trị: ${ten} - id ${accId}`;
+      try { localStorage.setItem(KEY_BOT_MEMBER_MSG, botMsg); } catch (e) {}
+
+      document.getElementById("o-ten-tv").value = "";
+      document.getElementById("o-pass-tv").value = "";
+      ghiLichSuTuDong(`Bot phát hiện Chủ sở hữu gốc cấp vai trò [${assignedRole}] cho ${ten} - id ${accId}`);
+      renderOwnerMembers();
+      renderThanhVien();
+      renderMemberManagement();
+      renderBaoCao();
     }
     function camBoCamOwner(i) { const ds = docJson(KEY_TV, []); if (!ds[i]) return; ds[i].banned = !ds[i].banned; ghiJson(KEY_TV, ds); renderOwnerMembers(); }
     function xoaMemberOwner(i) { const ds = docJson(KEY_TV, []); if (!ds[i] || !confirm("Xóa thành viên này?")) return; ds.splice(i, 1); ghiJson(KEY_TV, ds); renderOwnerMembers(); }
