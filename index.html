@@ -176,6 +176,7 @@
     .role-admin { background: #dbeafe; color: #1e40af; }
     .role-member { background: #f1f5f9; color: #475569; }
     .role-banned { background: #fee2e2; color: #991b1b; }
+    .owner-badge-shelf { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
     .log-row { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: #fafcff; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
 
     .auth-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -399,7 +400,8 @@
             <strong id="tk-profile-name" style="font-size:16px;"></strong>
             <span id="tk-profile-role" class="role-tag role-member"></span>
           </div>
-          <div id="tk-profile-id" style="font-size:13px; color:var(--muted);"></div>
+          <div id="tk-profile-badges" class="owner-badge-shelf"></div>
+          <div id="tk-profile-id" style="font-size:13px; color:var(--muted); margin-top:6px;"></div>
           <div id="tk-profile-created" style="font-size:12.5px; color:var(--muted);"></div>
         </div>
         <div class="form-group"><label>Đổi tên tài khoản</label><input id="tk-edit-name" type="text" /></div>
@@ -909,6 +911,18 @@
       if (role === "Quản Trị Viên") return "role-admin";
       return "role-member";
     }
+    function renderOwnerBadgeShelf() {
+      return `
+        <span class="role-tag role-owner">👑 Chủ Sở Hữu</span>
+        <span class="role-tag role-admin">🛡️ Quản Trị Viên</span>
+        <span class="role-tag role-member">👤 Thành viên</span>
+        <span class="badge badge-bot">🤖 Bot</span>
+        <span class="badge badge-stage">📚 Học tập</span>
+        <span class="badge badge-mcq">Trắc nghiệm</span>
+        <span class="badge badge-tf">Đúng / Sai</span>
+        <span class="badge badge-essay">Tự luận</span>
+      `;
+    }
 
     function capNhatNutTaiKhoan() {
       const acc = getCurrentAccount();
@@ -1075,18 +1089,20 @@
 
     function renderProfileView(acc) {
       if (!acc) return;
-      const isRoot = acc.id === OWNER_ROOT_ACCOUNT.id || acc.id === "staff_session";
+      const isRoot = acc.id === OWNER_ROOT_ACCOUNT.id || acc.id === "staff_session" || acc.role === "Chủ Sở Hữu";
       document.getElementById("tk-profile-name").textContent = acc.name;
       const roleEl = document.getElementById("tk-profile-role");
       roleEl.textContent = acc.role || "Thành viên";
       roleEl.className = "role-tag " + getRoleBadgeClass(acc.role);
+      const badgeShelf = document.getElementById("tk-profile-badges");
+      if (badgeShelf) badgeShelf.innerHTML = isRoot ? renderOwnerBadgeShelf() : "";
       document.getElementById("tk-profile-id").textContent = isRoot ? "Tài khoản gốc / phiên quản trị" : `ID tài khoản (Bot cấp): ${acc.id}`;
       document.getElementById("tk-profile-created").textContent = `Ngày tạo: ${acc.createdAt}`;
       document.getElementById("tk-edit-name").value = acc.name;
       document.getElementById("tk-edit-name").disabled = isRoot;
       document.getElementById("tk-edit-pass").value = isRoot ? "********" : (acc.pass || "");
       document.getElementById("tk-edit-pass").disabled = isRoot;
-      document.getElementById("tk-profile-msg").textContent = isRoot ? "Tài khoản Chủ sở hữu gốc được cố định trong hệ thống." : "";
+      document.getElementById("tk-profile-msg").textContent = isRoot ? "Tài khoản Chủ sở hữu gốc được cố định trong hệ thống (đầy đủ toàn bộ huy hiệu)." : "";
     }
 
     function luuThongTinCaNhan() {
@@ -1641,12 +1657,12 @@
 
     function renderThanhVien() {
       const ds = docJson(KEY_TV, []).filter(tv => !tv.banned);
-      document.getElementById("danh-sach-thanh-vien").innerHTML = `<div class="admin-box"><strong>Gia Bảo</strong> • <span style="color:#fbbf24;">Chủ Sở Hữu (Gốc)</span></div>` + ds.map(tv => `<div class="admin-box"><strong>${escapeHtml(tv.ten)}</strong> • <span style="color:#38bdf8;">${escapeHtml(tv.vaiTro)}</span></div>`).join("");
+      document.getElementById("danh-sach-thanh-vien").innerHTML = `<div class="admin-box"><strong>Gia Bảo</strong> • <span style="color:#fbbf24;">Chủ Sở Hữu (Gốc)</span><div class="owner-badge-shelf">${renderOwnerBadgeShelf()}</div></div>` + ds.map(tv => `<div class="admin-box"><strong>${escapeHtml(tv.ten)}</strong> • <span style="color:#38bdf8;">${escapeHtml(tv.vaiTro)}</span></div>`).join("");
     }
     function renderOwnerMembers() {
       const ds = docJson(KEY_TV, []);
       document.getElementById("owner-count-sub").textContent = `Tổng số lượng: ${ds.length + 1} thành viên QT • ${getAccounts().length} tài khoản`;
-      const rows = [`<div class="owner-row"><div><strong>👑 Gia Bảo</strong> • <span style="color:#fde68a;">Chủ Sở Hữu</span></div><span class="badge" style="background:#b45309;color:#fff;">Gốc</span></div>`];
+      const rows = [`<div class="owner-row"><div><strong>👑 Gia Bảo</strong> • <span style="color:#fde68a;">Chủ Sở Hữu</span><div class="owner-badge-shelf">${renderOwnerBadgeShelf()}</div></div><span class="badge" style="background:#b45309;color:#fff;">Gốc</span></div>`];
       ds.forEach((tv, i) => rows.push(`<div class="owner-row"><div><strong>${escapeHtml(tv.ten)}</strong> • ${escapeHtml(tv.vaiTro)}</div><div style="display:flex; gap:6px;"><button class="btn btn-outline btn-sm" onclick="camBoCamOwner(${i})">${tv.banned ? "Bỏ cấm" : "Cấm"}</button><button class="btn btn-danger btn-sm" onclick="xoaMemberOwner(${i})">Xóa</button></div></div>`));
       document.getElementById("owner-members-list").innerHTML = rows.join("");
     }
