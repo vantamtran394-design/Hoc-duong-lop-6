@@ -349,7 +349,6 @@
         <button class="btn btn-outline btn-sm" onclick="dongModalTaiKhoan()">Đóng</button>
       </div>
 
-      <!-- Giao diện 2 bên khi chưa đăng nhập -->
       <div id="tk-view-auth" class="auth-split-grid">
         <div class="auth-col">
           <h4 style="color:var(--primary-dark); margin-bottom:6px;">👤 Thành viên bình thường</h4>
@@ -386,13 +385,11 @@
         </div>
       </div>
 
-      <!-- Hoạt động học tập -->
       <div id="tk-view-activity" class="hidden">
         <div id="tk-activity-summary" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;"></div>
         <div id="tk-activity-list"></div>
       </div>
 
-      <!-- Tài khoản cá nhân -->
       <div id="tk-view-profile" class="hidden">
         <div class="card" style="padding:14px; margin-bottom:12px; background:#f8fbff;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
@@ -439,6 +436,14 @@
           <h3 style="margin:0 0 6px; font-size:17px;">🪪 Quản lý thành viên (Bot tự động báo ID)</h3>
           <div id="bot-member-alert" class="admin-box" style="margin-bottom:10px; border-color:#16a34a; color:#86efac; font-size:13px;"></div>
           <p id="member-mod-note" style="font-size:12.5px; color:#fde68a; margin-bottom:10px;"></p>
+
+          <!-- Thêm nhanh tài khoản thành viên -->
+          <div class="admin-box" style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input id="quick-acc-name" class="owner-input" placeholder="Tên tài khoản mới..." style="flex:1; min-width:140px;" />
+            <input id="quick-acc-pass" class="owner-input" placeholder="Mật khẩu..." style="width:130px;" />
+            <button class="btn btn-success btn-sm" onclick="themNhanhThanhVien()">+ Thêm thành viên</button>
+          </div>
+
           <div id="danh-sach-tai-khoan-tv" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
         <div id="view-tro-chuyen" style="display:none;">
@@ -808,7 +813,8 @@
     const KEY_TV = "hd6_thanh_vien_v1", KEY_LS = "hd6_lich_su_v1", KEY_CHAT = "hd6_chat_v1", KEY_BOT = "hd6_bot_on_v1";
     const KEY_24H = "hd6_bot_24h_v1", KEY_NOTICE = "hd6_notice_v1", KEY_NOTES = "hd6_sticky_notes_v1";
     const KEY_BOT_CFG = "hd6_bot_cfg_v1", KEY_BOT_ERR = "hd6_bot_err_v1", KEY_REQ = "hd6_exam_requests_v1";
-    const KEY_ACC = "hd6_accounts_v1", KEY_CUR_ACC = "hd6_current_account_id_v1", KEY_STUDY_LOG = "hd6_study_logs_v1", KEY_BOT_MEMBER_MSG = "hd6_bot_member_msg_v1";
+    const KEY_ACC = "hd6_accounts_v1", KEY_CUR_ACC = "hd6_current_account_id_v1", KEY_CUR_GROUP = "hd6_current_group_v1";
+    const KEY_STUDY_LOG = "hd6_study_logs_v1", KEY_BOT_MEMBER_MSG = "hd6_bot_member_msg_v1";
     const MS_24H = 24 * 60 * 60 * 1000, MS_1M = 60 * 1000;
 
     function escapeHtml(val) {
@@ -833,6 +839,35 @@
 
     let currentSection = "home", currentTheorySubject = "toan", currentSgkSubject = "toan", currentSgkLessonIndex = 0, currentSubject = "all", currentType = "all";
     let nguoiDangNhapNhom = null, questionStartTimes = {}, memberCooldownUntil = 0;
+
+    function luuPhienNhom(session) {
+      nguoiDangNhapNhom = session;
+      if (session) ghiJson(KEY_CUR_GROUP, session);
+      else try { localStorage.removeItem(KEY_CUR_GROUP); } catch (e) {}
+    }
+
+    function khoiPhucPhienNhom() {
+      const savedGroup = docJson(KEY_CUR_GROUP, null);
+      if (savedGroup && savedGroup.ten && savedGroup.vaiTro) {
+        if (savedGroup.vaiTro === "Chủ Sở Hữu" && savedGroup.ten === OWNER_ROOT_ACCOUNT.name) {
+          nguoiDangNhapNhom = savedGroup;
+          try { localStorage.setItem(KEY_CUR_ACC, OWNER_ROOT_ACCOUNT.id); } catch (e) {}
+          return;
+        }
+        const tv = docJson(KEY_TV, []).find(t => !t.banned && t.ten.toLowerCase() === savedGroup.ten.toLowerCase());
+        if (tv) {
+          nguoiDangNhapNhom = { ten: tv.ten, vaiTro: tv.vaiTro };
+          return;
+        }
+      }
+      const acc = getCurrentAccount();
+      if (acc && (acc.role === "Chủ Sở Hữu" || acc.role === "Quản Trị Viên")) {
+        nguoiDangNhapNhom = { ten: acc.name, vaiTro: acc.role };
+        ghiJson(KEY_CUR_GROUP, nguoiDangNhapNhom);
+      } else {
+        nguoiDangNhapNhom = null;
+      }
+    }
 
     function laChuSoHuu() { return nguoiDangNhapNhom && nguoiDangNhapNhom.vaiTro === "Chủ Sở Hữu"; }
     function laQuanTriHopLe() { return Boolean(nguoiDangNhapNhom); }
@@ -867,19 +902,21 @@
       const btn = document.getElementById("nut-tai-khoan");
       const openAdminMenu = document.getElementById("menu-open-admin");
       if (!btn) return;
-      if (!acc) {
+      if (!acc && !nguoiDangNhapNhom) {
         btn.textContent = "👤 Tài khoản";
         if (openAdminMenu) openAdminMenu.classList.add("hidden");
       } else {
-        const suffix = (acc.role === "Quản Trị Viên" || acc.role === "Chủ Sở Hữu") ? ` (${acc.role})` : "";
-        btn.textContent = `👤 ${acc.name}${suffix}`;
+        const name = acc ? acc.name : nguoiDangNhapNhom.ten;
+        const role = nguoiDangNhapNhom ? nguoiDangNhapNhom.vaiTro : (acc ? acc.role : "Thành viên");
+        const suffix = (role === "Quản Trị Viên" || role === "Chủ Sở Hữu") ? ` (${role})` : "";
+        btn.textContent = `👤 ${name}${suffix}`;
         if (openAdminMenu) openAdminMenu.classList.toggle("hidden", !laQuanTriHopLe());
       }
     }
 
     function xuLyNutTaiKhoan() {
       const acc = getCurrentAccount();
-      if (!acc) {
+      if (!acc && !nguoiDangNhapNhom) {
         document.getElementById("accountMenu").classList.add("hidden");
         moModalTaiKhoan("auth");
         return;
@@ -911,7 +948,7 @@
         renderStudyActivity(acc);
       } else if (mode === "profile") {
         document.getElementById("tk-title").textContent = "🪪 Tài khoản cá nhân";
-        renderProfileView(acc);
+        renderProfileView(acc || (nguoiDangNhapNhom ? { id: "staff_session", name: nguoiDangNhapNhom.ten, role: nguoiDangNhapNhom.vaiTro, createdAt: "Phiên quản trị" } : null));
       }
       document.getElementById("modal-tai-khoan").style.display = "flex";
     }
@@ -954,7 +991,8 @@
       const msg = document.getElementById("tk-login-msg");
       if (name === OWNER_ROOT_ACCOUNT.name && pass === OWNER_ROOT_ACCOUNT.pass) {
         try { localStorage.setItem(KEY_CUR_ACC, OWNER_ROOT_ACCOUNT.id); } catch (e) {}
-        capNhatNutTaiKhoan();
+        luuPhienNhom({ ten: OWNER_ROOT_ACCOUNT.name, vaiTro: "Chủ Sở Hữu" });
+        capNhatQuyenNhom(); capNhatNutTaiKhoan();
         moModalTaiKhoan("profile");
         return;
       }
@@ -962,7 +1000,12 @@
       if (!acc) { msg.textContent = "Sai tên tài khoản hoặc mật khẩu!"; return; }
       if (acc.banned) { msg.textContent = `Tài khoản đã bị cấm! Lý do: ${acc.banReason || "Vi phạm quy định"}`; return; }
       try { localStorage.setItem(KEY_CUR_ACC, acc.id); } catch (e) {}
-      capNhatNutTaiKhoan();
+      if (acc.role === "Chủ Sở Hữu" || acc.role === "Quản Trị Viên") {
+        luuPhienNhom({ ten: acc.name, vaiTro: acc.role });
+      } else {
+        luuPhienNhom(null);
+      }
+      capNhatQuyenNhom(); capNhatNutTaiKhoan();
       moModalTaiKhoan("profile");
     }
 
@@ -974,7 +1017,7 @@
 
       if (name === OWNER_ROOT_ACCOUNT.name && pass === OWNER_ROOT_ACCOUNT.pass) {
         try { localStorage.setItem(KEY_CUR_ACC, OWNER_ROOT_ACCOUNT.id); } catch (e) {}
-        nguoiDangNhapNhom = { ten: OWNER_ROOT_ACCOUNT.name, vaiTro: "Chủ Sở Hữu" };
+        luuPhienNhom({ ten: OWNER_ROOT_ACCOUNT.name, vaiTro: "Chủ Sở Hữu" });
         dongModalTaiKhoan();
         ghiLichSu("Đăng nhập Chủ sở hữu gốc");
         capNhatQuyenNhom(); capNhatNutTaiKhoan();
@@ -999,7 +1042,7 @@
         saveAccounts(accounts);
       }
       try { localStorage.setItem(KEY_CUR_ACC, linked.id); } catch (e) {}
-      nguoiDangNhapNhom = { ten: tv.ten, vaiTro: tv.vaiTro };
+      luuPhienNhom({ ten: tv.ten, vaiTro: tv.vaiTro });
       dongModalTaiKhoan();
       ghiLichSu("Đăng nhập");
       capNhatQuyenNhom(); capNhatNutTaiKhoan();
@@ -1007,7 +1050,7 @@
     }
 
     function dangXuatTatCa() {
-      nguoiDangNhapNhom = null;
+      luuPhienNhom(null);
       try { localStorage.removeItem(KEY_CUR_ACC); } catch (e) {}
       document.getElementById("accountMenu").classList.add("hidden");
       dongModalTaiKhoan();
@@ -1019,16 +1062,16 @@
 
     function renderProfileView(acc) {
       if (!acc) return;
-      const isRoot = acc.id === OWNER_ROOT_ACCOUNT.id;
+      const isRoot = acc.id === OWNER_ROOT_ACCOUNT.id || acc.id === "staff_session";
       document.getElementById("tk-profile-name").textContent = acc.name;
       const roleEl = document.getElementById("tk-profile-role");
       roleEl.textContent = acc.role || "Thành viên";
       roleEl.className = "role-tag " + getRoleBadgeClass(acc.role);
-      document.getElementById("tk-profile-id").textContent = isRoot ? "Tài khoản gốc hệ thống (Toàn quyền)" : `ID tài khoản (Bot cấp): ${acc.id}`;
+      document.getElementById("tk-profile-id").textContent = isRoot ? "Tài khoản gốc / phiên quản trị" : `ID tài khoản (Bot cấp): ${acc.id}`;
       document.getElementById("tk-profile-created").textContent = `Ngày tạo: ${acc.createdAt}`;
       document.getElementById("tk-edit-name").value = acc.name;
       document.getElementById("tk-edit-name").disabled = isRoot;
-      document.getElementById("tk-edit-pass").value = isRoot ? "********" : acc.pass;
+      document.getElementById("tk-edit-pass").value = isRoot ? "********" : (acc.pass || "");
       document.getElementById("tk-edit-pass").disabled = isRoot;
       document.getElementById("tk-profile-msg").textContent = isRoot ? "Tài khoản Chủ sở hữu gốc được cố định trong hệ thống." : "";
     }
@@ -1090,7 +1133,24 @@
       }).join("");
     }
 
-    /* QUẢN LÝ THÀNH VIÊN + CẤM / XÓA TÀI KHOẢN */
+    /* QUẢN LÝ THÀNH VIÊN + CẤM / XÓA / YÊU CẦU TÀI KHOẢN */
+    function themNhanhThanhVien() {
+      if (!laQuanTriHopLe()) return alert("Không có quyền!");
+      const name = document.getElementById("quick-acc-name").value.trim();
+      const pass = document.getElementById("quick-acc-pass").value.trim() || "123456";
+      if (!name) return alert("Nhập tên tài khoản!");
+      const list = getAccounts();
+      if (list.some(a => a.name.toLowerCase() === name.toLowerCase())) return alert("Tên tài khoản đã tồn tại!");
+      const id = generateAccountId();
+      list.unshift({ id, name, pass, role: "Thành viên", banned: false, banReason: "", createdAt: thoiGianHienTai() });
+      saveAccounts(list);
+      document.getElementById("quick-acc-name").value = "";
+      document.getElementById("quick-acc-pass").value = "";
+      ghiLichSu(`Thêm thành viên ${name} - id ${id}`);
+      renderMemberManagement();
+      renderBaoCao();
+    }
+
     function renderMemberManagement() {
       const alertBox = document.getElementById("bot-member-alert");
       const lastMsg = localStorage.getItem(KEY_BOT_MEMBER_MSG);
@@ -1107,13 +1167,14 @@
       if (!box) return;
       if (!list.length) { box.innerHTML = `<div class="admin-box" style="color:#94a3b8;">Chưa có thành viên nào tạo tài khoản.</div>`; return; }
       box.innerHTML = list.map(a => {
-        const isMemberRole = (a.role || "Thành viên") === "Thành viên";
+        const roleLabel = a.role || "Thành viên";
+        const isOwnerAcc = roleLabel === "Chủ Sở Hữu";
         const statusBadge = a.banned
           ? `<span class="role-tag role-banned">Đã cấm</span>`
-          : `<span class="role-tag ${getRoleBadgeClass(a.role)}">${escapeHtml(a.role || "Thành viên")}</span>`;
+          : `<span class="role-tag ${getRoleBadgeClass(roleLabel)}">${escapeHtml(roleLabel)}</span>`;
         const reasonLine = a.banReason ? `<div style="font-size:12px; color:#fca5a5; margin-top:2px;">Lý do: ${escapeHtml(a.banReason)}</div>` : "";
         let actionsHtml = "";
-        if (isMemberRole) {
+        if (!isOwnerAcc) {
           if (isOwner) {
             actionsHtml = `
               <button class="btn btn-accent btn-sm" onclick="ownerToggleBanAccount('${escapeHtml(a.id)}')">${a.banned ? "Bỏ cấm" : "Cấm"}</button>
@@ -1588,6 +1649,7 @@
     }
 
     function renderAll() { saveData(); renderStats(); renderSubjectsGrid(); renderSidebar(); renderQuestions(); renderNoticeBanner(); capNhatQuyenNhom(); capNhatNutTaiKhoan(); renderAutoSystemTab(); }
+    khoiPhucPhienNhom();
     setInterval(() => {
       kiemTraChuKy24h(); renderNoticeBanner();
       const left24 = Math.max(0, MS_24H - (Date.now() - last24hCycle));
