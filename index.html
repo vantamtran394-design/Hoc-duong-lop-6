@@ -147,7 +147,7 @@
 
     /* GIAO DIỆN RIÊNG: QUYỀN LỰC CHỦ SỞ HỮU */
     .owner-shell {
-      width: 100%; max-width: 880px; max-height: 88vh; overflow-y: auto;
+      width: 100%; max-width: 920px; max-height: 88vh; overflow-y: auto;
       border-radius: 22px; padding: 24px; color: #f8fafc;
       background:
         radial-gradient(circle at 10% 0%, rgba(168, 85, 247, 0.35), transparent 45%),
@@ -181,6 +181,9 @@
       padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
       background: rgba(15, 23, 42, 0.9); color: #fff; font-size: 13.5px;
     }
+    .status-pill-ok { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(22,163,74,0.22); color:#4ade80; border:1px solid rgba(74,222,128,0.4); font-weight:700; font-size:12.5px; }
+    .status-pill-off { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(100,116,139,0.25); color:#cbd5e1; border:1px solid rgba(148,163,184,0.35); font-weight:700; font-size:12.5px; }
+    .status-pill-err { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(220,38,38,0.24); color:#fca5a5; border:1px solid rgba(248,113,113,0.45); font-weight:700; font-size:12.5px; }
     .hidden { display: none !important; }
 
     footer { text-align: center; padding: 18px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); background: var(--card); margin-top: 30px; }
@@ -359,7 +362,7 @@
     </div>
   </div>
 
-  <!-- NHÓM QUẢN TRỊ (CHỈ XEM TÊN & VAI TRÒ Ở MỤC ĐẦU, KHÔNG DÍNH QUYỀN LỰC) -->
+  <!-- NHÓM QUẢN TRỊ (CHỈ XEM TÊN & VAI TRÒ Ở MỤC ĐẦU, KHÔNG DÍNH QUYỀN LỰC / BOT) -->
   <div id="panel-quan-tri" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.78); z-index:1002; align-items:center; justify-content:center; padding:12px;">
     <div class="admin-layout">
       <div class="admin-sidebar">
@@ -381,16 +384,6 @@
         <div id="view-thanh-vien">
           <h3 style="margin:0 0 10px; font-size:17px;">Thành viên quản trị</h3>
           <div id="danh-sach-thanh-vien" style="display:flex; flex-direction:column; gap:8px;"></div>
-          <div class="admin-box" style="margin-top:14px;">
-            <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🤖 Bot quản lý câu hỏi tất cả môn</div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-              <button id="nut-bot-auto" class="btn-admin" onclick="toggleBotAuto()" style="background:#16a34a; color:#fff;">Bot tự động: BẬT</button>
-              <select id="bot-subject-select" style="padding:7px 10px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#fff; font-size:13px;"></select>
-              <button class="btn-admin" onclick="botThemCauMonChon('mcq')" style="background:#2563eb; color:#fff;">+ Trắc nghiệm</button>
-              <button class="btn-admin" onclick="botThemCauMonChon('essay')" style="background:#7c3aed; color:#fff;">+ Tự luận</button>
-              <button id="nut-sua-trang" class="btn-admin" onclick="batTatSuaTrangNhom()" style="background:#0284c7; color:#fff;">Bật sửa chữ đề</button>
-            </div>
-          </div>
         </div>
         <div id="view-tro-chuyen" style="display:none;">
           <h3 style="margin:0 0 10px; font-size:17px;">Trò chuyện Nhóm Quản Trị</h3>
@@ -434,6 +427,7 @@
       <div class="owner-tabs">
         <button class="owner-tab active" data-otab="members" onclick="chuyenTabChuSoHuu('members')">👥 Quản lý thành viên</button>
         <button class="owner-tab" data-otab="power" onclick="chuyenTabChuSoHuu('power')">⚡ Hoạt động quyền lực</button>
+        <button class="owner-tab" data-otab="auto-system" onclick="chuyenTabChuSoHuu('auto-system')">🤖 Quản Lý Hệ Thống Tự Động</button>
       </div>
 
       <div id="owner-view-members" class="owner-card">
@@ -468,6 +462,53 @@
             <p style="font-size:12.5px; color:#cbd5e1; margin-bottom:8px;">Lưu cố định không thời hạn.</p>
             <textarea id="o-note-text" class="owner-input" rows="3" style="width:100%; margin-bottom:8px;" placeholder="Nhập ghi chú vĩnh viễn..."></textarea>
             <button class="btn btn-owner btn-sm" onclick="themGhiChuVinhVien()">Lưu ghi chú vĩnh viễn</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="owner-view-auto-system" class="owner-card hidden">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px;">
+          <div class="owner-card" style="background:rgba(30,41,59,0.65);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <h4 style="color:#fde68a;">📡 Tình trạng hoạt động</h4>
+              <span id="auto-status-badge" class="status-pill-ok">Đang hoạt động</span>
+            </div>
+            <div id="auto-status-detail" style="font-size:13px; color:#e2e8f0; line-height:1.65; margin-bottom:12px;"></div>
+
+            <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                <strong style="color:#fca5a5; font-size:13.5px;">🩺 Báo cáo lỗi tự động</strong>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-outline btn-sm" onclick="kiemTraVaSuaLoiBot()">Kiểm tra &amp; sửa lỗi</button>
+                  <button class="btn btn-danger btn-sm" onclick="xoaLoiBot()">Xóa lỗi</button>
+                </div>
+              </div>
+              <div id="auto-error-report" style="padding:10px 12px; border-radius:10px; background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.12); font-size:13px; color:#4ade80; white-space:pre-wrap;">Không có lỗi gì</div>
+            </div>
+          </div>
+
+          <div class="owner-card" style="background:rgba(30,41,59,0.65);">
+            <h4 style="color:#e879f9; margin-bottom:10px;">🤖 Quản Lý Bot (Chỉ Chủ Sở Hữu)</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;">
+              <button id="owner-btn-bot-toggle" class="btn btn-success btn-sm" onclick="toggleBotAuto()">Bot tự động: BẬT</button>
+              <select id="bot-subject-select" class="owner-input" style="padding:7px 10px;"></select>
+              <button class="btn btn-primary btn-sm" onclick="botThemCauMonChon('mcq')">+ Trắc nghiệm</button>
+              <button class="btn btn-owner btn-sm" onclick="botThemCauMonChon('essay')">+ Tự luận</button>
+              <button class="btn btn-success btn-sm" onclick="botSinhTatCaMon()">+ Đợt bot mọi môn</button>
+            </div>
+
+            <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:10px;">
+              <label style="display:block; font-size:12.5px; color:#cbd5e1; margin-bottom:6px;">Chỉnh sửa mẫu câu / cấu hình Bot (ví dụ sửa công thức Toán hoặc tiền tố Bot):</label>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <input id="bot-prefix-input" class="owner-input" placeholder="Tiền tố Bot (vd: Bot)" style="flex:1; min-width:140px;" />
+                <input id="bot-math-formula-input" class="owner-input" placeholder="Công thức Toán (vd: a^n + b×c)" style="flex:1; min-width:160px;" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-accent btn-sm" onclick="luuCauHinhBot()">💾 Lưu chỉnh sửa Bot</button>
+                <button class="btn btn-outline btn-sm" onclick="datLaiCauHinhBot()">↺ Khôi phục mặc định</button>
+                <button id="nut-sua-trang-owner" class="btn btn-outline btn-sm" onclick="batTatSuaTrangNhom()">Bật sửa chữ đề</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -531,49 +572,35 @@
       { id: "q14", subjectId: "gdcd", type: "tf", text: "Tôn trọng lẽ phải là biết bảo vệ điều đúng.", correct: "true", explain: "Đúng!" }
     ];
 
+    const MAT_KHAU_CHU_SO_HUU = "GiaBao5089";
+    const KEY_TV = "hd6_thanh_vien_v1", KEY_LS = "hd6_lich_su_v1", KEY_CHAT = "hd6_chat_v1", KEY_BOT = "hd6_bot_on_v1";
+    const KEY_24H = "hd6_bot_24h_v1", KEY_NOTICE = "hd6_notice_v1", KEY_NOTES = "hd6_sticky_notes_v1";
+    const KEY_BOT_CFG = "hd6_bot_cfg_v1", KEY_BOT_ERR = "hd6_bot_err_v1";
+    const MS_24H = 24 * 60 * 60 * 1000, MS_1M = 60 * 1000;
+
     function escapeHtml(val) {
       return String(val ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
     function makeBotId() { return "bot_" + Date.now() + "_" + Math.floor(Math.random() * 100000); }
+    function docJson(k, d) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+    function ghiJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function thoiGianHienTai() { return new Date().toLocaleString("vi-VN"); }
 
-    function taoCauBotTheoMon(subjectId, forceType = null) {
-      const sub = subjects.find(s => s.id === subjectId) || { name: "Môn học" };
-      if (forceType === "essay") {
-        const prompts = {
-          toan: "Giải bài toán: Tìm số tự nhiên x biết 2x + 6 = 18 và nêu từng bước.",
-          van: "Viết đoạn văn 3-4 câu tả một buổi sáng ở sân trường có dùng biện pháp nhân hóa.",
-          anh: "Write 2 sentences about your favorite subject at school and why.",
-          khtn: "Trình bày cách tách muối ra khỏi nước muối trong phòng thí nghiệm.",
-          lsdl: "Nêu ý nghĩa của kinh tuyến và vĩ tuyến trên bản đồ.",
-          tinhoc: "Mô tả thuật toán tìm số lớn nhất trong 3 số a, b, c.",
-          congnghe: "Đề xuất cách sắp xếp góc học tập gọn gàng, đủ ánh sáng.",
-          gdcd: "Nêu cách xử sự đúng khi bạn cùng lớp rủ gian lận kiểm tra."
-        };
-        return { subjectId, type: "essay", text: `[Bot - ${sub.name}] ${prompts[subjectId] || "Trình bày ngắn gọn trọng tâm bài học."}`, explain: "Trình bày rõ ràng, đúng trọng tâm và có ví dụ minh họa." };
-      }
-      if (subjectId === "toan") {
-        const a = 2 + Math.floor(Math.random() * 3), n = 2 + Math.floor(Math.random() * 2);
-        const b = 2 + Math.floor(Math.random() * 5), c = 2 + Math.floor(Math.random() * 4);
-        const ans = Math.pow(a, n) + b * c;
-        return { subjectId: "toan", type: "mcq", text: `[Bot - Toán] Tính a^n + b×c với a=${a}, n=${n}, b=${b}, c=${c}.`, options: [String(ans), String(ans + 4), String(Math.max(1, ans - 3)), String(ans + b)], correct: 0, explain: `${a}^${n} + ${b}×${c} = ${ans}.` };
-      }
-      const bank = {
-        van: { text: "[Bot - Ngữ văn] Câu nào dưới đây sử dụng biện pháp nhân hóa?", options: ["Gió thì thầm kể chuyện", "Mây trôi ngang trời", "Nắng chiếu rực rỡ", "Lá rơi đầy sân"], correct: 0, explain: "'Gió thì thầm kể chuyện' gán hành động của con người cho gió." },
-        anh: { text: "[Bot - Tiếng Anh] They ____ English every Tuesday.", options: ["study", "studies", "studying", "studied"], correct: 0, explain: "Chủ ngữ 'They' dùng 'study'." },
-        khtn: { text: "[Bot - KHTN] Nước sôi ở bao nhiêu °C (áp suất chuẩn)?", options: ["100°C", "80°C", "90°C", "120°C"], correct: 0, explain: "Nước tinh khiết sôi ở 100°C." },
-        lsdl: { text: "[Bot - Lịch sử & Địa lí] Kinh tuyến gốc có số độ là?", options: ["0°", "90°", "180°", "45°"], correct: 0, explain: "Kinh tuyến gốc là 0°." },
-        tinhoc: { text: "[Bot - Tin học] 1 Byte bằng bao nhiêu Bit?", options: ["8 Bit", "4 Bit", "16 Bit", "10 Bit"], correct: 0, explain: "1 Byte = 8 Bit." },
-        congnghe: { text: "[Bot - Công nghệ] Thực phẩm còn nóng nên xử lí thế nào?", options: ["Để nguội rồi mới cất", "Cho ngay vào tủ lạnh", "Đậy kín khi còn bốc hơi", "Để ngoài nắng"], correct: 0, explain: "Để nguội giúp giữ an toàn thực phẩm và bảo vệ tủ lạnh." },
-        gdcd: { text: "[Bot - GDCD] Phẩm chất nào thể hiện trách nhiệm với tập thể?", options: ["Tự giác tham gia trực nhật", "Đùn đẩy việc chung", "Giấu lỗi tập thể", "Thờ ơ nội quy"], correct: 0, explain: "Tự giác tham gia trực nhật là hành động thiết thực." }
-      };
-      const picked = bank[subjectId] || { text: `[Bot - ${sub.name}] Ôn tập kiến thức trọng tâm lớp 6.`, options: ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"], correct: 0, explain: "Xem lại phần Lý thuyết tương ứng." };
-      return Object.assign({ subjectId, type: "mcq" }, picked);
+    const DEFAULT_BOT_CFG = { prefix: "Bot", mathFormula: "a^n + b×c" };
+    let botCfg = Object.assign({}, DEFAULT_BOT_CFG, docJson(KEY_BOT_CFG, DEFAULT_BOT_CFG));
+    let botErrors = docJson(KEY_BOT_ERR, []);
+
+    function ghiLoiBot(loi, nguon = "Hệ thống tự động") {
+      const msg = loi instanceof Error ? (loi.name + ": " + loi.message) : String(loi || "Lỗi không xác định");
+      botErrors.unshift({ thoiGian: thoiGianHienTai(), nguon, msg });
+      botErrors = botErrors.slice(0, 30);
+      ghiJson(KEY_BOT_ERR, botErrors);
+      renderAutoSystemTab();
     }
 
-    const MAT_KHAU_CHU_SO_HUU = "GiaBao5089";
-    const KEY_TV = "hd6_thanh_vien_v1", KEY_LS = "hd6_lich_su_v1", KEY_CHAT = "hd6_chat_v1", KEY_BOT = "hd6_bot_on_v1";
-    const KEY_24H = "hd6_bot_24h_v1", KEY_NOTICE = "hd6_notice_v1", KEY_NOTES = "hd6_sticky_notes_v1";
-    const MS_24H = 24 * 60 * 60 * 1000, MS_1M = 60 * 1000;
+    window.addEventListener("error", e => {
+      if (e && (e.message || "").toLowerCase().includes("bot")) ghiLoiBot(e.message, "Window Error");
+    });
 
     let subjects = JSON.parse(localStorage.getItem("hd6_subjects")) || defaultSubjects;
     let questions = JSON.parse(localStorage.getItem("hd6_questions")) || defaultQuestions;
@@ -587,32 +614,80 @@
     let cheDoMoNhom = "admin", nguoiDangNhapNhom = null, dangSuaHocTap = false;
     let questionStartTimes = {}, memberCooldownUntil = 0;
 
-    function docJson(k, d) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
-    function ghiJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
-    function thoiGianHienTai() { return new Date().toLocaleString("vi-VN"); }
     function laChuSoHuu() { return nguoiDangNhapNhom && nguoiDangNhapNhom.vaiTro === "Chủ Sở Hữu"; }
     function laQuanTriHopLe() { return Boolean(nguoiDangNhapNhom); }
 
-    function ghiLichSu(nd) {
+    function ghiLichSu(nd, nguoiTuyChon = null) {
       const ds = docJson(KEY_LS, []);
-      const ng = nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Bot 24h";
+      const ng = nguoiTuyChon || (nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Hệ thống tự động");
       ds.unshift({ thoiGian: thoiGianHienTai(), nguoi: ng, noiDung: nd });
       ghiJson(KEY_LS, ds.slice(0, 120));
+    }
+    function ghiLichSuTuDong(nd) {
+      ghiLichSu(nd, "Hệ thống tự động");
     }
     function saveData() {
       localStorage.setItem("hd6_subjects", JSON.stringify(subjects));
       localStorage.setItem("hd6_questions", JSON.stringify(questions));
     }
 
+    function taoCauBotTheoMon(subjectId, forceType = null) {
+      try {
+        const sub = subjects.find(s => s.id === subjectId);
+        if (!sub) throw new Error("Không tìm thấy môn học: " + subjectId);
+        const prefix = (botCfg.prefix || "Bot").trim();
+        if (forceType === "essay") {
+          const prompts = {
+            toan: "Giải bài toán: Tìm số tự nhiên x biết 2x + 6 = 18 và nêu từng bước.",
+            van: "Viết đoạn văn 3-4 câu tả một buổi sáng ở sân trường có dùng biện pháp nhân hóa.",
+            anh: "Write 2 sentences about your favorite subject at school and why.",
+            khtn: "Trình bày cách tách muối ra khỏi nước muối trong phòng thí nghiệm.",
+            lsdl: "Nêu ý nghĩa của kinh tuyến và vĩ tuyến trên bản đồ.",
+            tinhoc: "Mô tả thuật toán tìm số lớn nhất trong 3 số a, b, c.",
+            congnghe: "Đề xuất cách sắp xếp góc học tập gọn gàng, đủ ánh sáng.",
+            gdcd: "Nêu cách xử sự đúng khi bạn cùng lớp rủ gian lận kiểm tra."
+          };
+          return { subjectId, type: "essay", text: `[${prefix} - ${sub.name}] ${prompts[subjectId] || "Trình bày ngắn gọn trọng tâm bài học."}`, explain: "Trình bày rõ ràng, đúng trọng tâm và có ví dụ minh họa." };
+        }
+        if (subjectId === "toan") {
+          const a = 2 + Math.floor(Math.random() * 3), n = 2 + Math.floor(Math.random() * 2);
+          const b = 2 + Math.floor(Math.random() * 5), c = 2 + Math.floor(Math.random() * 4);
+          const ans = Math.pow(a, n) + b * c;
+          const formula = (botCfg.mathFormula || "a^n + b×c").trim();
+          return { subjectId: "toan", type: "mcq", text: `[${prefix} - Toán] Tính ${formula} với a=${a}, n=${n}, b=${b}, c=${c}.`, options: [String(ans), String(ans + 4), String(Math.max(1, ans - 3)), String(ans + b)], correct: 0, explain: `${a}^${n} + ${b}×${c} = ${ans}.` };
+        }
+        const bank = {
+          van: { text: `[${prefix} - Ngữ văn] Câu nào dưới đây sử dụng biện pháp nhân hóa?`, options: ["Gió thì thầm kể chuyện", "Mây trôi ngang trời", "Nắng chiếu rực rỡ", "Lá rơi đầy sân"], correct: 0, explain: "'Gió thì thầm kể chuyện' gán hành động của con người cho gió." },
+          anh: { text: `[${prefix} - Tiếng Anh] They ____ English every Tuesday.`, options: ["study", "studies", "studying", "studied"], correct: 0, explain: "Chủ ngữ 'They' dùng 'study'." },
+          khtn: { text: `[${prefix} - KHTN] Nước sôi ở bao nhiêu °C (áp suất chuẩn)?`, options: ["100°C", "80°C", "90°C", "120°C"], correct: 0, explain: "Nước tinh khiết sôi ở 100°C." },
+          lsdl: { text: `[${prefix} - Lịch sử & Địa lí] Kinh tuyến gốc có số độ là?`, options: ["0°", "90°", "180°", "45°"], correct: 0, explain: "Kinh tuyến gốc là 0°." },
+          tinhoc: { text: `[${prefix} - Tin học] 1 Byte bằng bao nhiêu Bit?`, options: ["8 Bit", "4 Bit", "16 Bit", "10 Bit"], correct: 0, explain: "1 Byte = 8 Bit." },
+          congnghe: { text: `[${prefix} - Công nghệ] Thực phẩm còn nóng nên xử lí thế nào?`, options: ["Để nguội rồi mới cất", "Cho ngay vào tủ lạnh", "Đậy kín khi còn bốc hơi", "Để ngoài nắng"], correct: 0, explain: "Để nguội giúp giữ an toàn thực phẩm và bảo vệ tủ lạnh." },
+          gdcd: { text: `[${prefix} - GDCD] Phẩm chất nào thể hiện trách nhiệm với tập thể?`, options: ["Tự giác tham gia trực nhật", "Đùn đẩy việc chung", "Giấu lỗi tập thể", "Thờ ơ nội quy"], correct: 0, explain: "Tự giác tham gia trực nhật là hành động thiết thực." }
+        };
+        const picked = bank[subjectId] || { text: `[${prefix} - ${sub.name}] Ôn tập kiến thức trọng tâm lớp 6.`, options: ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"], correct: 0, explain: "Xem lại phần Lý thuyết tương ứng." };
+        return Object.assign({ subjectId, type: "mcq" }, picked);
+      } catch (err) {
+        ghiLoiBot(err, "taoCauBotTheoMon");
+        return { subjectId: "toan", type: "mcq", text: `[Hệ thống tự động - Dự phòng] 2 + 2 bằng mấy?`, options: ["4", "3", "5", "6"], correct: 0, explain: "2 + 2 = 4." };
+      }
+    }
+
     function kiemTraChuKy24h() {
       if (!botEnabled || Date.now() - last24hCycle < MS_24H) return;
-      subjects.forEach(s => {
-        questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq")));
-        questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "essay")));
-      });
-      last24hCycle = Date.now();
-      localStorage.setItem(KEY_24H, String(last24hCycle));
-      saveData(); ghiLichSu("Bot 24h tự động đổi câu trắc nghiệm & tự luận ở tất cả môn"); renderAll();
+      try {
+        subjects.forEach(s => {
+          questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq")));
+          questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "essay")));
+        });
+        last24hCycle = Date.now();
+        localStorage.setItem(KEY_24H, String(last24hCycle));
+        saveData();
+        ghiLichSuTuDong("Tự động đổi câu trắc nghiệm & tự luận sau 24 giờ ở tất cả môn");
+        renderAll();
+      } catch (err) {
+        ghiLoiBot(err, "kiemTraChuKy24h");
+      }
     }
 
     function switchMainSection(sec) {
@@ -716,18 +791,22 @@
 
     function botKiemTraTocDoVaThemCau(qId) {
       if (!botEnabled) return;
-      const giay = Math.round((Date.now() - (questionStartTimes[qId] || Date.now())) / 1000);
-      if (giay <= 60) {
-        const qCu = questions.find(x => x.id === qId);
-        const subId = (qCu && qCu.subjectId) || "toan";
-        questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(subId, qCu && qCu.type === "essay" ? "essay" : "mcq")));
-        saveData();
-        if (!laQuanTriHopLe()) memberCooldownUntil = Date.now() + MS_1M;
-        ghiLichSu(`Bot đổi câu môn ${subId} sau khi làm đúng trong ${giay}s`);
-        const banner = document.getElementById("botBanner");
-        banner.style.display = "block";
-        banner.textContent = `🤖 Làm đúng trong ${giay}s (< 1 phút) — Bot đã đổi câu mới!`;
-        renderStats(); renderSidebar();
+      try {
+        const giay = Math.round((Date.now() - (questionStartTimes[qId] || Date.now())) / 1000);
+        if (giay <= 60) {
+          const qCu = questions.find(x => x.id === qId);
+          const subId = (qCu && qCu.subjectId) || "toan";
+          questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(subId, qCu && qCu.type === "essay" ? "essay" : "mcq")));
+          saveData();
+          if (!laQuanTriHopLe()) memberCooldownUntil = Date.now() + MS_1M;
+          ghiLichSuTuDong(`Tự động đổi câu môn ${subId} sau khi làm đúng trong ${giay}s`);
+          const banner = document.getElementById("botBanner");
+          banner.style.display = "block";
+          banner.textContent = `🤖 Làm đúng trong ${giay}s (< 1 phút) — Hệ thống tự động đã đổi câu mới!`;
+          renderStats(); renderSidebar(); renderAutoSystemTab();
+        }
+      } catch (err) {
+        ghiLoiBot(err, "botKiemTraTocDoVaThemCau");
       }
     }
 
@@ -796,12 +875,101 @@
     function deleteQuestion(id) { if (!confirm("Xóa câu hỏi này?")) return; questions = questions.filter(q => q.id !== id); saveData(); renderAll(); renderAdminQuestionsList(); }
     function addSubject() { const name = document.getElementById("newSubName").value.trim(); if (!name) return; subjects.push({ id: "sub_" + Date.now(), name, icon: document.getElementById("newSubIcon").value.trim() || "📘", desc: document.getElementById("newSubDesc").value.trim() || "Môn học lớp 6" }); saveData(); renderAll(); }
 
-    function toggleBotAuto() { if (!laQuanTriHopLe()) return; botEnabled = !botEnabled; localStorage.setItem(KEY_BOT, String(botEnabled)); capNhatQuyenNhom(); ghiLichSu((botEnabled ? "Bật" : "Tắt") + " Bot"); }
+    /* CHỈ CHỦ SỞ HỮU QUẢN LÝ BOT + LỊCH SỬ GHI "Hệ thống tự động" */
+    function toggleBotAuto() {
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền quản lý Bot!");
+      botEnabled = !botEnabled;
+      localStorage.setItem(KEY_BOT, String(botEnabled));
+      capNhatQuyenNhom();
+      ghiLichSuTuDong(botEnabled ? "Hệ thống tự động đã được bật hoạt động" : "Hệ thống tự động đã tạm dừng");
+      renderAutoSystemTab();
+    }
     function botThemCauMonChon(type) {
-      if (!laQuanTriHopLe()) return;
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền quản lý Bot!");
       const subId = document.getElementById("bot-subject-select").value || "toan";
+      const sub = subjects.find(s => s.id === subId);
       questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(subId, type)));
-      saveData(); ghiLichSu(`Bot thêm câu ${type === "essay" ? "tự luận" : "trắc nghiệm"} môn ${subId}`); renderAll();
+      saveData();
+      ghiLichSuTuDong(`Bot thêm câu ${type === "essay" ? "tự luận" : "trắc nghiệm"} môn ${sub ? sub.name : subId}`);
+      renderAll(); renderAutoSystemTab();
+    }
+    function botSinhTatCaMon() {
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền quản lý Bot!");
+      subjects.forEach(s => {
+        questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq")));
+        questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "essay")));
+      });
+      saveData();
+      ghiLichSuTuDong("Bot sinh đợt câu trắc nghiệm & tự luận ở tất cả môn");
+      renderAll(); renderAutoSystemTab();
+    }
+    function luuCauHinhBot() {
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền chỉnh sửa Bot!");
+      const prefix = document.getElementById("bot-prefix-input").value.trim() || "Bot";
+      const mathFormula = document.getElementById("bot-math-formula-input").value.trim() || "a^n + b×c";
+      botCfg = { prefix, mathFormula };
+      ghiJson(KEY_BOT_CFG, botCfg);
+      ghiLichSuTuDong(`Cập nhật cấu hình Bot (tiền tố: ${prefix}, công thức Toán: ${mathFormula})`);
+      renderAutoSystemTab();
+    }
+    function datLaiCauHinhBot() {
+      if (!laChuSoHuu()) return;
+      botCfg = Object.assign({}, DEFAULT_BOT_CFG);
+      ghiJson(KEY_BOT_CFG, botCfg);
+      ghiLichSuTuDong("Khôi phục cấu hình Bot về mặc định");
+      renderAutoSystemTab();
+    }
+    function kiemTraVaSuaLoiBot() {
+      if (!laChuSoHuu()) return;
+      const validIds = new Set(subjects.map(s => s.id));
+      const before = questions.length;
+      questions = questions.filter(q => q && validIds.has(q.subjectId) && String(q.text || "").trim().length > 0);
+      if (!Array.isArray(subjects) || subjects.length === 0) subjects = defaultSubjects.slice();
+      if (!botCfg.prefix) botCfg.prefix = "Bot";
+      if (!botCfg.mathFormula) botCfg.mathFormula = "a^n + b×c";
+      ghiJson(KEY_BOT_CFG, botCfg);
+      botErrors = [];
+      ghiJson(KEY_BOT_ERR, botErrors);
+      saveData();
+      ghiLichSuTuDong(`Kiểm tra & sửa lỗi hệ thống tự động (làm sạch ${Math.max(0, before - questions.length)} câu hỏng)`);
+      renderAll(); renderAutoSystemTab();
+    }
+    function xoaLoiBot() {
+      if (!laChuSoHuu()) return;
+      botErrors = [];
+      ghiJson(KEY_BOT_ERR, botErrors);
+      renderAutoSystemTab();
+    }
+
+    function renderAutoSystemTab() {
+      const badge = document.getElementById("auto-status-badge");
+      const detail = document.getElementById("auto-status-detail");
+      const errBox = document.getElementById("auto-error-report");
+      const toggleBtn = document.getElementById("owner-btn-bot-toggle");
+      if (!badge || !detail || !errBox) return;
+
+      const botCount = questions.filter(q => q.byBot).length;
+      if (botErrors.length > 0) {
+        badge.className = "status-pill-err";
+        badge.textContent = "Có lỗi cần xử lý";
+        errBox.style.color = "#fca5a5";
+        errBox.textContent = botErrors.map(e => `[${e.thoiGian}] (${e.nguon}) ${e.msg}`).join("\n");
+      } else {
+        badge.className = botEnabled ? "status-pill-ok" : "status-pill-off";
+        badge.textContent = botEnabled ? "Đang hoạt động" : "Đang tắt";
+        errBox.style.color = "#4ade80";
+        errBox.textContent = "Không có lỗi gì";
+      }
+
+      detail.innerHTML = `• Chế độ: <strong>${botEnabled ? "Đang hoạt động" : "Tạm tắt"}</strong><br>• Tổng câu hỏi do Bot tạo: <strong>${botCount}</strong><br>• Tiền tố hiện tại: <strong>${escapeHtml(botCfg.prefix)}</strong> • Công thức Toán: <strong>${escapeHtml(botCfg.mathFormula)}</strong>`;
+      if (toggleBtn) {
+        toggleBtn.textContent = "Bot tự động: " + (botEnabled ? "BẬT" : "TẮT");
+        toggleBtn.className = botEnabled ? "btn btn-success btn-sm" : "btn btn-outline btn-sm";
+      }
+      const pInput = document.getElementById("bot-prefix-input");
+      const mInput = document.getElementById("bot-math-formula-input");
+      if (pInput && document.activeElement !== pInput) pInput.value = botCfg.prefix || "Bot";
+      if (mInput && document.activeElement !== mInput) mInput.value = botCfg.mathFormula || "a^n + b×c";
     }
 
     function moDangNhapNhom(loai) {
@@ -831,9 +999,6 @@
     function capNhatQuyenNhom() {
       document.getElementById("vai-tro-hien-tai").textContent = nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "";
       document.getElementById("nut-quan-tri").textContent = nguoiDangNhapNhom ? "⚙️ Quản trị viên" : "🛡️ Quản trị viên";
-      const nutBot = document.getElementById("nut-bot-auto");
-      nutBot.textContent = "Bot tự động: " + (botEnabled ? "BẬT" : "TẮT");
-      nutBot.style.background = botEnabled ? "#16a34a" : "#475569";
       document.getElementById("nut-chu-so-huu").classList.toggle("hidden", !laChuSoHuu());
     }
     function moBangQuanTriNhom() { capNhatQuyenNhom(); chuyenTabNhom("thanh-vien"); document.getElementById("panel-quan-tri").style.display = "flex"; }
@@ -860,10 +1025,11 @@
       document.querySelectorAll(".owner-tab").forEach(b => b.classList.toggle("active", b.dataset.otab === t));
       document.getElementById("owner-view-members").classList.toggle("hidden", t !== "members");
       document.getElementById("owner-view-power").classList.toggle("hidden", t !== "power");
+      document.getElementById("owner-view-auto-system").classList.toggle("hidden", t !== "auto-system");
       if (t === "members") renderOwnerMembers();
+      if (t === "auto-system") renderAutoSystemTab();
     }
 
-    // CHỈ HIỆN TÊN VÀ VAI TRÒ Ở NHÓM QUẢN TRỊ
     function renderThanhVien() {
       const ds = docJson(KEY_TV, []).filter(tv => !tv.banned);
       let html = `<div class="admin-box"><strong>Gia Bảo</strong> • <span style="color:#fbbf24;">Chủ Sở Hữu</span></div>`;
@@ -871,7 +1037,6 @@
       document.getElementById("danh-sach-thanh-vien").innerHTML = html;
     }
 
-    // QUẢN LÝ THÀNH VIÊN ĐẦY ĐỦ CHỈ NẰM Ở CHỦ SỞ HỮU
     function renderOwnerMembers() {
       const ds = docJson(KEY_TV, []);
       document.getElementById("owner-count-sub").textContent = `Tổng số lượng: ${ds.length + 1} thành viên (gồm Chủ sở hữu gốc)`;
@@ -930,15 +1095,21 @@
     function guiTinNhan() { const o = document.getElementById("o-nhap-chat"), text = o.value.trim(); if (!text || !nguoiDangNhapNhom) return; const ds = docJson(KEY_CHAT, []); ds.push({ nguoi: nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro, text, thoiGian: thoiGianHienTai() }); ghiJson(KEY_CHAT, ds.slice(-200)); o.value = ""; renderChat(); }
     function renderChat() { const ds = docJson(KEY_CHAT, []), k = document.getElementById("khung-chat"); k.innerHTML = ds.length ? ds.map(m => `<div style="background:#1e293b; padding:8px 10px; border-radius:8px;"><div style="font-size:12px; color:#38bdf8; font-weight:600;">${escapeHtml(m.nguoi)} • ${escapeHtml(m.thoiGian)}</div><div style="font-size:13px; margin-top:3px; white-space:pre-wrap;">${escapeHtml(m.text)}</div></div>`).join("") : `<div style="color:#64748b; font-size:13px;">Chưa có tin nhắn.</div>`; }
     function renderLichSu() { const ds = docJson(KEY_LS, []), k = document.getElementById("danh-sach-lich-su"); k.innerHTML = ds.length ? ds.map(x => `<div class="admin-box" style="font-size:13px;"><div style="color:#fbbf24; font-weight:600;">${escapeHtml(x.nguoi)}</div><div>${escapeHtml(x.noiDung)}</div><div style="font-size:11px; color:#94a3b8;">${escapeHtml(x.thoiGian)}</div></div>`).join("") : `<div class="admin-box" style="color:#64748b; font-size:13px;">Chưa có lịch sử.</div>`; }
-    function batTatSuaTrangNhom() { if (!laQuanTriHopLe()) return; dangSuaHocTap = !dangSuaHocTap; ["heroTitle","heroDesc","questionsContainer"].forEach(id => { const el = document.getElementById(id); if (el) el.contentEditable = dangSuaHocTap ? "true" : "false"; }); }
+    function batTatSuaTrangNhom() {
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền sửa chữ đề!");
+      dangSuaHocTap = !dangSuaHocTap;
+      ["heroTitle","heroDesc","questionsContainer"].forEach(id => { const el = document.getElementById(id); if (el) el.contentEditable = dangSuaHocTap ? "true" : "false"; });
+      const btn = document.getElementById("nut-sua-trang-owner");
+      if (btn) btn.textContent = dangSuaHocTap ? "Tắt sửa chữ đề" : "Bật sửa chữ đề";
+    }
     function renderBaoCao() {
       document.getElementById("bc-tong-tv").textContent = docJson(KEY_TV, []).filter(tv => !tv.banned).length + 1;
       document.getElementById("bc-tong-ls").textContent = docJson(KEY_LS, []).length;
       document.getElementById("bc-tong-chat").textContent = docJson(KEY_CHAT, []).length;
-      document.getElementById("bc-trang-thai").innerHTML = `• Bot 24h &amp; 1 phút: <strong>${botEnabled ? "Đang BẬT" : "Đang TẮT"}</strong><br>• Quyền hiện tại: <strong>${escapeHtml(nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập")}</strong>`;
+      document.getElementById("bc-trang-thai").innerHTML = `• Hệ thống tự động (24h &amp; 1 phút): <strong>${botEnabled ? "Đang hoạt động" : "Đang tắt"}</strong><br>• Báo cáo lỗi Bot: <strong>${botErrors.length ? botErrors.length + " lỗi" : "Không có lỗi gì"}</strong><br>• Quyền hiện tại: <strong>${escapeHtml(nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập")}</strong>`;
     }
 
-    function renderAll() { saveData(); renderStats(); renderSubjectsGrid(); renderSidebar(); renderQuestions(); renderNoticeBanner(); capNhatNutQuanLyDe(); }
+    function renderAll() { saveData(); renderStats(); renderSubjectsGrid(); renderSidebar(); renderQuestions(); renderNoticeBanner(); capNhatNutQuanLyDe(); renderAutoSystemTab(); }
     setInterval(() => {
       kiemTraChuKy24h(); renderNoticeBanner();
       const left24 = Math.max(0, MS_24H - (Date.now() - last24hCycle));
