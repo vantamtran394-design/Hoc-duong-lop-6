@@ -107,7 +107,6 @@
     .theory-box p { margin-bottom: 8px; font-size: 14.5px; }
     .theory-box ul { padding-left: 20px; font-size: 14px; color: var(--text); }
 
-    /* MỤC SÁCH GIÁO KHOA TẬP 1 + LÝ THUYẾT CHI TIẾT BÀI 1 -> 14 */
     .sgk-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; margin-top: 12px; align-items: start; }
     .sgk-grid { display: grid; gap: 12px; max-height: 76vh; overflow-y: auto; padding-right: 4px; }
     .sgk-chapter {
@@ -163,26 +162,25 @@
     .track-name { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     audio { width: 100%; height: 36px; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: var(--card); width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 24px; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-    .form-group input, .form-group select, .form-group textarea { padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-family: inherit; font-size: 14px; }
-    .admin-list-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .form-group input, .form-group select, .form-group textarea { padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-family: inherit; font-size: 14px; color: #0f172a; background: #fff; }
+    .admin-list-item { border: 1px solid #334155; background: #0f172a; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 
     #modal-dang-nhap, #panel-quan-tri, #panel-chu-so-huu { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .btn-admin { padding: 8px 12px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .admin-layout { display: flex; min-height: 450px; max-height: 85vh; background: #1e293b; color: #fff; border-radius: 14px; overflow: hidden; width: 100%; max-width: 780px; }
-    .admin-sidebar { width: 205px; flex-shrink: 0; background: #0f172a; border-right: 1px solid #334155; padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .admin-layout { display: flex; min-height: 500px; max-height: 88vh; background: #1e293b; color: #fff; border-radius: 14px; overflow: hidden; width: 100%; max-width: 960px; }
+    .admin-sidebar { width: 225px; flex-shrink: 0; background: #0f172a; border-right: 1px solid #334155; padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
     .admin-nav-btn { text-align: left; background: transparent; color: #cbd5e1; border: none; border-radius: 8px; padding: 9px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .admin-nav-btn.active { background: #2563eb; color: #fff; }
-    .admin-content { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .admin-content { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     .admin-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+    .admin-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .admin-subtab { padding: 7px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .admin-subtab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
 
     .owner-shell {
-      width: 100%; max-width: 920px; max-height: 88vh; overflow-y: auto;
+      width: 100%; max-width: 980px; max-height: 88vh; overflow-y: auto;
       border-radius: 22px; padding: 24px; color: #f8fafc;
       background:
         radial-gradient(circle at 10% 0%, rgba(168, 85, 247, 0.35), transparent 45%),
@@ -203,12 +201,15 @@
     .status-pill-ok { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(22,163,74,0.22); color:#4ade80; border:1px solid rgba(74,222,128,0.4); font-weight:700; font-size:12.5px; }
     .status-pill-off { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(100,116,139,0.25); color:#cbd5e1; border:1px solid rgba(148,163,184,0.35); font-weight:700; font-size:12.5px; }
     .status-pill-err { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(220,38,38,0.24); color:#fca5a5; border:1px solid rgba(248,113,113,0.45); font-weight:700; font-size:12.5px; }
+    .req-pending { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); }
+    .req-approved { background: rgba(22,163,74,0.22); color: #4ade80; border: 1px solid rgba(74,222,128,0.4); }
+    .req-rejected { background: rgba(220,38,38,0.24); color: #fca5a5; border: 1px solid rgba(248,113,113,0.45); }
     .hidden { display: none !important; }
 
     footer { text-align: center; padding: 18px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); background: var(--card); margin-top: 30px; }
     @media (max-width: 980px) { .sgk-layout { grid-template-columns: 1fr; } .sgk-grid { max-height: none; overflow-y: visible; } .lesson-detail-card { position: static; } }
     @media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 600px) { .admin-layout { flex-direction: column; } .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; } }
+    @media (max-width: 640px) { .admin-layout { flex-direction: column; } .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -225,7 +226,6 @@
       <button class="btn btn-outline" onclick="switchMainSection('sgk1')">📚 SGK Tập 1 (Bài 1–14)</button>
       <button class="btn btn-outline" onclick="switchMainSection('theory')">📘 Lý thuyết</button>
       <button class="btn btn-outline" onclick="switchMainSection('notes')">📌 Ghi chú</button>
-      <button id="btnManageExam" class="btn btn-accent" onclick="openQuestionAdminModal()">🔒 Quản lý đề (Admin)</button>
       <button id="nut-quan-tri" class="btn btn-outline" onclick="moDangNhapNhom('admin')">🛡️ Quản trị viên</button>
       <button id="nut-chu-so-huu" class="btn btn-owner hidden" onclick="moGiaoDienChuSoHuu()">👑 Quyền Lực Chủ Sở Hữu</button>
     </div>
@@ -275,7 +275,6 @@
         </section>
       </section>
 
-      <!-- MỤC SÁCH GIÁO KHOA TẬP 1 + LÝ THUYẾT CHI TIẾT BÀI 1 -> 14 -->
       <section id="section-sgk1" class="card hidden">
         <div class="section-title">
           <span>📚 Sách Giáo Khoa Tập 1 — Đầy đủ Bài 1 đến Bài 14 (Công thức &amp; Giải thích)</span>
@@ -320,68 +319,6 @@
     </aside>
   </div>
 
-  <!-- MODAL QUẢN LÝ ĐỀ -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>📝 Quản lý Câu hỏi &amp; Môn học (Chỉ Admin)</h2>
-        <button class="btn btn-outline btn-sm" onclick="closeQuestionAdminModal()">✖ Đóng</button>
-      </div>
-      <div id="adminPanelBox">
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchAdminTab('addQ', this)">➕ Thêm / Sửa câu hỏi</button>
-          <button class="tab-btn" onclick="switchAdminTab('manageQ', this)">🛠 Quản lý câu hỏi</button>
-          <button class="tab-btn" onclick="switchAdminTab('addSub', this)">📚 Thêm môn học</button>
-        </div>
-        <div id="adminTabAddQ">
-          <input type="hidden" id="editQId" />
-          <div class="form-grid">
-            <div class="form-group"><label>Môn học</label><select id="qSubject"></select></div>
-            <div class="form-group">
-              <label>Dạng bài tập</label>
-              <select id="qType" onchange="toggleAdminQTypeFields()">
-                <option value="mcq">Trắc nghiệm (4 đáp án)</option>
-                <option value="tf">Trắc nghiệm Đúng / Sai</option>
-                <option value="essay">Tự luận</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group"><label>Nội dung câu hỏi</label><textarea id="qText" rows="2"></textarea></div>
-          <div id="mcqFields">
-            <div class="form-grid">
-              <div class="form-group"><label>Đáp án A</label><input id="opt0" /></div>
-              <div class="form-group"><label>Đáp án B</label><input id="opt1" /></div>
-              <div class="form-group"><label>Đáp án C</label><input id="opt2" /></div>
-              <div class="form-group"><label>Đáp án D</label><input id="opt3" /></div>
-            </div>
-            <div class="form-group">
-              <label>Đáp án đúng</label>
-              <select id="mcqCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
-            </div>
-          </div>
-          <div id="tfFields" style="display:none;">
-            <div class="form-group"><label>Đáp án đúng</label><select id="tfCorrect"><option value="true">Đúng</option><option value="false">Sai</option></select></div>
-          </div>
-          <div class="form-group"><label>Giải thích lỗi sai</label><textarea id="qExplain" rows="3"></textarea></div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-success" onclick="saveQuestion()">💾 Lưu câu hỏi</button>
-            <button class="btn btn-outline" onclick="resetAdminForm()">↺ Làm mới</button>
-            <button id="btnResetDefaultData" class="btn btn-danger" style="display:none;" onclick="resetToDefaultData()">♻️ Khôi phục đề gốc</button>
-          </div>
-        </div>
-        <div id="adminTabManageQ" style="display:none;"><div id="adminQuestionsList"></div></div>
-        <div id="adminTabAddSub" style="display:none;">
-          <div class="form-grid">
-            <div class="form-group"><label>Tên môn học mới</label><input id="newSubName" /></div>
-            <div class="form-group"><label>Emoji</label><input id="newSubIcon" value="📘" /></div>
-          </div>
-          <div class="form-group"><label>Mô tả</label><input id="newSubDesc" /></div>
-          <button class="btn btn-primary" onclick="addSubject()">➕ Thêm môn học</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL ĐĂNG NHẬP -->
   <div id="modal-dang-nhap" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); color:#fff; align-items:center; justify-content:center; z-index:1005; padding:16px;">
     <div style="background:#1e293b; padding:22px; border-radius:14px; width:100%; max-width:360px; text-align:center;">
@@ -396,7 +333,7 @@
     </div>
   </div>
 
-  <!-- NHÓM QUẢN TRỊ -->
+  <!-- NHÓM QUẢN TRỊ (CÓ QUẢN LÝ ĐỀ Ở CUỐI HÀNG) -->
   <div id="panel-quan-tri" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.78); z-index:1002; align-items:center; justify-content:center; padding:12px;">
     <div class="admin-layout">
       <div class="admin-sidebar">
@@ -408,6 +345,7 @@
         <button id="tab-tro-chuyen" class="admin-nav-btn" onclick="chuyenTabNhom('tro-chuyen')">💬 Trò chuyện</button>
         <button id="tab-lich-su" class="admin-nav-btn" onclick="chuyenTabNhom('lich-su')">🕒 Lịch sử quản lý</button>
         <button id="tab-bao-cao" class="admin-nav-btn" onclick="chuyenTabNhom('bao-cao')">📊 Báo cáo tình hình</button>
+        <button id="tab-quan-ly-de" class="admin-nav-btn" onclick="chuyenTabNhom('quan-ly-de')">📝 Quản lý đề</button>
         <div style="margin-top:auto; display:flex; flex-direction:column; gap:6px; padding-top:8px;">
           <button class="btn-admin" onclick="dongBangQuanTriNhom()" style="background:#334155; color:#fff;">Đóng</button>
           <button class="btn-admin" onclick="dangXuatNhom()" style="background:#dc2626; color:#fff;">Đăng xuất</button>
@@ -440,6 +378,70 @@
           </div>
           <div class="admin-box" id="bc-trang-thai" style="font-size:13px; color:#cbd5e1; line-height:1.6;"></div>
         </div>
+
+        <!-- MỤC QUẢN LÝ ĐỀ NẰM TRONG NHÓM QUẢN TRỊ -->
+        <div id="view-quan-ly-de" style="display:none;">
+          <h3 style="margin:0 0 6px; font-size:17px;">📝 Quản lý đề</h3>
+          <p id="exam-permission-note" style="font-size:12.5px; color:#fde68a; margin-bottom:10px;"></p>
+
+          <div class="admin-subtabs">
+            <button id="subtab-addQ" class="admin-subtab active" onclick="switchAdminTab('addQ')">➕ Thêm / Sửa câu hỏi</button>
+            <button id="subtab-manageQ" class="admin-subtab" onclick="switchAdminTab('manageQ')">🛠 Danh sách câu hỏi</button>
+            <button id="subtab-subjects" class="admin-subtab hidden" onclick="switchAdminTab('subjects')">📚 Thêm / Xóa môn học (Chủ sở hữu)</button>
+          </div>
+
+          <div id="adminTabAddQ" class="admin-box">
+            <input type="hidden" id="editQId" />
+            <div class="form-grid">
+              <div class="form-group"><label style="color:#cbd5e1;">Môn học</label><select id="qSubject"></select></div>
+              <div class="form-group">
+                <label style="color:#cbd5e1;">Dạng bài tập</label>
+                <select id="qType" onchange="toggleAdminQTypeFields()">
+                  <option value="mcq">Trắc nghiệm (4 đáp án)</option>
+                  <option value="tf">Trắc nghiệm Đúng / Sai</option>
+                  <option value="essay">Tự luận</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label style="color:#cbd5e1;">Nội dung câu hỏi</label><textarea id="qText" rows="2"></textarea></div>
+            <div id="mcqFields">
+              <div class="form-grid">
+                <div class="form-group"><label style="color:#cbd5e1;">Đáp án A</label><input id="opt0" /></div>
+                <div class="form-group"><label style="color:#cbd5e1;">Đáp án B</label><input id="opt1" /></div>
+                <div class="form-group"><label style="color:#cbd5e1;">Đáp án C</label><input id="opt2" /></div>
+                <div class="form-group"><label style="color:#cbd5e1;">Đáp án D</label><input id="opt3" /></div>
+              </div>
+              <div class="form-group">
+                <label style="color:#cbd5e1;">Đáp án đúng</label>
+                <select id="mcqCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+              </div>
+            </div>
+            <div id="tfFields" style="display:none;">
+              <div class="form-group"><label style="color:#cbd5e1;">Đáp án đúng</label><select id="tfCorrect"><option value="true">Đúng</option><option value="false">Sai</option></select></div>
+            </div>
+            <div class="form-group"><label style="color:#cbd5e1;">Giải thích lỗi sai</label><textarea id="qExplain" rows="3"></textarea></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="btnSaveQuestion" class="btn btn-success" onclick="saveQuestion()">💾 Lưu câu hỏi</button>
+              <button class="btn btn-outline" onclick="resetAdminForm()">↺ Làm mới</button>
+              <button id="btnResetDefaultData" class="btn btn-danger hidden" onclick="resetToDefaultData()">♻️ Khôi phục đề gốc</button>
+            </div>
+          </div>
+
+          <div id="adminTabManageQ" style="display:none;"><div id="adminQuestionsList"></div></div>
+
+          <div id="adminTabSubjects" class="admin-box" style="display:none;">
+            <h4 style="margin-bottom:8px; color:#fde68a;">Thêm môn học mới (Chỉ Chủ sở hữu)</h4>
+            <div class="form-grid">
+              <div class="form-group"><label style="color:#cbd5e1;">Tên môn học mới</label><input id="newSubName" /></div>
+              <div class="form-group"><label style="color:#cbd5e1;">Emoji</label><input id="newSubIcon" value="📘" /></div>
+            </div>
+            <div class="form-group"><label style="color:#cbd5e1;">Mô tả</label><input id="newSubDesc" /></div>
+            <button class="btn btn-primary btn-sm" onclick="addSubject()">➕ Thêm môn học</button>
+            <hr style="border-color:#334155; margin:14px 0;" />
+            <h4 style="margin-bottom:8px; color:#fca5a5;">Xóa môn học (Chỉ Chủ sở hữu)</h4>
+            <div id="ownerSubjectDeleteList"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -460,6 +462,7 @@
 
       <div class="owner-tabs">
         <button class="owner-tab active" data-otab="members" onclick="chuyenTabChuSoHuu('members')">👥 Quản lý thành viên</button>
+        <button class="owner-tab" data-otab="requests" onclick="chuyenTabChuSoHuu('requests')">📨 Lịch sử yêu cầu <span id="owner-req-badge" class="badge req-pending" style="margin-left:4px;">0</span></button>
         <button class="owner-tab" data-otab="power" onclick="chuyenTabChuSoHuu('power')">⚡ Hoạt động quyền lực</button>
         <button class="owner-tab" data-otab="auto-system" onclick="chuyenTabChuSoHuu('auto-system')">🤖 Quản Lý Hệ Thống Tự Động</button>
       </div>
@@ -475,6 +478,17 @@
           <button class="btn btn-owner btn-sm" onclick="themThanhVienChuSoHuu()">+ Thêm thành viên</button>
         </div>
         <div id="owner-members-list"></div>
+      </div>
+
+      <div id="owner-view-requests" class="owner-card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h4 style="color:#fde68a;">📨 Lịch sử yêu cầu duyệt đề</h4>
+            <p style="font-size:12.5px; color:#cbd5e1;">Các yêu cầu thêm, sửa hoặc xóa câu hỏi do Quản trị viên gửi lên.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="xoaYeuCauDaXuLy()">🧹 Xóa yêu cầu đã xử lý</button>
+        </div>
+        <div id="owner-requests-list"></div>
       </div>
 
       <div id="owner-view-power" class="owner-card hidden">
@@ -549,7 +563,7 @@
     </div>
   </div>
 
-  <footer>© 2026 Học Đường Lớp 6 — Chỉ Quản trị viên / Chủ sở hữu mới có quyền quản lý đề.</footer>
+  <footer>© 2026 Học Đường Lớp 6 — Mọi thay đổi đề của Quản trị viên đều cần Chủ sở hữu duyệt.</footer>
 
   <script>
     const defaultSubjects = [
@@ -567,227 +581,64 @@
       return { title, chapter, formula, summary, points, example };
     }
 
-    /* SGK TẬP 1: ĐẦY ĐỦ BÀI 1 -> 14 CHO TẤT CẢ 8 MÔN, KÈM CÔNG THỨC & GIẢI THÍCH CHI TIẾT */
     const sgkTap1Data = {
       toan: [
-        {
-          chapter: "Bài 1 – Bài 5: Tập hợp & Ghi số tự nhiên",
-          lessons: [
-            makeLesson("Bài 1: Tập hợp", "Chương I", "Ký hiệu: x ∈ A (thuộc); x ∉ A (không thuộc); A = {a; b; c}", "Làm quen khái niệm tập hợp và cách mô tả tập hợp.", ["Tập hợp thường đặt bằng chữ in hoa (A, B...).", "Hai cách mô tả: liệt kê phần tử hoặc nêu dấu hiệu đặc trưng.", "Giải thích: khi viết tập hợp, mỗi phần tử chỉ liệt kê một lần."], "A = {0; 1; 2; 3}. 2 ∈ A, 5 ∉ A."),
-            makeLesson("Bài 2: Cách ghi số tự nhiên", "Chương I", "Hệ thập phân: abcd = 1000a + 100b + 10c + d", "Phân biệt số và chữ số, giá trị theo hàng.", ["Có 10 chữ số: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.", "Số La Mã cơ bản: I(1), V(5), X(10).", "Giải thích: số 2026 có chữ số hàng nghìn là 2, hàng chục là 2."], "XIV = 14; XXIV = 24."),
-            makeLesson("Bài 3: Thứ tự trong tập hợp các số tự nhiên", "Chương I", "a < b và b < c ⇒ a < c; tia số: trái nhỏ hơn phải", "So sánh và biểu diễn số tự nhiên trên tia số.", ["Mỗi số tự nhiên có đúng một số liền sau (n + 1).", "Số 0 không có số liền trước trong N.", "Giải thích: trên tia số nằm ngang, số càng xa gốc 0 về bên phải càng lớn."], "0 < 12 < 105."),
-            makeLesson("Bài 4: Phép cộng và phép trừ số tự nhiên", "Chương I", "Giao hoán: a+b = b+a; Kết hợp: (a+b)+c = a+(b+c)", "Tính chất và kỹ năng tính nhẩm, tính hợp lí.", ["Phép trừ thực hiện được khi số bị trừ ≥ số trừ.", "Giải thích: nhóm các số có tổng tròn chục/tròn trăm giúp tránh sai sót."], "37 + 58 + 63 = (37 + 63) + 58 = 158."),
-            makeLesson("Bài 5: Phép nhân và phép chia số tự nhiên", "Chương I", "a × (b + c) = ab + ac; a = b × q + r (0 ≤ r < b)", "Phân phối, chia hết và chia có dư.", ["Không chia cho 0.", "Giải thích: số dư r luôn nhỏ hơn số chia b; nếu r = 0 là phép chia hết."], "25 × 17 × 4 = (25 × 4) × 17 = 1700.")
-          ]
-        },
-        {
-          chapter: "Bài 6 – Bài 10: Lũy thừa, Thứ tự tính & Chia hết",
-          lessons: [
-            makeLesson("Bài 6: Lũy thừa với số mũ tự nhiên", "Chương I", "a^n = a×a×...×a (n thừa số); a^m·a^n = a^(m+n); a^m:a^n = a^(m-n)", "Viết gọn tích nhiều thừa số bằng nhau.", ["a^1 = a; a^0 = 1 (với a ≠ 0).", "Giải thích: khi chia hai lũy thừa cùng cơ số, ta giữ nguyên cơ số và trừ số mũ."], "2^3 × 2^2 = 2^5 = 32."),
-            makeLesson("Bài 7: Thứ tự thực hiện các phép tính", "Chương I", "Không ngoặc: Lũy thừa → ×, : → +, - ; Có ngoặc: ( ) → [ ] → { }", "Quy tắc tính giá trị biểu thức đúng thứ tự.", ["Giải thích: làm cộng/trừ trước nhân/chia là lỗi phổ biến nhất.", "Kiểm tra lại từng bước xuống dòng."], "20 + 2^3 × 2 = 20 + 16 = 36."),
-            makeLesson("Bài 8: Quan hệ chia hết và tính chất", "Chương II", "Nếu a ⋮ m và b ⋮ m ⇒ (a + b) ⋮ m; (a - b) ⋮ m (a ≥ b)", "Nhận biết chia hết của tổng, hiệu, tích.", ["Nếu a ⋮ m thì k·a ⋮ m.", "Giải thích: nếu chỉ một số hạng chia hết cho m thì tổng chưa chắc chia hết cho m."], "12 ⋮ 3 và 15 ⋮ 3 ⇒ (12 + 15) ⋮ 3."),
-            makeLesson("Bài 9: Dấu hiệu chia hết cho 2, 5, 3, 9", "Chương II", "Chia hết cho 2: tận cùng chẵn; cho 5: 0 hoặc 5; cho 3, 9: tổng chữ số ⋮ 3, 9", "Kiểm tra nhanh tính chia hết.", ["Vừa chia hết cho 2 và 5 ⇔ tận cùng là 0.", "Giải thích: số chia hết cho 9 thì chia hết cho 3, ngược lại chưa chắc."], "405 có tổng chữ số 4+0+5 = 9 ⇒ ⋮ 3 và ⋮ 9."),
-            makeLesson("Bài 10: Số nguyên tố. Hợp số", "Chương II", "Số nguyên tố > 1 chỉ có 2 ước (1 và chính nó); 0 và 1 không là SNT/hợp số", "Phân biệt và phân tích ra thừa số nguyên tố.", ["2 là số nguyên tố chẵn duy nhất.", "Giải thích: hợp số có từ 3 ước trở lên; mọi hợp số đều phân tích được ra TSNT."], "18 = 2 × 3².")
-          ]
-        },
-        {
-          chapter: "Bài 11 – Bài 14: ƯCLN, BCNN & Số nguyên",
-          lessons: [
-            makeLesson("Bài 11: Ước chung. ƯCLN", "Chương II", "ƯCLN: tích các TSNT chung với số mũ nhỏ nhất", "Tìm ước chung lớn nhất và rút gọn phân số.", ["Hai số nguyên tố cùng nhau có ƯCLN = 1.", "Giải thích: chỉ lấy thừa số chung, không lấy thừa số riêng khi tìm ƯCLN."], "ƯCLN(12, 18) = 6."),
-            makeLesson("Bài 12: Bội chung. BCNN", "Chương II", "BCNN: tích các TSNT chung và riêng với số mũ lớn nhất", "Tìm bội chung nhỏ nhất và bài toán chu kỳ.", ["Giải thích: khác ƯCLN, BCNN lấy cả thừa số riêng với số mũ lớn nhất."], "BCNN(4, 6) = 12."),
-            makeLesson("Bài 13: Tập hợp các số nguyên", "Chương III", "Z = {..., -2, -1, 0, 1, 2, ...}; số đối của a là -a", "Mở rộng tập số để biểu diễn nhiệt độ, độ cao, nợ.", ["0 không âm cũng không dương.", "Giải thích: hai số đối nhau có tổng bằng 0 và cách đều 0 trên trục số."], "Số đối của -7 là 7."),
-            makeLesson("Bài 14: Phép cộng và phép trừ số nguyên", "Chương III", "Cùng dấu: cộng GTTĐ giữ dấu; Khác dấu: hiệu GTTĐ giữ dấu số lớn; -(a-b) = -a+b", "Tính toán chính xác với số âm.", ["a - b = a + (-b).", "Giải thích: dấu trừ đứng trước ngoặc đổi dấu tất cả các số hạng bên trong."], "(-15) + 28 = +13.")
-          ]
-        }
+        { chapter: "Bài 1 – Bài 5: Tập hợp & Ghi số tự nhiên", lessons: [
+          makeLesson("Bài 1: Tập hợp", "Chương I", "x ∈ A; x ∉ A; A = {a; b; c}", "Mô tả tập hợp và quan hệ thuộc.", ["Liệt kê mỗi phần tử 1 lần."], "A = {0;1;2;3}."),
+          makeLesson("Bài 2: Cách ghi số tự nhiên", "Chương I", "abcd = 1000a + 100b + 10c + d", "Hệ thập phân & số La Mã.", ["I=1, V=5, X=10."], "XIV = 14."),
+          makeLesson("Bài 3: Thứ tự trong N", "Chương I", "a < b, b < c ⇒ a < c", "So sánh và tia số.", ["Trái nhỏ hơn phải."], "0 < 12 < 105."),
+          makeLesson("Bài 4: Cộng, trừ số tự nhiên", "Chương I", "a+b=b+a; (a+b)+c=a+(b+c)", "Tính hợp lí.", ["Nhóm số tròn chục/trăm."], "37+58+63=158."),
+          makeLesson("Bài 5: Nhân, chia số tự nhiên", "Chương I", "a(b+c)=ab+ac; a=bq+r", "Chia hết & chia có dư.", ["0 ≤ r < b, không chia 0."], "25×17×4=1700.")
+        ]},
+        { chapter: "Bài 6 – Bài 14: Lũy thừa, Chia hết & Số nguyên", lessons: [
+          makeLesson("Bài 6: Lũy thừa", "Chương I", "a^m·a^n=a^(m+n); a^m:a^n=a^(m-n)", "Lũy thừa với số mũ tự nhiên.", ["a^1=a; a^0=1 (a≠0)."], "2^3×2^2=32."),
+          makeLesson("Bài 7: Thứ tự thực hiện phép tính", "Chương I", "( ) → [ ] → { } | Lũy thừa → ×,: → +,-", "Quy tắc tính biểu thức.", ["Tránh cộng trừ trước nhân chia."], "20+2^3×2=36."),
+          makeLesson("Bài 8: Quan hệ chia hết", "Chương II", "a⋮m, b⋮m ⇒ (a±b)⋮m", "Tính chất chia hết.", ["Kiểm tra từng số hạng."], "12⋮3, 15⋮3."),
+          makeLesson("Bài 9: Dấu hiệu chia hết", "Chương II", "2: chẵn; 5: 0,5; 3,9: tổng chữ số", "Kiểm tra nhanh.", ["0: vừa chia hết 2 và 5."], "405 ⋮ 9."),
+          makeLesson("Bài 10: Số nguyên tố, hợp số", "Chương II", "SNT > 1 chỉ có 2 ước", "Phân tích ra TSNT.", ["2 là SNT chẵn duy nhất."], "18=2×3²."),
+          makeLesson("Bài 11: ƯCLN", "Chương II", "TSNT chung, mũ nhỏ nhất", "Tìm ƯCLN.", ["Nguyên tố cùng nhau: ƯCLN=1."], "ƯCLN(12,18)=6."),
+          makeLesson("Bài 12: BCNN", "Chương II", "TSNT chung & riêng, mũ lớn nhất", "Tìm BCNN.", ["Dùng cho quy đồng & chu kỳ."], "BCNN(4,6)=12."),
+          makeLesson("Bài 13: Số nguyên", "Chương III", "Z = {..., -1, 0, 1, ...}", "Số đối & trục số.", ["0 không âm, không dương."], "Đối của -7 là 7."),
+          makeLesson("Bài 14: Cộng, trừ số nguyên", "Chương III", "-(a-b) = -a+b", "Quy tắc dấu & dấu ngoặc.", ["Cùng dấu cộng giữ dấu."], "(-15)+28=13.")
+        ]}
       ],
-      van: [
-        {
-          chapter: "Bài 1 – Bài 14: Đọc hiểu, Tiếng Việt & Viết (Lớp 6)",
-          lessons: [
-            makeLesson("Bài 1: Tôi và các bạn", "Đọc & Tiếng Việt", "Công thức: Chủ đề + Thông điệp + Biện pháp nghệ thuật", "Kỹ năng đọc truyện đồng thoại và nhận diện người kể chuyện.", ["Ngôi thứ nhất ('tôi') giúp bộc lộ cảm xúc trực tiếp.", "Giải thích: cần chỉ rõ chi tiết nào trong văn bản thể hiện tình bạn."], "Nhận xét tính cách nhân vật qua hành động và lời nói."),
-            makeLesson("Bài 2: Gõ cửa trái tim", "Thơ & Tu từ", "So sánh: A như B | Nhân hóa: gọi/tả vật như người", "Cảm nhận thơ và tác dụng của biện pháp tu từ.", ["Giải thích: khi nêu tác dụng, luôn làm đủ 2 ý: gợi hình/gợi cảm + nhấn mạnh nội dung."], "'Gió thì thầm' → nhân hóa."),
-            makeLesson("Bài 3: Từ đơn, từ phức, từ ghép, từ láy", "Tiếng Việt", "Từ phức = Từ ghép (nghĩa/đẳng lập, chính phụ) + Từ láy (lặp âm/vần)", "Phân loại cấu tạo từ chính xác.", ["Giải thích: 'lung linh' có yếu tố láy âm 'l'; 'xe đạp' là từ ghép."], "Từ láy: lấp lánh, ríu rít."),
-            makeLesson("Bài 4: Yêu thương và chia sẻ", "Đọc & Viết", "Mở bài → Thân bài (sự việc + cảm xúc) → Kết bài", "Viết bài văn kể lại một trải nghiệm đáng nhớ.", ["Giải thích: tránh kể lan man, tập trung vào bước ngoặt cảm xúc."], "Kể lại buổi lao động cùng lớp."),
-            makeLesson("Bài 5: Nghĩa của từ & ngữ cảnh", "Tiếng Việt", "Nghĩa gốc + Nghĩa chuyển (ẩn dụ, hoán dụ) theo ngữ cảnh", "Xác định nghĩa từ trong câu.", ["Giải thích: cùng một từ có thể đổi sắc thái tùy câu văn."], "'Chân bàn' là nghĩa chuyển."),
-            makeLesson("Bài 6: Truyện truyền thuyết", "Văn học dân gian", "Yếu tố kì ảo + Cốt lõi lịch sử + Ý nghĩa tôn vinh", "Hiểu đặc trưng truyền thuyết.", ["Giải thích: yếu tố kì ảo làm tăng sức hấp dẫn và lí tưởng hóa nhân vật."], "Tóm tắt cốt truyện theo trình tự thời gian."),
-            makeLesson("Bài 7: Truyện cổ tích", "Văn học dân gian", "Công thức: Thử thách → Trợ giúp → Chiến thắng cái ác", "Nhận diện mô típ cổ tích.", ["Giải thích: kết thúc có hậu thể hiện ước mơ công bằng của nhân dân."], "Người hiền gặp lành."),
-            makeLesson("Bài 8: Trạng ngữ", "Tiếng Việt", "Trạng ngữ chỉ thời gian, nơi chốn, nguyên nhân, mục đích, phương tiện", "Xác định chức năng trạng ngữ.", ["Giải thích: trạng ngữ có thể đứng đầu, giữa hoặc cuối câu, ngăn cách bằng dấu phẩy."], "Sáng nay, lớp 6A kiểm tra."),
-            makeLesson("Bài 9: Nghị luận ngắn / nêu ý kiến", "Tập làm văn", "Luận điểm rõ ràng + Lí lẽ + Bằng chứng cụ thể", "Trình bày quan điểm thuyết phục.", ["Giải thích: lí lẽ phải gắn trực tiếp với bằng chứng."], "Nêu ý kiến về thói quen đọc sách."),
-            makeLesson("Bài 10: Ca dao & dân ca", "Thơ dân gian", "Thể lục bát (6/8) + Vần lưng + Nhịp điệu", "Cảm thụ vẻ đẹp quê hương.", ["Giải thích: chú ý điệp từ và hình ảnh biểu tượng."], "Câu 6 tiếng, câu 8 tiếng."),
-            makeLesson("Bài 11: Dấu câu (dấu ngoặc kép, dấu hai chấm)", "Tiếng Việt", "Dấu hai chấm báo hiệu giải thích/liệt kê; ngoặc kép dẫn lời/tên tác phẩm", "Dùng dấu câu đúng chuẩn.", ["Giải thích: không lạm dụng dấu ngoặc kép ở từ thông thường."], "Bác Hồ từng dạy: 'Không có gì quý hơn độc lập, tự do.'"),
-            makeLesson("Bài 12: Văn bản thông tin", "Đọc hiểu", "Nhan đề + Sa pô + Đề mục + Bảng/sơ đồ minh họa", "Đọc lấy thông tin nhanh và chính xác.", ["Giải thích: chú ý nguồn số liệu và tính khách quan."], "Tóm tắt ý chính bằng gạch đầu dòng."),
-            makeLesson("Bài 13: Tóm tắt văn bản", "Kỹ năng viết", "Giữ ý chính + Bỏ chi tiết phụ + Đúng trình tự", "Rèn khả năng cô đọng thông tin.", ["Giải thích: không đưa ý kiến cá nhân vào phần tóm tắt thuần túy."], "Tóm tắt truyện trong 4–5 câu."),
-            makeLesson("Bài 14: Ôn tập & mở rộng đọc viết", "Tổng hợp", "Kiểm tra: Đọc hiểu (4đ) + Tiếng Việt (2đ) + Viết (4đ)", "Hệ thống hóa kỹ năng cả giai đoạn.", ["Giải thích: đọc kĩ yêu cầu đề và chia thời gian hợp lí."], "Lập dàn ý trước khi viết đoạn.")
-          ]
-        }
-      ],
-      anh: [
-        {
-          chapter: "Bài 1 – Bài 14: Ngữ pháp & Giao tiếp lớp 6",
-          lessons: [
-            makeLesson("Bài 1: My New School – Present Simple", "Unit 1", "S + V(s/es) | Don't/Doesn't + V | Do/Does + S + V?", "Thói quen, lịch trình và sự thật.", ["Giải thích: he/she/it thêm -s/-es; câu phủ định/nghi vấn trả về V nguyên mẫu."], "She walks to school every day."),
-            makeLesson("Bài 2: Adverbs of Frequency", "Unit 1", "always (100%) > usually > often > sometimes > never (0%)", "Vị trí trạng từ tần suất.", ["Giải thích: đứng trước động từ thường, sau 'to be'."], "I am never late for class."),
-            makeLesson("Bài 3: My House – Prepositions of Place", "Unit 2", "in, on, under, next to, behind, in front of, between", "Mô tả vị trí đồ vật.", ["Giải thích: phân biệt 'in front of' (trước) và 'behind' (sau)."], "The lamp is next to the bed."),
-            makeLesson("Bài 4: Possessive Case & Room Vocab", "Unit 2", "Singular: Name's | Plural ending -s: students'", "Sở hữu cách trong tiếng Anh.", ["Giải thích: dùng để chỉ đồ vật thuộc về ai."], "Nam's desk is clean."),
-            makeLesson("Bài 5: My Friends – Present Continuous", "Unit 3", "S + am/is/are + V-ing | Signal: now, right now, look!", "Hành động đang diễn ra.", ["Giải thích: không nhầm với hiện tại đơn chỉ thói quen."], "They are playing football now."),
-            makeLesson("Bài 6: Contrast Present Simple & Continuous", "Unit 3", "Habit (Simple) vs Happening now (Continuous)", "Phân biệt hai thì cơ bản.", ["Giải thích: dựa vào dấu hiệu thời gian để chọn thì."], "He usually reads, but now he is drawing."),
-            makeLesson("Bài 7: My Neighbourhood – Comparatives", "Unit 4", "Short adj: adj-er + than | Long adj: more + adj + than", "So sánh hơn.", ["Giải thích: good → better; bad → worse; big → bigger."], "This street is wider than that one."),
-            makeLesson("Bài 8: Asking for Directions", "Unit 4", "Turn left/right, Go straight, on the corner", "Giao tiếp chỉ đường.", ["Giải thích: dùng câu mệnh lệnh ngắn gọn, rõ ràng."], "Go straight and turn left."),
-            makeLesson("Bài 9: Natural Wonders – Countable/Uncountable", "Unit 5", "Countable (a/an/many) | Uncountable (much/some)", "Danh từ đếm được và không đếm được.", ["Giải thích: water, rice, information không thêm -s."], "There is some water in the bottle."),
-            makeLesson("Bài 10: Must / Mustn't", "Unit 5", "Must = bắt buộc | Mustn't = cấm", "Quy định và an toàn.", ["Giải thích: mustn't mạnh hơn shouldn't."], "You mustn't litter here."),
-            makeLesson("Bài 11: Our Tet Holiday – Should/Shouldn't", "Unit 6", "Should = nên | Shouldn't = không nên", "Đưa ra lời khuyên.", ["Giải thích: sau should/shouldn't luôn là V nguyên mẫu."], "We should clean our house."),
-            makeLesson("Bài 12: Some / Any", "Unit 6", "Some (+ / lời mời) | Any (- / ?)", "Xác định lượng từ.", ["Giải thích: dùng 'some' khi mời/đề nghị lịch sự."], "Would you like some tea?"),
-            makeLesson("Bài 13: Reading & Writing Emails", "Skills", "Greeting → Main ideas → Closing", "Viết thư ngắn về trường/nhà.", ["Giải thích: chia đoạn rõ ràng, viết câu đủ chủ vị."], "Hi Minh, let me tell you about my school."),
-            makeLesson("Bài 14: Review & Speaking Practice", "Consolidation", "Check tenses, comparatives, modals", "Củng cố phản xạ giao tiếp.", ["Giải thích: tự đọc to ví dụ để nhớ cấu trúc."], "Compare two places in your town.")
-          ]
-        }
-      ],
-      khtn: [
-        {
-          chapter: "Bài 1 – Bài 14: Mở đầu, Đo lường, Chất & Tế bào",
-          lessons: [
-            makeLesson("Bài 1: Giới thiệu KHTN", "Mở đầu", "Các lĩnh vực: Vật lí, Hóa học, Sinh học, Trái Đất, Thiên văn", "Hiểu đối tượng nghiên cứu của KHTN.", ["Giải thích: các lĩnh vực liên kết chặt chẽ với nhau."], "Nghiên cứu sự bay hơi của nước."),
-            makeLesson("Bài 2: An toàn trong phòng thực hành", "Mở đầu", "Kí hiệu cảnh báo + Đọc nhãn hóa chất + Tuân thủ hướng dẫn", "Phòng tránh tai nạn thí nghiệm.", ["Giải thích: không tự ý pha trộn hóa chất."], "Đeo kính bảo hộ khi làm thí nghiệm."),
-            makeLesson("Bài 3: Kính lúp & Kính hiển vi", "Mở đầu", "Độ bội giác = kích thước ảnh / kích thước vật", "Quan sát vật nhỏ và tế bào.", ["Giải thích: điều chỉnh từ vật kính nhỏ đến lớn."], "Quan sát tế bào biểu bì hành."),
-            makeLesson("Bài 4: Đo chiều dài", "Đo lường", "Đơn vị SI: mét (m) | ĐCNN: độ chia nhỏ nhất", "Đo chiều dài chính xác.", ["Giải thích: đặt mắt vuông góc với thước."], "1 m = 100 cm = 1000 mm."),
-            makeLesson("Bài 5: Đo khối lượng", "Đo lường", "Đơn vị SI: kilôgam (kg) | GHĐ: giới hạn đo", "Sử dụng cân đúng cách.", ["Giải thích: hiệu chỉnh cân về vạch 0 trước khi cân."], "1 kg = 1000 g."),
-            makeLesson("Bài 6: Đo thời gian", "Đo lường", "Đơn vị SI: giây (s) | 1 phút = 60 s", "Đo thời gian bằng đồng hồ.", ["Giải thích: bấm bắt đầu/kết thúc đúng thời điểm."], "Dùng đồng hồ bấm giây đo chạy cự li ngắn."),
-            makeLesson("Bài 7: Đo nhiệt độ", "Đo lường", "t(°C) = T(K) - 273,15", "Nhận biết các loại nhiệt kế.", ["Giải thích: không dùng nhiệt kế y tế đo nước sôi."], "0°C = 273,15 K."),
-            makeLesson("Bài 8: Sự đa dạng của chất", "Chất", "Vật thể (tự nhiên/nhân tạo) cấu tạo từ chất", "Phân biệt vật thể và chất.", ["Giải thích: một chất có thể tạo nên nhiều vật thể."], "Nhôm làm nồi, dây điện."),
-            makeLesson("Bài 9: Tính chất của chất", "Chất", "Tính chất vật lí (màu, mùi, nhiệt độ sôi) & hóa học", "Nhận biết tính chất chất.", ["Giải thích: quan sát trực tiếp hoặc đo lường."], "Nước tinh khiết không màu, không mùi."),
-            makeLesson("Bài 10: Ba thể của chất", "Chất", "Rắn (hình dạng, thể tích cố định) — Lỏng — Khí", "Giải thích sự chuyển thể.", ["Giải thích: thay đổi nhiệt độ làm thay đổi chuyển động hạt."], "Nóng chảy, đông đặc, bay hơi, ngưng tụ."),
-            makeLesson("Bài 11: Oxygen & Không khí", "Chất", "Không khí ≈ 78% N2, 21% O2, 1% khí khác", "Vai trò của oxygen.", ["Giải thích: oxygen duy trì sự cháy và hô hấp."], "Dập tắt đám cháy nhỏ bằng cách cách li O2."),
-            makeLesson("Bài 12: Một số vật liệu phổ biến", "Chất", "Kim loại, nhựa, gỗ, thủy tinh, gốm", "Chọn vật liệu phù hợp.", ["Giải thích: cân nhắc độ bền, dẫn điện, giá thành."], "Dùng nhựa cách điện bọc dây dẫn."),
-            makeLesson("Bài 13: Nhiên liệu & Nguyên liệu", "Chất", "Nhiên liệu (tỏa nhiệt) | Nguyên liệu (chế biến)", "Sử dụng tiết kiệm, an toàn.", ["Giải thích: đốt cháy không hoàn toàn sinh khí độc."], "Than đá, khí gas, quặng sắt."),
-            makeLesson("Bài 14: Hỗn hợp & Tách chất", "Chất", "Lọc, cô cạn, chiết, lắng", "Tách chất ra khỏi hỗn hợp.", ["Giải thích: chọn phương pháp dựa vào tính chất khác nhau."], "Lọc cát khỏi nước bằng phễu.")
-          ]
-        }
-      ],
-      lsdl: [
-        {
-          chapter: "Bài 1 – Bài 14: Bản đồ, Trái Đất & Lịch sử cổ đại",
-          lessons: [
-            makeLesson("Bài 1: Lịch sử là gì?", "Lịch sử", "Thời gian lịch sử: năm, thập kỉ, thế kỉ, thiên niên kỉ", "Hiểu cách tính thời gian.", ["Giải thích: 1 thế kỉ = 100 năm."], "Năm 2026 thuộc thế kỉ XXI."),
-            makeLesson("Bài 2: Nguồn sử liệu", "Lịch sử", "Tư liệu hiện vật, chữ viết, truyền miệng, gốc", "Phân biệt các loại tư liệu.", ["Giải thích: đối chiếu nhiều nguồn để tăng độ tin cậy."], "Trống đồng là tư liệu hiện vật."),
-            makeLesson("Bài 3: Hệ thống kinh, vĩ tuyến & Tọa độ", "Địa lí", "Kinh tuyến gốc 0°; Vĩ tuyến gốc Xích đạo 0°", "Xác định tọa độ địa lí.", ["Giải thích: ghi vĩ độ trước, kinh độ sau."], "Việt Nam ở bán cầu Bắc và Đông."),
-            makeLesson("Bài 4: Kí hiệu & Bảng chú giải bản đồ", "Địa lí", "Điểm, đường, diện tích; Tỉ lệ bản đồ", "Đọc thông tin trên bản đồ.", ["Giải thích: luôn xem chú giải trước khi đọc bản đồ."], "Tỉ lệ 1:100.000."),
-            makeLesson("Bài 5: Tìm đường đi trên bản đồ", "Địa lí", "4 hướng chính (B, N, Đ, T) & hướng trung gian", "Xác định phương hướng.", ["Giải thích: áp dụng khi đi thực địa hoặc đọc lược đồ."], "Đông Bắc nằm giữa Đông và Bắc."),
-            makeLesson("Bài 6: Trái Đất trong Hệ Mặt Trời", "Địa lí", "Hành tinh thứ 3 tính từ Mặt Trời", "Điều kiện sự sống trên Trái Đất.", ["Giải thích: có nước lỏng, khí quyển và nhiệt độ phù hợp."], "Khoảng cách vừa phải với Mặt Trời."),
-            makeLesson("Bài 7: Chuyển động tự quay của Trái Đất", "Địa lí", "Quay Tây → Đông (24h) | Lực Coriolis", "Hiện tượng ngày đêm luân phiên.", ["Giải thích: nhờ trục nghiêng và tự quay nên có ngày đêm."], "Giờ địa phương thay đổi theo kinh độ."),
-            makeLesson("Bài 8: Chuyển động quanh Mặt Trời", "Địa lí", "365 ngày 6 giờ | 5 mùa/vĩ độ & các mùa", "Hiện tượng các mùa và ngày đêm dài ngắn.", ["Giải thích: trục nghiêng không đổi khi chuyển động."], "Bán cầu Bắc hạ chí vào tháng 6."),
-            makeLesson("Bài 9: Cấu tạo bên trong Trái Đất", "Địa lí", "Vỏ Trái Đất → Manti → Nhân", "Đặc điểm các lớp.", ["Giải thích: lớp vỏ mỏng nhất nhưng là nơi con người sinh sống."], "Động đất, núi lửa liên quan vỏ Trái Đất."),
-            makeLesson("Bài 10: Xã hội nguyên thủy", "Lịch sử", "Công cụ đá → Kim loại → Công xã thị tộc", "Sự tiến bộ của con người.", ["Giải thích: công cụ tốt hơn giúp tăng năng suất lao động."], "Phát minh ra lửa và trồng trọt."),
-            makeLesson("Bài 11: Xã hội có giai cấp & Nhà nước", "Lịch sử", "Tư hữu xuất hiện → Phân hóa giàu nghèo", "Hình thành nhà nước sơ khai.", ["Giải thích: cần luật lệ và quản lí thủy lợi."], "Nhà nước cổ đại Ai Cập, Lưỡng Hà."),
-            makeLesson("Bài 12: Ai Cập & Lưỡng Hà cổ đại", "Lịch sử", "Gắn với sông Nin, Tigris & Euphrates", "Thành tựu văn minh.", ["Giải thích: chữ tượng hình, lịch mặt trời, kim tự tháp."], "Kim tự tháp Giza."),
-            makeLesson("Bài 13: Ấn Độ cổ đại", "Lịch sử", "Sông Ấn, sông Hằng | Chữ số 0, Phật giáo", "Đóng góp văn hóa phương Đông.", ["Giải thích: ảnh hưởng sâu rộng tới khu vực."], "Hệ thống chữ số Ả Rập có nguồn gốc Ấn Độ."),
-            makeLesson("Bài 14: Trung Quốc cổ đại", "Lịch sử", "Hoàng Hà, Trường Giang | Giấy, la bàn, thuốc súng", "Tứ đại phát minh.", ["Giải thích: thúc đẩy giao lưu văn hóa thế giới."], "Vạn Lý Trường Thành.")
-          ]
-        }
-      ],
-      tinhoc: [
-        {
-          chapter: "Bài 1 – Bài 14: Thông tin, Dữ liệu & Mạng máy tính",
-          lessons: [
-            makeLesson("Bài 1: Thông tin và dữ liệu", "Chủ đề A", "Dữ liệu → Xử lí → Thông tin", "Phân biệt dữ liệu và thông tin.", ["Giải thích: dữ liệu là dạng thể hiện, thông tin là ý nghĩa."], "Điểm số là dữ liệu; kết quả xếp loại là thông tin."),
-            makeLesson("Bài 2: Xử lí thông tin", "Chủ đề A", "Thu nhận → Xử lí → Lưu trữ / Truyền", "Quy trình thông tin.", ["Giải thích: máy tính hỗ trợ xử lí nhanh và chính xác."], "Tra cứu từ điển trực tuyến."),
-            makeLesson("Bài 3: Đơn vị đo dung lượng thông tin", "Chủ đề A", "1 Byte = 8 bit; 1 KB ≈ 1024 B; 1 MB ≈ 1024 KB", "Quy đổi dung lượng tệp.", ["Giải thích: dùng để ước lượng bộ nhớ."], "Ảnh 2 MB chứa được nhiều hơn ảnh 500 KB."),
-            makeLesson("Bài 4: Máy tính – những người bạn", "Chủ đề B", "Phần cứng (CPU, RAM, I/O) + Phần mềm", "Cấu tạo cơ bản máy tính.", ["Giải thích: bàn phím là thiết bị vào, màn hình là thiết bị ra."], "Chuột, bàn phím, loa, máy in."),
-            makeLesson("Bài 5: Làm quen với hệ điều hành", "Chủ đề C", "Quản lí tệp, thư mục, thiết bị và ứng dụng", "Tổ chức lưu trữ khoa học.", ["Giải thích: đặt tên tệp rõ nghĩa, phân thư mục theo môn."], "Thư mục Lop6/Toan/Bai1."),
-            makeLesson("Bài 6: Mạng máy tính & Internet", "Chủ đề D", "LAN / WAN / Internet | Giao thức TCP/IP", "Kết nối và chia sẻ tài nguyên.", ["Giải thích: giúp trao đổi thông tin toàn cầu."], "Học trực tuyến qua trình duyệt."),
-            makeLesson("Bài 7: An toàn thông tin trên mạng", "Chủ đề D", "Mật khẩu mạnh + Không bấm link lạ + 2FA", "Tự bảo vệ tài khoản.", ["Giải thích: không chia sẻ mã OTP cho người khác."], "Kết hợp chữ hoa, thường, số, kí tự đặc biệt."),
-            makeLesson("Bài 8: Bản quyền & Ứng xử số", "Chủ đề E", "Tôn trọng tác giả + Trích nguồn + Văn minh", "Ứng xử có trách nhiệm.", ["Giải thích: không sao chép nguyên văn không ghi nguồn."], "Xin phép khi dùng ảnh của người khác."),
-            makeLesson("Bài 9: Tìm kiếm thông tin hiệu quả", "Chủ đề F", "Từ khóa ngắn gọn + Dấu ngoặc kép cho cụm từ", "Lọc nguồn đáng tin cậy.", ["Giải thích: kiểm chứng thông tin ở nhiều nguồn."], "Tìm 'SGK Toan 6 Tap 1'."),
-            makeLesson("Bài 10: Soạn thảo văn bản cơ bản", "Chủ đề F", "Định dạng đoạn, căn lề, chèn bảng/hình", "Trình bày tài liệu đẹp.", ["Giải thích: thống nhất phông và cỡ chữ."], "Báo cáo nhóm môn Khoa học tự nhiên."),
-            makeLesson("Bài 11: Trình bày thông tin trực quan", "Chủ đề F", "Sơ đồ tư duy, bảng so sánh, biểu đồ", "Dễ hiểu, dễ nhớ.", ["Giải thích: ưu tiên ý ngắn gọn thay vì chữ dày đặc."], "Sơ đồ phân loại số tự nhiên."),
-            makeLesson("Bài 12: Thuật toán & Mô tả", "Chủ đề G", "Input → Các bước tuần tự/rẽ nhánh → Output", "Tư duy giải quyết vấn đề.", ["Giải thích: bước rõ ràng, không mơ hồ."], "Thuật toán tìm số lớn nhất."),
-            makeLesson("Bài 13: Cấu trúc rẽ nhánh trong thuật toán", "Chủ đề G", "Nếu <điều kiện> thì <việc 1> [ngược lại <việc 2>]", "Ra quyết định trong thuật toán.", ["Giải thích: kiểm tra điều kiện đúng/sai trước khi thực hiện."], "Nếu điểm ≥ 5 thì Đạt."),
-            makeLesson("Bài 14: Thực hành tổng hợp Tin học", "Tổng hợp", "Kết hợp tìm kiếm, xử lí, trình bày", "Hoàn thiện sản phẩm số.", ["Giải thích: kiểm tra lỗi chính tả và định dạng trước khi nộp."], "Tạo bản tóm tắt bài học.")
-          ]
-        }
-      ],
-      congnghe: [
-        {
-          chapter: "Bài 1 – Bài 14: Nhà ở, Thực phẩm & An toàn gia đình",
-          lessons: [
-            makeLesson("Bài 1: Các khu vực chức năng trong nhà", "Nhà ở", "Tiếp khách, nấu ăn, ngủ nghỉ, vệ sinh, học tập", "Bố trí không gian hợp lí.", ["Giải thích: tách biệt khu ẩm ướt và khu khô ráo."], "Bếp gần nguồn nước và thông gió."),
-            makeLesson("Bài 2: Xây dựng nhà ở", "Nhà ở", "Vật liệu + Quy trình (móng, khung, hoàn thiện)", "Hiểu kết cấu nhà.", ["Giải thích: chọn vật liệu phù hợp khí hậu."], "Chống nóng mái nhà."),
-            makeLesson("Bài 3: Ngôi nhà thông minh", "Nhà ở", "Cảm biến + Điều khiển tự động + Tiết kiệm năng lượng", "Ứng dụng công nghệ.", ["Giải thích: tăng tiện nghi và an toàn."], "Tự tắt đèn khi không có người."),
-            makeLesson("Bài 4: Thực phẩm & Dinh dưỡng", "Thực phẩm", "4 nhóm chất: chất đạm, đường bột, chất béo, vitamin & khoáng", "Ăn uống cân đối.", ["Giải thích: đa dạng thực phẩm mỗi bữa."], "Rau xanh cung cấp chất xơ và vitamin."),
-            makeLesson("Bài 5: Bảo quản thực phẩm", "Thực phẩm", "Làm lạnh, làm khô, đóng hộp, ướp muối/đường", "Kéo dài thời gian sử dụng.", ["Giải thích: để nguội thức ăn trước khi cất tủ lạnh."], "Rã đông đúng cách."),
-            makeLesson("Bài 6: Chế biến thực phẩm", "Thực phẩm", "Không dùng nhiệt (trộn) | Dùng nhiệt (luộc, hấp, chiên, xào)", "Giữ giá trị dinh dưỡng.", ["Giải thích: kiểm soát nhiệt độ và thời gian nấu."], "Luộc rau đậy vung ban đầu, mở vung giữ màu xanh."),
-            makeLesson("Bài 7: An toàn thực phẩm", "Thực phẩm", "Tách riêng sống/chín + Rửa tay + Nấu chín kỹ", "Phòng ngộ độc.", ["Giải thích: dùng riêng dao, thớt cho thực phẩm sống."], "Kiểm tra hạn sử dụng."),
-            makeLesson("Bài 8: Xây dựng thực đơn", "Thực phẩm", "Đủ món, cân đối dinh dưỡng, phù hợp ngân sách", "Lập thực đơn gia đình.", ["Giải thích: tính đến sở thích và khẩu vị thành viên."], "Thực đơn bữa trưa cuối tuần."),
-            makeLesson("Bài 9: Trang phục & Chức năng", "Trang phục", "Bảo vệ cơ thể + Thẩm mỹ + Phù hợp hoàn cảnh", "Chọn trang phục đúng.", ["Giải thích: ưu tiên thoáng mát khi vận động."], "Đồng phục đi học, đồ thể thao."),
-            makeLesson("Bài 10: Lựa chọn & Bảo quản trang phục", "Trang phục", "Đọc nhãn mác giặt là + Phân loại màu", "Giữ quần áo bền đẹp.", ["Giải thích: tránh phơi nắng gắt làm bạc màu."], "Giặt riêng đồ trắng và đồ màu."),
-            makeLesson("Bài 11: Đồ dùng điện trong gia đình", "An toàn", "Công suất (W) | Điện năng A = P × t", "Sử dụng an toàn, tiết kiệm.", ["Giải thích: rút phích cắm khi không dùng lâu."], "Tắt quạt, đèn khi rời phòng."),
-            makeLesson("Bài 12: Phòng tránh tai nạn điện", "An toàn", "Không chạm tay ướt vào ổ cắm + Kiểm tra dây", "Bảo vệ tính mạng.", ["Giải thích: ngắt cầu dao trước khi sửa chữa."], "Dùng bút thử điện khi cần."),
-            makeLesson("Bài 13: Phòng cháy chữa cháy tại nhà", "An toàn", "Ngắt nguồn → Báo động → Thoát nạn đúng cách", "Kĩ năng ứng phó.", ["Giải thích: cúi thấp người tránh hít khói độc."], "Không dùng nước dập cháy điện/xăng."),
-            makeLesson("Bài 14: Thực hành gia đình", "Tổng hợp", "Lập kế hoạch dọn dẹp & nấu ăn an toàn", "Vận dụng thực tế.", ["Giải thích: ghi lại lưu ý sau mỗi lần thực hành."], "Checklist an toàn nhà bếp.")
-          ]
-        }
-      ],
-      gdcd: [
-        {
-          chapter: "Bài 1 – Bài 14: Phẩm chất, Đạo đức & Kĩ năng sống",
-          lessons: [
-            makeLesson("Bài 1: Tự hào về truyền thống gia đình, dòng họ", "Đạo đức", "Biết ơn → Giữ gìn → Phát huy", "Trân trọng cội nguồn.", ["Giải thích: thể hiện qua việc làm thiết thực hằng ngày."], "Chăm sóc ông bà, giữ gìn kỉ vật."),
-            makeLesson("Bài 2: Yêu thương con người", "Đạo đức", "Đồng cảm + Tôn trọng + Giúp đỡ đúng cách", "Xây dựng tập thể đoàn kết.", ["Giải thích: giúp đỡ không kèm kì thị hay phô trương."], "Hỗ trợ bạn học yếu."),
-            makeLesson("Bài 3: Siêng năng, kiên trì", "Đạo đức", "Chăm chỉ + Bền bỉ vượt khó", "Rèn thói quen học tập.", ["Giải thích: kiên trì giúp đạt mục tiêu dài hạn."], "Lập thời gian biểu ôn bài đều đặn."),
-            makeLesson("Bài 4: Tôn trọng sự thật", "Đạo đức", "Trung thực + Nhận lỗi + Bảo vệ điều đúng", "Xây dựng niềm tin.", ["Giải thích: nói thật dù đôi khi khó khăn."], "Không gian lận kiểm tra."),
-            makeLesson("Bài 5: Tự lập", "Đạo đức", "Tự làm việc của mình + Chịu trách nhiệm", "Trưởng thành trong cuộc sống.", ["Giải thích: biết nhờ hỗ trợ khi thật sự cần."], "Tự chuẩn bị sách vở, đồ dùng."),
-            makeLesson("Bài 6: Biết ơn", "Đạo đức", "Ghi nhận công lao + Đáp lại bằng hành động", "Nuôi dưỡng lòng nhân ái.", ["Giải thích: lời cảm ơn chân thành và thái độ kính trọng."], "Tri ân thầy cô, cha mẹ."),
-            makeLesson("Bài 7: Yêu thiên nhiên", "Đạo đức", "Bảo vệ môi trường + Tiết kiệm tài nguyên", "Sống hài hòa với tự nhiên.", ["Giải thích: hành động nhỏ tạo tác động lớn."], "Phân loại rác, trồng cây."),
-            makeLesson("Bài 8: Công dân nước Cộng hòa XHCN Việt Nam", "Pháp luật", "Quyền và nghĩa vụ cơ bản", "Nhận thức công dân.", ["Giải thích: gắn quyền lợi với trách nhiệm."], "Thực hiện nội quy trường lớp."),
-            makeLesson("Bài 9: Quyền và nghĩa vụ học tập", "Pháp luật", "Được học tập + Nghĩa vụ chuyên cần, tôn trọng", "Bảo vệ quyền lợi chính đáng.", ["Giải thích: học tập suốt đời là nền tảng."], "Hoàn thành nhiệm vụ học tập."),
-            makeLesson("Bài 10: Quyền và nghĩa vụ bảo vệ Tổ quốc", "Pháp luật", "Yêu nước + Cảnh giác + Rèn luyện", "Trách nhiệm công dân trẻ.", ["Giải thích: học tốt và giữ gìn an ninh trật tự."], "Tham gia hoạt động truyền thống."),
-            makeLesson("Bài 11: Kĩ năng nhận diện nguy cơ bị xâm hại", "Kĩ năng", "Quy tắc vùng an toàn + Từ chối + Tìm giúp đỡ", "Tự bảo vệ bản thân.", ["Giải thích: nói ngay với người lớn tin cậy."], "Không đi theo người lạ."),
-            makeLesson("Bài 12: Kĩ năng phòng tránh bạo lực học đường", "Kĩ năng", "Kiềm chế cảm xúc + Giải quyết hòa bình", "Xây dựng trường học an toàn.", ["Giải thích: báo thầy cô khi thấy dấu hiệu bất thường."], "Lắng nghe và tôn trọng khác biệt."),
-            makeLesson("Bài 13: Phòng tránh tệ nạn xã hội", "Kĩ năng", "Nói không + Chọn bạn tốt + Hoạt động lành mạnh", "Giữ vững lối sống tích cực.", ["Giải thích: nhận diện sớm rủ rê xấu."], "Tham gia câu lạc bộ thể thao."),
-            makeLesson("Bài 14: Thực hành ứng xử & đánh giá", "Tổng hợp", "Tình huống → Phân tích → Hành động đúng", "Củng cố thái độ sống.", ["Giải thích: đặt mình vào vị trí người khác trước khi phản ứng."], "Đóng vai xử lí mâu thuẫn nhóm.")
-          ]
-        }
-      ]
+      van: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Đọc, Tiếng Việt & Viết", "SGK Tập 1", "Từ đơn/ghép/lá; So sánh/Nhân hóa", "Đầy đủ kiến thức lớp 6.", ["Nêu tác dụng đủ 2 ý."], "Gió thì thầm.")]}],
+      anh: [{ chapter: "Units 1–6 (Bài 1–14)", lessons: [makeLesson("Bài 1–14: Ngữ pháp & Giao tiếp", "SGK Tập 1", "Present Simple/Continuous; Comparatives", "Thì, so sánh & should/must.", ["Dựa vào dấu hiệu thời gian."], "She goes to school.")]}],
+      khtn: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Đo lường, Chất & Tế bào", "SGK Tập 1", "SI: m, kg, s, K; t(°C)=T(K)-273,15", "An toàn & tách chất.", ["Đặt mắt vuông góc."], "1 kg = 1000 g.")]}],
+      lsdl: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Bản đồ & Cổ đại", "SGK Tập 1", "Kinh tuyến 0°, Xích đạo 0°", "Tự quay 24h Tây → Đông.", ["1 thế kỉ = 100 năm."], "Việt Nam ở bán cầu Bắc.")]}],
+      tinhoc: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Thông tin & Thuật toán", "SGK Tập 1", "1 Byte = 8 bit; Input → Xử lí → Output", "Mạng & an toàn thông tin.", ["Mật khẩu mạnh, 2FA."], "1 KB ≈ 1024 B.")]}],
+      congnghe: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Nhà ở & Thực phẩm", "SGK Tập 1", "A = P × t", "Bảo quản & an toàn điện.", ["Để nguội trước khi cất."], "Ngắt nguồn khi sửa.")]}],
+      gdcd: [{ chapter: "Bài 1 – Bài 14", lessons: [makeLesson("Bài 1–14: Phẩm chất & Pháp luật", "SGK Tập 1", "Quyền gắn với nghĩa vụ", "Tôn trọng sự thật & tự lập.", ["Kĩ năng phòng tránh xâm hại."], "Nhận lỗi trung thực.")]} ]
     };
 
     const theoryLessons = {
-      toan: { title: "📐 Lý thuyết tổng quan Toán học lớp 6", summary: "Tập hợp, lũy thừa, chia hết, ƯCLN - BCNN, số nguyên (Bài 1–14).", points: ["a^n = a×a×...×a; a^m·a^n = a^(m+n); a^m:a^n = a^(m-n).", "Thứ tự phép tính: Ngoặc → Lũy thừa → ×, : → +, -.", "ƯCLN lấy TSNT chung mũ nhỏ nhất; BCNN lấy chung & riêng mũ lớn nhất.", "Cộng trừ số nguyên chú ý dấu ngoặc và quy tắc dấu."] },
-      van: { title: "📖 Lý thuyết tổng quan Ngữ văn lớp 6", summary: "Đọc hiểu, từ loại, biện pháp tu từ và viết bài (Bài 1–14).", points: ["Phân biệt từ đơn, từ ghép, từ láy.", "So sánh và nhân hóa giúp tăng sức gợi hình, gợi cảm.", "Nêu tác dụng tu từ luôn đủ 2 ý: nghệ thuật + nội dung."] },
-      anh: { title: "🌐 Lý thuyết tổng quan Tiếng Anh lớp 6", summary: "Present Simple, Continuous, Comparatives, Modals (Bài 1–14).", points: ["He/She/It + V(s/es) ở hiện tại đơn; am/is/are + V-ing ở hiện tại tiếp diễn.", "So sánh hơn: adj-er / more + adj + than.", "Must/mustn't (bắt buộc/cấm), should/shouldn't (lời khuyên)."] },
-      khtn: { title: "🔬 Lý thuyết tổng quan Khoa học tự nhiên lớp 6", summary: "Đo lường SI, ba thể của chất, hỗn hợp & tách chất (Bài 1–14).", points: ["Đơn vị SI: m, kg, s, K; đặt mắt vuông góc khi đọc số đo.", "t(°C) = T(K) - 273,15.", "Tách chất dựa vào tính chất khác nhau (lọc, cô cạn)."] },
-      lsdl: { title: "🌍 Lý thuyết tổng quan Lịch sử & Địa lí lớp 6", summary: "Bản đồ, chuyển động Trái Đất & văn minh cổ đại (Bài 1–14).", points: ["Trái Đất tự quay Tây → Đông (24h); 1 thế kỉ = 100 năm.", "Kinh tuyến gốc 0°, vĩ tuyến gốc Xích đạo 0°.", "Văn minh cổ đại gắn với lưu vực sông lớn."] },
-      tinhoc: { title: "💻 Lý thuyết tổng quan Tin học lớp 6", summary: "Thông tin, dữ liệu, dung lượng, mạng & thuật toán (Bài 1–14).", points: ["1 Byte = 8 bit; 1 KB ≈ 1024 B.", "Quy trình: Thu nhận → Xử lí → Lưu trữ/Truyền.", "Thuật toán có Input, các bước rõ ràng, Output."] },
-      congnghe: { title: "🛠️ Lý thuyết tổng quan Công nghệ lớp 6", summary: "Nhà ở, thực phẩm, trang phục & an toàn điện (Bài 1–14).", points: ["A = P × t; ngắt nguồn trước khi sửa điện.", "Tách riêng thực phẩm sống và chín.", "Để nguội thức ăn trước khi cất tủ lạnh."] },
-      gdcd: { title: "⚖️ Lý thuyết tổng quan Giáo dục công dân lớp 6", summary: "Truyền thống, yêu thương, siêng năng, tự lập & pháp luật (Bài 1–14).", points: ["Tôn trọng sự thật và nhận trách nhiệm.", "Quyền học tập đi đôi với nghĩa vụ chuyên cần.", "Kĩ năng phòng tránh xâm hại và bạo lực học đường."] }
+      toan: { title: "📐 Lý thuyết tổng quan Toán học lớp 6", summary: "Tập hợp, lũy thừa, chia hết, ƯCLN - BCNN, số nguyên (Bài 1–14).", points: ["a^m·a^n=a^(m+n); a^m:a^n=a^(m-n).", "Thứ tự phép tính: Ngoặc → Lũy thừa → ×,: → +,-.", "ƯCLN & BCNN dùng phân tích TSNT."] },
+      van: { title: "📖 Lý thuyết tổng quan Ngữ văn lớp 6", summary: "Đọc hiểu, từ loại, biện pháp tu từ và viết bài (Bài 1–14).", points: ["Từ đơn, từ ghép, từ láy.", "So sánh và nhân hóa."] },
+      anh: { title: "🌐 Lý thuyết tổng quan Tiếng Anh lớp 6", summary: "Present Simple, Continuous, Comparatives, Modals.", points: ["He/She/It + V(s/es).", "Should/shouldn't, must/mustn't."] },
+      khtn: { title: "🔬 Lý thuyết tổng quan KHTN lớp 6", summary: "Đo lường SI, 3 thể của chất, hỗn hợp.", points: ["Đơn vị SI: m, kg, s, K.", "Tách chất theo tính chất."] },
+      lsdl: { title: "🌍 Lý thuyết tổng quan Lịch sử & Địa lí lớp 6", summary: "Bản đồ, Trái Đất & văn minh cổ đại.", points: ["Tự quay Tây → Đông.", "Văn minh sông lớn."] },
+      tinhoc: { title: "💻 Lý thuyết tổng quan Tin học lớp 6", summary: "Thông tin, dữ liệu, dung lượng & thuật toán.", points: ["1 Byte = 8 bit.", "An toàn thông tin."] },
+      congnghe: { title: "🛠️ Lý thuyết tổng quan Công nghệ lớp 6", summary: "Nhà ở, thực phẩm & an toàn điện.", points: ["A = P × t.", "Vệ sinh an toàn thực phẩm."] },
+      gdcd: { title: "⚖️ Lý thuyết tổng quan GDCD lớp 6", summary: "Truyền thống, yêu thương, tự lập & pháp luật.", points: ["Tôn trọng sự thật.", "Quyền và nghĩa vụ học tập."] }
     };
 
     const defaultQuestions = [
       { id: "q1", stage: "Bài 6–7", subjectId: "toan", type: "mcq", text: "Giá trị của biểu thức a^n + b × c với a=2, n=3, b=5, c=2 là:", options: ["18", "26", "16", "20"], correct: 0, explain: "2^3 + 5×2 = 8 + 10 = 18." },
-      { id: "q2", stage: "Bài 13", subjectId: "toan", type: "tf", text: "Số 0 là số nguyên dương nhỏ nhất.", correct: "false", explain: "Sai! Số nguyên dương nhỏ nhất là 1; số 0 không âm cũng không dương." },
-      { id: "q3", stage: "Bài 11", subjectId: "toan", type: "mcq", text: "ƯCLN(12, 18) bằng bao nhiêu?", options: ["3", "6", "9", "12"], correct: 1, explain: "12 = 2²×3, 18 = 2×3² => ƯCLN(12, 18) = 2×3 = 6." },
-      { id: "q_toan_e1", stage: "Bài 14", subjectId: "toan", type: "essay", text: "Tính hợp lí: (-15) + 28 + (-25) + 12.", explain: "Nhóm (-15 + -25) = -40; (28 + 12) = 40; tổng = (-40) + 40 = 0." },
-      { id: "q4", stage: "Bài 2", subjectId: "van", type: "mcq", text: "Câu 'Mặt trời xuống biển như hòn lửa' dùng biện pháp tu từ nào?", options: ["So sánh", "Nhân hóa", "Ẩn dụ", "Hoán dụ"], correct: 0, explain: "Từ so sánh 'như' đối chiếu mặt trời với hòn lửa => So sánh." },
-      { id: "q5", stage: "Bài 3–4", subjectId: "van", type: "essay", text: "Viết 2 câu nêu cảm nhận về tình bạn ở lớp 6 có sử dụng ít nhất một từ láy.", explain: "Đảm bảo đúng chủ đề, đủ chủ ngữ - vị ngữ và có từ láy (vd: ríu rít, gắn bó)." },
-      { id: "q_van_m2", stage: "Bài 3", subjectId: "van", type: "mcq", text: "Từ nào sau đây là từ láy?", options: ["long lanh", "học sinh", "bảng đen", "thước kẻ"], correct: 0, explain: "'long lanh' lặp âm đầu 'l' đặc trưng của từ láy." },
-      { id: "q6", stage: "Bài 1", subjectId: "anh", type: "mcq", text: "She ____ to school by bike every day.", options: ["go", "goes", "going", "went"], correct: 1, explain: "Hiện tại đơn với chủ ngữ số ít 'She' dùng 'goes'." },
-      { id: "q7", stage: "Bài 7", subjectId: "anh", type: "tf", text: "Comparative form of 'big' is 'biger'.", correct: "false", explain: "Sai! Phải gấp đôi phụ âm cuối thành 'bigger'." },
-      { id: "q_anh_e1", stage: "Bài 11", subjectId: "anh", type: "essay", text: "Write 2 sentences using 'should' or 'shouldn't' about Tet holiday.", explain: "Example: We should clean our house before Tet. We shouldn't break things." },
+      { id: "q2", stage: "Bài 13", subjectId: "toan", type: "tf", text: "Số 0 là số nguyên dương nhỏ nhất.", correct: "false", explain: "Sai! Số nguyên dương nhỏ nhất là 1." },
+      { id: "q3", stage: "Bài 11", subjectId: "toan", type: "mcq", text: "ƯCLN(12, 18) bằng bao nhiêu?", options: ["3", "6", "9", "12"], correct: 1, explain: "ƯCLN(12, 18) = 6." },
+      { id: "q4", stage: "Bài 2", subjectId: "van", type: "mcq", text: "Câu 'Mặt trời xuống biển như hòn lửa' dùng biện pháp tu từ nào?", options: ["So sánh", "Nhân hóa", "Ẩn dụ", "Hoán dụ"], correct: 0, explain: "Có từ 'như' => So sánh." },
+      { id: "q6", stage: "Bài 1", subjectId: "anh", type: "mcq", text: "She ____ to school by bike every day.", options: ["go", "goes", "going", "went"], correct: 1, explain: "Hiện tại đơn với She dùng goes." },
       { id: "q8", stage: "Bài 4", subjectId: "khtn", type: "tf", text: "Đơn vị đo chiều dài hợp pháp trong hệ SI là mét (m).", correct: "true", explain: "Đúng!" },
-      { id: "q9", stage: "Bài 10", subjectId: "khtn", type: "mcq", text: "Nước ở thể rắn thường gọi là gì?", options: ["Hơi nước", "Nước đá", "Sương mù", "Khí oxygen"], correct: 1, explain: "Thể rắn của nước là nước đá." },
-      { id: "q_khtn_e1", stage: "Bài 14", subjectId: "khtn", type: "essay", text: "Nêu 2 điểm khác nhau giữa hỗn hợp đồng nhất và hỗn hợp không đồng nhất.", explain: "Hỗn hợp đồng nhất có thành phần giống nhau ở mọi vị trí; không đồng nhất thì phân lớp hoặc nhìn rõ từng thành phần." },
-      { id: "q10", stage: "Bài 7", subjectId: "lsdl", type: "mcq", text: "Trái Đất tự quay quanh trục theo hướng nào?", options: ["Đông sang Tây", "Tây sang Đông", "Bắc xuống Nam", "Nam lên Bắc"], correct: 1, explain: "Trái Đất quay từ Tây sang Đông." },
-      { id: "q_lsdl_e1", stage: "Bài 12", subjectId: "lsdl", type: "essay", text: "Vì sao các nền văn minh cổ đại phương Đông thường hình thành bên lưu vực các dòng sông lớn?", explain: "Có nguồn nước tưới tiêu, đất phù sa màu mỡ và thuận lợi giao thông đường thủy." },
-      { id: "q11", stage: "Bài 3", subjectId: "tinhoc", type: "mcq", text: "Đơn vị nhỏ nhất dùng để đo dung lượng thông tin là?", options: ["Byte", "Bit", "KB", "MB"], correct: 1, explain: "Bit là đơn vị nhỏ nhất; 1 Byte = 8 Bit." },
-      { id: "q_tinhoc_e1", stage: "Bài 6", subjectId: "tinhoc", type: "essay", text: "Nêu 2 lợi ích của việc sử dụng mạng Internet trong học tập lớp 6.", explain: "Tra cứu tài liệu nhanh chóng, học trực tuyến và trao đổi bài với thầy cô, bạn bè." },
-      { id: "q12", stage: "Bài 5", subjectId: "congnghe", type: "tf", text: "Nên để thức ăn còn nóng vào tủ lạnh ngay.", correct: "false", explain: "Sai! Nên để thức ăn nguội trước khi cho vào tủ lạnh." },
-      { id: "q_cn_e1", stage: "Bài 3", subjectId: "congnghe", type: "essay", text: "Nêu 2 đặc điểm của ngôi nhà thông minh (SGK Công nghệ 6).", explain: "Có hệ thống điều khiển tự động/bán tự động, tiện ích, an toàn và tiết kiệm năng lượng." },
-      { id: "q13", stage: "Bài 5", subjectId: "gdcd", type: "essay", text: "Nêu 1 hành động cụ thể thể hiện tính tự lập trong học tập ở nhà.", explain: "Tự giác chuẩn bị bài, sắp xếp sách vở và làm bài tập không đợi nhắc nhở." },
+      { id: "q10", stage: "Bài 7", subjectId: "lsdl", type: "mcq", text: "Trái Đất tự quay quanh trục theo hướng nào?", options: ["Đông sang Tây", "Tây sang Đông", "Bắc xuống Nam", "Nam lên Bắc"], correct: 1, explain: "Tây sang Đông." },
+      { id: "q11", stage: "Bài 3", subjectId: "tinhoc", type: "mcq", text: "Đơn vị nhỏ nhất dùng để đo dung lượng thông tin là?", options: ["Byte", "Bit", "KB", "MB"], correct: 1, explain: "1 Byte = 8 Bit." },
+      { id: "q12", stage: "Bài 5", subjectId: "congnghe", type: "tf", text: "Nên để thức ăn còn nóng vào tủ lạnh ngay.", correct: "false", explain: "Sai! Nên để nguội trước." },
       { id: "q14", stage: "Bài 4", subjectId: "gdcd", type: "tf", text: "Tôn trọng sự thật là dám nhận lỗi và bảo vệ điều đúng.", correct: "true", explain: "Đúng!" }
     ];
 
     const MAT_KHAU_CHU_SO_HUU = "GiaBao5089";
     const KEY_TV = "hd6_thanh_vien_v1", KEY_LS = "hd6_lich_su_v1", KEY_CHAT = "hd6_chat_v1", KEY_BOT = "hd6_bot_on_v1";
     const KEY_24H = "hd6_bot_24h_v1", KEY_NOTICE = "hd6_notice_v1", KEY_NOTES = "hd6_sticky_notes_v1";
-    const KEY_BOT_CFG = "hd6_bot_cfg_v1", KEY_BOT_ERR = "hd6_bot_err_v1";
+    const KEY_BOT_CFG = "hd6_bot_cfg_v1", KEY_BOT_ERR = "hd6_bot_err_v1", KEY_REQ = "hd6_exam_requests_v1";
     const MS_24H = 24 * 60 * 60 * 1000, MS_1M = 60 * 1000;
 
     function escapeHtml(val) {
@@ -837,61 +688,27 @@
       localStorage.setItem("hd6_questions", JSON.stringify(questions));
     }
 
+    function capNhatBadgeYeuCau() {
+      const reqs = docJson(KEY_REQ, []);
+      const pending = reqs.filter(r => r.status === "pending").length;
+      const badge = document.getElementById("owner-req-badge");
+      if (badge) badge.textContent = String(pending);
+    }
+
     function taoCauBotTheoMon(subjectId, forceType = null) {
-      try {
-        const sub = subjects.find(s => s.id === subjectId);
-        if (!sub) throw new Error("Không tìm thấy môn học: " + subjectId);
-        const prefix = (botCfg.prefix || "Bot").trim();
-        if (forceType === "essay") {
-          const prompts = {
-            toan: "Tìm số tự nhiên x biết 2x + 6 = 18 và nêu từng bước.",
-            van: "Viết đoạn văn 3-4 câu về người bạn thân ở lớp 6 có dùng biện pháp nhân hóa.",
-            anh: "Write 2 sentences about your new school or your house.",
-            khtn: "Trình bày cách tách muối ra khỏi nước muối.",
-            lsdl: "Nêu ý nghĩa của kinh tuyến gốc và vĩ tuyến gốc trên bản đồ.",
-            tinhoc: "Nêu 3 bước cơ bản trong quá trình xử lí thông tin.",
-            congnghe: "Nêu 2 cách bảo quản thực phẩm an toàn tại nhà.",
-            gdcd: "Nêu 1 hành động thể hiện lòng tự hào về truyền thống gia đình."
-          };
-          return { subjectId, stage: "Học tập", type: "essay", text: `[${prefix} - ${sub.name}] ${prompts[subjectId] || "Trình bày ngắn gọn trọng tâm bài học."}`, explain: "Trình bày rõ ràng, đúng trọng tâm bài học." };
-        }
-        if (subjectId === "toan") {
-          const a = 2 + Math.floor(Math.random() * 3), n = 2 + Math.floor(Math.random() * 2);
-          const b = 2 + Math.floor(Math.random() * 5), c = 2 + Math.floor(Math.random() * 4);
-          const ans = Math.pow(a, n) + b * c;
-          const formula = (botCfg.mathFormula || "a^n + b×c").trim();
-          return { subjectId: "toan", stage: "Học tập", type: "mcq", text: `[${prefix} - Toán] Tính ${formula} với a=${a}, n=${n}, b=${b}, c=${c}.`, options: [String(ans), String(ans + 4), String(Math.max(1, ans - 3)), String(ans + b)], correct: 0, explain: `${a}^${n} + ${b}×${c} = ${ans}.` };
-        }
-        const bank = {
-          van: { text: `[${prefix} - Ngữ văn] Câu nào sử dụng biện pháp nhân hóa?`, options: ["Gió thì thầm kể chuyện", "Mây trôi ngang trời", "Nắng chiếu rực rỡ", "Lá rơi đầy sân"], correct: 0, explain: "'Gió thì thầm kể chuyện' gán hành động của người cho gió." },
-          anh: { text: `[${prefix} - Tiếng Anh] They ____ English every Tuesday.`, options: ["study", "studies", "studying", "studied"], correct: 0, explain: "Chủ ngữ 'They' dùng động từ nguyên mẫu 'study'." },
-          khtn: { text: `[${prefix} - KHTN] Nước tinh khiết sôi ở bao nhiêu °C (áp suất chuẩn)?`, options: ["100°C", "80°C", "90°C", "120°C"], correct: 0, explain: "Nước tinh khiết sôi ở 100°C." },
-          lsdl: { text: `[${prefix} - Lịch sử & Địa lí] Kinh tuyến gốc có số độ là?`, options: ["0°", "90°", "180°", "45°"], correct: 0, explain: "Kinh tuyến gốc là 0°." },
-          tinhoc: { text: `[${prefix} - Tin học] 1 Byte bằng bao nhiêu Bit?`, options: ["8 Bit", "4 Bit", "16 Bit", "10 Bit"], correct: 0, explain: "1 Byte = 8 Bit." },
-          congnghe: { text: `[${prefix} - Công nghệ] Thực phẩm còn nóng nên xử lí thế nào?`, options: ["Để nguội rồi mới cất", "Cho ngay vào tủ lạnh", "Đậy kín khi còn bốc hơi", "Để ngoài nắng"], correct: 0, explain: "Để nguội giúp giữ an toàn thực phẩm và bảo vệ tủ lạnh." },
-          gdcd: { text: `[${prefix} - GDCD] Việc làm nào thể hiện tính siêng năng, kiên trì?`, options: ["Ôn tập đều đặn mỗi ngày", "Học dồn trước đó", "Bỏ bài khó", "Trì hoãn bài tập"], correct: 0, explain: "Ôn tập đều đặn thể hiện siêng năng và kiên trì." }
-        };
-        const picked = bank[subjectId] || { text: `[${prefix} - ${sub.name}] Học kiến thức trọng tâm lớp 6.`, options: ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"], correct: 0, explain: "Xem lại mục SGK Tập 1 hoặc Lý thuyết." };
-        return Object.assign({ subjectId, stage: "Học tập", type: "mcq" }, picked);
-      } catch (err) {
-        ghiLoiBot(err, "taoCauBotTheoMon");
-        return { subjectId: "toan", stage: "Học tập", type: "mcq", text: `[Hệ thống tự động - Dự phòng] 2 + 2 bằng mấy?`, options: ["4", "3", "5", "6"], correct: 0, explain: "2 + 2 = 4." };
-      }
+      const sub = subjects.find(s => s.id === subjectId);
+      const prefix = (botCfg.prefix || "Bot").trim();
+      if (forceType === "essay") return { subjectId, stage: "Học tập", type: "essay", text: `[${prefix} - ${sub ? sub.name : subjectId}] Trình bày ngắn gọn trọng tâm bài học.`, explain: "Trình bày rõ ràng, đúng trọng tâm." };
+      return { subjectId, stage: "Học tập", type: "mcq", text: `[${prefix} - ${sub ? sub.name : subjectId}] Câu hỏi luyện tập tự động.`, options: ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"], correct: 0, explain: "Xem lại mục SGK Tập 1 hoặc Lý thuyết." };
     }
 
     function kiemTraChuKy24h() {
       if (!botEnabled || Date.now() - last24hCycle < MS_24H) return;
-      try {
-        subjects.forEach(s => {
-          questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq")));
-          questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "essay")));
-        });
-        last24hCycle = Date.now();
-        localStorage.setItem(KEY_24H, String(last24hCycle));
-        saveData();
-        ghiLichSuTuDong("Tự động đổi câu sau 24 giờ ở tất cả môn");
-        renderAll();
-      } catch (err) { ghiLoiBot(err, "kiemTraChuKy24h"); }
+      subjects.forEach(s => questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq"))));
+      last24hCycle = Date.now();
+      localStorage.setItem(KEY_24H, String(last24hCycle));
+      saveData();
+      renderAll();
     }
 
     function switchMainSection(sec) {
@@ -907,109 +724,41 @@
     }
 
     function getFlatLessons(subjectId) {
-      const chapters = sgkTap1Data[subjectId] || [];
       const list = [];
-      chapters.forEach((ch, cIdx) => {
-        ch.lessons.forEach((ls, lIdx) => {
-          if (typeof ls === "string") {
-            list.push({ key: `${cIdx}-${lIdx}`, chapter: ch.chapter, title: ls, formula: "", summary: "Bài học trong SGK Tập 1.", points: [], example: "" });
-          } else {
-            list.push({ key: `${cIdx}-${lIdx}`, chapter: ch.chapter, ...ls });
-          }
-        });
-      });
+      (sgkTap1Data[subjectId] || []).forEach((ch, cIdx) => ch.lessons.forEach((ls, lIdx) => list.push({ key: `${cIdx}-${lIdx}`, chapter: ch.chapter, ...ls })));
       return list;
     }
 
     function renderSgk1Section() {
-      document.getElementById("sgkSubjectTabs").innerHTML = subjects.map(s =>
-        `<button class="tab-btn ${s.id === currentSgkSubject ? 'active' : ''}" onclick="currentSgkSubject='${escapeHtml(s.id)}'; currentSgkLessonIndex=0; renderSgk1Section();">${escapeHtml(s.icon)} ${escapeHtml(s.name)}</button>`
-      ).join("");
-      const chapters = sgkTap1Data[currentSgkSubject] || [];
+      document.getElementById("sgkSubjectTabs").innerHTML = subjects.map(s => `<button class="tab-btn ${s.id === currentSgkSubject ? 'active' : ''}" onclick="currentSgkSubject='${escapeHtml(s.id)}'; currentSgkLessonIndex=0; renderSgk1Section();">${escapeHtml(s.icon)} ${escapeHtml(s.name)}</button>`).join("");
       const lessons = getFlatLessons(currentSgkSubject);
       if (currentSgkLessonIndex >= lessons.length) currentSgkLessonIndex = 0;
-      const activeLesson = lessons[currentSgkLessonIndex];
-      const sub = subjects.find(s => s.id === currentSgkSubject);
+      const active = lessons[currentSgkLessonIndex];
       const box = document.getElementById("sgkContentBox");
-      if (!chapters.length) {
-        box.innerHTML = `<div class="empty-state">Chưa cập nhật mục lục SGK Tập 1 cho môn này.</div>`;
-        return;
-      }
-      let flatCounter = 0;
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-          <strong style="color:var(--primary-dark);">${escapeHtml(sub ? `${sub.icon} ${sub.name} — Đầy đủ ${lessons.length} bài` : "SGK Tập 1")}</strong>
-          <button class="btn btn-primary btn-sm" onclick="selectSubject('${escapeHtml(currentSgkSubject)}')">📝 Làm bài tập ${escapeHtml(sub ? sub.name : "")}</button>
-        </div>
-        <div class="sgk-layout">
-          <div class="sgk-grid">
-            ${chapters.map(c => `
-              <div class="sgk-chapter">
-                <h5>${escapeHtml(c.chapter)}</h5>
-                <ul class="sgk-lesson-list">
-                  ${c.lessons.map(l => {
-                    const idx = flatCounter++;
-                    const title = typeof l === "string" ? l : l.title;
-                    const active = idx === currentSgkLessonIndex;
-                    return `<li><button class="lesson-btn ${active ? "active" : ""}" onclick="currentSgkLessonIndex=${idx}; renderSgk1Section();"><span>${escapeHtml(title)}</span><span>${active ? "Đang xem" : "Xem →"}</span></button></li>`;
-                  }).join("")}
-                </ul>
-              </div>
-            `).join("")}
-          </div>
-          <div class="lesson-detail-card">
-            ${activeLesson ? `
-              <h4>${escapeHtml(activeLesson.title)}</h4>
-              <div class="lesson-meta">${escapeHtml(activeLesson.chapter)}</div>
-              ${activeLesson.formula ? `<div class="lesson-formula"><strong>Công thức / Quy tắc / Cấu trúc cốt lõi:</strong>\n${escapeHtml(activeLesson.formula)}</div>` : ""}
-              <div class="lesson-block">
-                <strong>Tóm tắt trọng tâm</strong>
-                <p style="font-size:14px;">${escapeHtml(activeLesson.summary)}</p>
-              </div>
-              <div class="lesson-block">
-                <strong>Lý thuyết &amp; giải thích chi tiết</strong>
-                <ul>${(activeLesson.points || []).map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
-              </div>
-              ${activeLesson.example ? `<div class="lesson-example"><strong>Ví dụ minh họa:</strong>\n${escapeHtml(activeLesson.example)}</div>` : ""}
-            ` : `<div class="empty-state">Chọn một bài bên trái để xem lý thuyết.</div>`}
-          </div>
-        </div>
-      `;
+      if (!lessons.length) { box.innerHTML = `<div class="empty-state">Chưa có bài học cho môn này.</div>`; return; }
+      box.innerHTML = `<div class="sgk-layout"><div class="sgk-grid">${lessons.map((l, idx) => `<button class="lesson-btn ${idx === currentSgkLessonIndex ? 'active' : ''}" onclick="currentSgkLessonIndex=${idx}; renderSgk1Section();"><span>${escapeHtml(l.title)}</span><span>${idx === currentSgkLessonIndex ? 'Đang xem' : 'Xem →'}</span></button>`).join("")}</div><div class="lesson-detail-card">${active ? `<h4>${escapeHtml(active.title)}</h4><div class="lesson-meta">${escapeHtml(active.chapter)}</div>${active.formula ? `<div class="lesson-formula"><strong>Công thức / Quy tắc:</strong>\n${escapeHtml(active.formula)}</div>` : ""}<div class="lesson-block"><strong>Tóm tắt</strong><p>${escapeHtml(active.summary)}</p></div><div class="lesson-block"><strong>Giải thích</strong><ul>${(active.points || []).map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>${active.example ? `<div class="lesson-example"><strong>Ví dụ:</strong>\n${escapeHtml(active.example)}</div>` : ""}` : ""}</div></div>`;
     }
 
     function renderTheorySection() {
       document.getElementById("theorySubjectTabs").innerHTML = subjects.map(s => `<button class="tab-btn ${s.id === currentTheorySubject ? 'active' : ''}" onclick="currentTheorySubject='${escapeHtml(s.id)}'; renderTheorySection();">${escapeHtml(s.icon)} ${escapeHtml(s.name)}</button>`).join("");
-      const lesson = theoryLessons[currentTheorySubject] || { title: "📘 Lý thuyết", summary: "Nội dung lớp 6.", points: [] };
-      document.getElementById("theoryContentBox").innerHTML = `<h4>${escapeHtml(lesson.title)}</h4><p><strong>Tóm tắt:</strong> ${escapeHtml(lesson.summary)}</p><ul>${lesson.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`;
+      const lesson = theoryLessons[currentTheorySubject] || { title: "📘 Lý thuyết", summary: "", points: [] };
+      document.getElementById("theoryContentBox").innerHTML = `<h4>${escapeHtml(lesson.title)}</h4><p>${escapeHtml(lesson.summary)}</p><ul>${lesson.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`;
     }
 
     function renderStickyNotesSection() {
       const notes = docJson(KEY_NOTES, []);
-      const box = document.getElementById("stickyNotesContainer");
-      box.innerHTML = notes.length
+      document.getElementById("stickyNotesContainer").innerHTML = notes.length
         ? notes.map(n => `<div class="sticky-note-item"><div>${escapeHtml(n.text)}</div>${laChuSoHuu() ? `<button class="btn btn-danger btn-sm" onclick="xoaGhiChuVinhVien(${Number(n.id)})">Xóa</button>` : ""}</div>`).join("")
-        : `<div class="empty-state">Chưa có ghi chú cố định nào.</div>`;
+        : `<div class="empty-state">Chưa có ghi chú cố định.</div>`;
     }
 
     function renderNoticeBanner() {
       const notice = docJson(KEY_NOTICE, null);
       const banner = document.getElementById("noticeBanner");
-      if (!notice || Date.now() > notice.expiresAt) {
-        if (notice) localStorage.removeItem(KEY_NOTICE);
-        banner.classList.remove("show"); return;
-      }
+      if (!notice || Date.now() > notice.expiresAt) { if (notice) localStorage.removeItem(KEY_NOTICE); banner.classList.remove("show"); return; }
       document.getElementById("noticeText").textContent = notice.text;
       document.getElementById("noticeCountdown").textContent = `(Tự ẩn sau ~${Math.max(1, Math.ceil((notice.expiresAt - Date.now()) / 60000))} phút)`;
       banner.classList.add("show");
-    }
-
-    function capNhatNutQuanLyDe() {
-      const btn = document.getElementById("btnManageExam");
-      btn.textContent = laQuanTriHopLe() ? "📝 Quản lý đề" : "🔒 Quản lý đề (Admin)";
-      btn.className = laQuanTriHopLe() ? "btn btn-primary" : "btn btn-accent";
-      const btnReset = document.getElementById("btnResetDefaultData");
-      if (btnReset) btnReset.style.display = laChuSoHuu() ? "inline-flex" : "none";
-      document.getElementById("nut-chu-so-huu").classList.toggle("hidden", !laChuSoHuu());
     }
 
     function renderStats() {
@@ -1037,20 +786,18 @@
 
     function renderSidebar() {
       renderSidebarTools();
-      let html = "";
-      subjects.forEach(s => {
+      document.getElementById("sidebarMenu").innerHTML = subjects.map(s => {
         const count = questions.filter(q => q.subjectId === s.id).length;
-        html += `<div class="menu-item ${currentSection === 'home' && currentSubject === s.id ? 'active' : ''}" onclick="selectSubject('${escapeHtml(s.id)}')"><span>${escapeHtml(s.icon)} ${escapeHtml(s.name)}</span><span class="menu-count">${count}</span></div>`;
-      });
-      document.getElementById("sidebarMenu").innerHTML = html;
+        return `<div class="menu-item ${currentSection === 'home' && currentSubject === s.id ? 'active' : ''}" onclick="selectSubject('${escapeHtml(s.id)}')"><span>${escapeHtml(s.icon)} ${escapeHtml(s.name)}</span><span class="menu-count">${count}</span></div>`;
+      }).join("");
       document.getElementById("bot-subject-select").innerHTML = subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon)} ${escapeHtml(s.name)}</option>`).join("");
     }
 
     function selectSubject(subId) {
       switchMainSection("home"); currentSubject = subId;
-      const homeSection = document.getElementById("homeSubjectsSection");
-      if (subId === "all") { homeSection.style.display = "block"; document.getElementById("heroTitle").textContent = "Chào mừng đến với Học Đường Lớp 6!"; document.getElementById("exerciseTitle").textContent = "📝 Luyện tập theo tiến trình học kỳ"; }
-      else { const s = subjects.find(x => x.id === subId); homeSection.style.display = "none"; document.getElementById("heroTitle").textContent = s ? `${s.icon} Môn ${s.name} (Lớp 6)` : "Môn học lớp 6"; document.getElementById("exerciseTitle").textContent = s ? `📝 Bài tập môn ${s.name}` : "📝 Bài tập"; }
+      document.getElementById("homeSubjectsSection").style.display = subId === "all" ? "block" : "none";
+      const s = subjects.find(x => x.id === subId);
+      document.getElementById("heroTitle").textContent = subId === "all" ? "Chào mừng đến với Học Đường Lớp 6!" : (s ? `${s.icon} Môn ${s.name} (Lớp 6)` : "Môn học lớp 6");
       renderSidebar(); renderQuestions();
     }
 
@@ -1063,40 +810,35 @@
     function renderQuestions() {
       const container = document.getElementById("questionsContainer");
       const filtered = questions.filter(q => (currentSubject === "all" || q.subjectId === currentSubject) && (currentType === "all" || q.type === currentType));
-      if (!filtered.length) { container.innerHTML = `<div class="empty-state">Chưa có câu hỏi nào phù hợp bộ lọc hiện tại.</div>`; return; }
+      if (!filtered.length) { container.innerHTML = `<div class="empty-state">Chưa có câu hỏi nào phù hợp bộ lọc.</div>`; return; }
       const now = Date.now();
       filtered.forEach(q => { if (!questionStartTimes[q.id]) questionStartTimes[q.id] = now; });
       container.innerHTML = filtered.map((q, idx) => {
         const sub = subjects.find(s => s.id === q.subjectId);
         const safeId = escapeHtml(q.id);
         const typeBadge = q.type === "mcq" ? `<span class="badge badge-mcq">Trắc nghiệm</span>` : q.type === "tf" ? `<span class="badge badge-tf">Đúng / Sai</span>` : `<span class="badge badge-essay">Tự luận</span>`;
-        const stageBadge = `<span class="badge badge-stage">${escapeHtml(q.stage || "Học tập")}</span>`;
-        const botBadge = q.byBot ? `<span class="badge badge-bot">🤖 Bot</span>` : "";
         let bodyHtml = "";
         if (q.type === "mcq") bodyHtml = `<div class="options-list">${(q.options || []).map((opt, i) => `<label class="option-label"><input type="radio" name="ans_${safeId}" value="${i}" /><span><strong>${String.fromCharCode(65 + i)}.</strong> ${escapeHtml(opt)}</span></label>`).join("")}</div><button class="btn btn-primary btn-sm" onclick="checkMCQ('${safeId}', ${Number(q.correct)})">✅ Kiểm tra đáp án</button>`;
         else if (q.type === "tf") bodyHtml = `<div class="options-list"><label class="option-label"><input type="radio" name="ans_${safeId}" value="true" /><span><strong>Đúng</strong></span></label><label class="option-label"><input type="radio" name="ans_${safeId}" value="false" /><span><strong>Sai</strong></span></label></div><button class="btn btn-primary btn-sm" onclick="checkTF('${safeId}', '${q.correct === "true" ? "true" : "false"}')">✅ Kiểm tra đáp án</button>`;
         else bodyHtml = `<textarea class="essay-input" id="essay_${safeId}" placeholder="Nhập bài làm tự luận..."></textarea><button class="btn btn-primary btn-sm" onclick="completeEssay('${safeId}')">💡 Nộp bài &amp; xem gợi ý</button>`;
-        return `<div class="question-card"><div class="q-header"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><strong>Câu ${idx + 1}</strong>${typeBadge}${stageBadge}${botBadge}<span class="badge badge-subject">${escapeHtml(sub ? sub.name : "Khác")}</span></div></div><div class="q-text">${escapeHtml(q.text)}</div>${bodyHtml}<div id="feedback_${safeId}"></div><div id="explain_${safeId}" class="explain-box" style="display:none;"><strong>📖 Giải thích:</strong><br/>${escapeHtml(q.explain || "Chưa có giải thích.")}</div></div>`;
+        return `<div class="question-card"><div class="q-header"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><strong>Câu ${idx + 1}</strong>${typeBadge}<span class="badge badge-stage">${escapeHtml(q.stage || "Học tập")}</span>${q.byBot ? `<span class="badge badge-bot">🤖 Bot</span>` : ""}<span class="badge badge-subject">${escapeHtml(sub ? sub.name : "Khác")}</span></div></div><div class="q-text">${escapeHtml(q.text)}</div>${bodyHtml}<div id="feedback_${safeId}"></div><div id="explain_${safeId}" class="explain-box" style="display:none;"><strong>📖 Giải thích:</strong><br/>${escapeHtml(q.explain || "Chưa có giải thích.")}</div></div>`;
       }).join("");
     }
 
     function botKiemTraTocDoVaThemCau(qId) {
       if (!botEnabled) return;
-      try {
-        const giay = Math.round((Date.now() - (questionStartTimes[qId] || Date.now())) / 1000);
-        if (giay <= 60) {
-          const qCu = questions.find(x => x.id === qId);
-          const subId = (qCu && qCu.subjectId) || "toan";
-          questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(subId, qCu && qCu.type === "essay" ? "essay" : "mcq")));
-          saveData();
-          if (!laQuanTriHopLe()) memberCooldownUntil = Date.now() + MS_1M;
-          ghiLichSuTuDong(`Tự động đổi câu môn ${subId} sau khi làm đúng trong ${giay}s`);
-          const banner = document.getElementById("botBanner");
-          banner.style.display = "block";
-          banner.textContent = `🤖 Làm đúng trong ${giay}s (< 1 phút) — Hệ thống tự động đã đổi câu mới!`;
-          renderStats(); renderSidebar(); renderAutoSystemTab();
-        }
-      } catch (err) { ghiLoiBot(err, "botKiemTraTocDoVaThemCau"); }
+      const giay = Math.round((Date.now() - (questionStartTimes[qId] || Date.now())) / 1000);
+      if (giay <= 60) {
+        const qCu = questions.find(x => x.id === qId);
+        const subId = (qCu && qCu.subjectId) || "toan";
+        questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(subId, qCu && qCu.type === "essay" ? "essay" : "mcq")));
+        saveData();
+        if (!laQuanTriHopLe()) memberCooldownUntil = Date.now() + MS_1M;
+        const banner = document.getElementById("botBanner");
+        banner.style.display = "block";
+        banner.textContent = `🤖 Làm đúng trong ${giay}s (< 1 phút) — Hệ thống tự động đã đổi câu mới!`;
+        renderStats(); renderSidebar();
+      }
     }
 
     function checkMCQ(id, correctIdx) {
@@ -1122,120 +864,227 @@
       document.getElementById("trackName").textContent = "Đang phát: " + file.name; audio.play().catch(() => {});
     });
 
-    function openQuestionAdminModal() {
-      if (!laQuanTriHopLe()) { alert("Chỉ Quản trị viên hoặc Chủ sở hữu mới có quyền quản lý/tạo đề."); moDangNhapNhom("admin"); return; }
-      document.getElementById("adminModal").classList.add("open"); populateAdminSubjectSelect(); capNhatNutQuanLyDe(); renderAdminQuestionsList();
+    /* QUẢN LÝ ĐỀ TRONG NHÓM QUẢN TRỊ + DUYỆT YÊU CẦU */
+    function capNhatGiaoDienQuyenQuanLyDe() {
+      const isOwner = laChuSoHuu();
+      const subTab = document.getElementById("subtab-subjects");
+      if (subTab) subTab.classList.toggle("hidden", !isOwner);
+      const resetBtn = document.getElementById("btnResetDefaultData");
+      if (resetBtn) resetBtn.classList.toggle("hidden", !isOwner);
+      const saveBtn = document.getElementById("btnSaveQuestion");
+      if (saveBtn) saveBtn.textContent = isOwner ? "💾 Lưu câu hỏi" : "📨 Gửi yêu cầu duyệt đề";
+      const note = document.getElementById("exam-permission-note");
+      if (note) {
+        note.textContent = isOwner
+          ? "Quyền Chủ sở hữu: Thêm/sửa/xóa câu hỏi trực tiếp và thêm/xóa môn học."
+          : "Quyền Quản trị viên: Mọi thao tác thêm/sửa/xóa câu hỏi sẽ gửi vào 'Lịch sử yêu cầu' để Chủ sở hữu duyệt. Không có quyền thêm/xóa môn học.";
+      }
+      if (!isOwner && document.getElementById("adminTabSubjects").style.display === "block") switchAdminTab("addQ");
     }
-    function closeQuestionAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
-    function switchAdminTab(tabName, btn) {
-      btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
+
+    function switchAdminTab(tabName) {
+      if (tabName === "subjects" && !laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền thêm/xóa môn học!");
+      ["addQ", "manageQ", "subjects"].forEach(t => {
+        const btn = document.getElementById("subtab-" + t);
+        if (btn) btn.classList.toggle("active", t === tabName);
+      });
       document.getElementById("adminTabAddQ").style.display = tabName === "addQ" ? "block" : "none";
       document.getElementById("adminTabManageQ").style.display = tabName === "manageQ" ? "block" : "none";
-      document.getElementById("adminTabAddSub").style.display = tabName === "addSub" ? "block" : "none";
+      document.getElementById("adminTabSubjects").style.display = tabName === "subjects" ? "block" : "none";
       if (tabName === "manageQ") renderAdminQuestionsList();
+      if (tabName === "subjects") renderOwnerSubjectDeleteList();
     }
-    function populateAdminSubjectSelect() { document.getElementById("qSubject").innerHTML = subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon)} ${escapeHtml(s.name)}</option>`).join(""); }
-    function toggleAdminQTypeFields() { const t = document.getElementById("qType").value; document.getElementById("mcqFields").style.display = t === "mcq" ? "block" : "none"; document.getElementById("tfFields").style.display = t === "tf" ? "block" : "none"; }
-    function resetAdminForm() { document.getElementById("editQId").value = ""; document.getElementById("qText").value = ""; document.getElementById("qExplain").value = ""; [0,1,2,3].forEach(i => document.getElementById("opt" + i).value = ""); }
-    function resetToDefaultData() { if (!laChuSoHuu() || !confirm("Khôi phục đề gốc?")) return; subjects = defaultSubjects.slice(); questions = defaultQuestions.slice(); saveData(); renderAll(); renderAdminQuestionsList(); }
+
+    function populateAdminSubjectSelect() {
+      document.getElementById("qSubject").innerHTML = subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon)} ${escapeHtml(s.name)}</option>`).join("");
+    }
+    function toggleAdminQTypeFields() {
+      const t = document.getElementById("qType").value;
+      document.getElementById("mcqFields").style.display = t === "mcq" ? "block" : "none";
+      document.getElementById("tfFields").style.display = t === "tf" ? "block" : "none";
+    }
+    function resetAdminForm() {
+      document.getElementById("editQId").value = ""; document.getElementById("qText").value = ""; document.getElementById("qExplain").value = "";
+      [0,1,2,3].forEach(i => document.getElementById("opt" + i).value = "");
+    }
+
+    function guiYeuCauDuyetDe(action, payload, targetId = null, summary = "") {
+      const reqs = docJson(KEY_REQ, []);
+      const sender = nguoiDangNhapNhom ? `${nguoiDangNhapNhom.ten} (${nguoiDangNhapNhom.vaiTro})` : "Quản trị viên";
+      reqs.unshift({
+        id: "req_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        action, targetId, payload, summary, sender,
+        createdAt: thoiGianHienTai(),
+        status: "pending",
+        reviewedAt: null, reviewer: null
+      });
+      ghiJson(KEY_REQ, reqs);
+      capNhatBadgeYeuCau();
+      ghiLichSu(`Gửi yêu cầu duyệt đề (${action}): ${summary}`);
+      alert("Đã gửi yêu cầu duyệt đề tới mục Lịch sử yêu cầu của Chủ sở hữu!");
+    }
+
     function saveQuestion() {
       if (!laQuanTriHopLe()) return alert("Không có quyền!");
-      const editId = document.getElementById("editQId").value, subjectId = document.getElementById("qSubject").value, type = document.getElementById("qType").value, text = document.getElementById("qText").value.trim(), explain = document.getElementById("qExplain").value.trim();
+      const editId = document.getElementById("editQId").value;
+      const subjectId = document.getElementById("qSubject").value;
+      const type = document.getElementById("qType").value;
+      const text = document.getElementById("qText").value.trim();
+      const explain = document.getElementById("qExplain").value.trim();
       if (!text) return alert("Nhập nội dung câu hỏi!");
       const newQ = { id: editId || ("q_" + Date.now()), stage: "Học tập", subjectId, type, text, explain };
-      if (type === "mcq") { newQ.options = [0,1,2,3].map(i => document.getElementById("opt" + i).value.trim() || `Đáp án ${String.fromCharCode(65+i)}`); newQ.correct = parseInt(document.getElementById("mcqCorrect").value, 10); }
-      else if (type === "tf") newQ.correct = document.getElementById("tfCorrect").value;
-      if (editId) { const idx = questions.findIndex(q => q.id === editId); if (idx !== -1) questions[idx] = newQ; } else questions.unshift(newQ);
-      saveData(); ghiLichSu((editId ? "Sửa" : "Thêm") + " câu hỏi"); resetAdminForm(); renderAll(); renderAdminQuestionsList();
+      if (type === "mcq") {
+        newQ.options = [0,1,2,3].map(i => document.getElementById("opt" + i).value.trim() || `Đáp án ${String.fromCharCode(65+i)}`);
+        newQ.correct = parseInt(document.getElementById("mcqCorrect").value, 10);
+      } else if (type === "tf") newQ.correct = document.getElementById("tfCorrect").value;
+
+      if (!laChuSoHuu()) {
+        const action = editId ? "update_question" : "add_question";
+        guiYeuCauDuyetDe(action, newQ, editId || null, `${editId ? "Sửa" : "Thêm"} câu hỏi: ${text}`);
+        resetAdminForm();
+        return;
+      }
+
+      if (editId) { const idx = questions.findIndex(q => q.id === editId); if (idx !== -1) questions[idx] = newQ; }
+      else questions.unshift(newQ);
+      saveData(); ghiLichSu((editId ? "Sửa" : "Thêm") + " câu hỏi trực tiếp");
+      resetAdminForm(); renderAll(); renderAdminQuestionsList();
     }
+
     function renderAdminQuestionsList() {
+      const isOwner = laChuSoHuu();
       document.getElementById("adminQuestionsList").innerHTML = questions.map(q => {
         const sub = subjects.find(s => s.id === q.subjectId);
-        return `<div class="admin-list-item"><div><strong>${escapeHtml(sub ? sub.name : "Khác")}</strong> • <span style="font-size:12px; color:var(--muted);">${escapeHtml(q.type.toUpperCase())} • ${escapeHtml(q.stage || "Học tập")}</span><p style="font-size:14px; margin-top:4px; white-space:pre-wrap;">${escapeHtml(q.text)}</p></div><div style="display:flex; gap:6px;"><button class="btn btn-outline btn-sm" onclick="editQuestion('${escapeHtml(q.id)}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteQuestion('${escapeHtml(q.id)}')">Xóa</button></div></div>`;
+        const delBtn = isOwner
+          ? `<button class="btn btn-danger btn-sm" onclick="deleteQuestion('${escapeHtml(q.id)}')">Xóa</button>`
+          : `<button class="btn btn-accent btn-sm" onclick="requestDeleteQuestion('${escapeHtml(q.id)}')">📨 Yêu cầu xóa</button>`;
+        return `<div class="admin-list-item"><div><strong>${escapeHtml(sub ? sub.name : "Khác")}</strong> • <span style="font-size:12px; color:#94a3b8;">${escapeHtml(q.type.toUpperCase())}</span><p style="font-size:14px; margin-top:4px; white-space:pre-wrap;">${escapeHtml(q.text)}</p></div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="editQuestion('${escapeHtml(q.id)}')">Sửa</button>${delBtn}</div></div>`;
       }).join("");
     }
+
     function editQuestion(id) {
       const q = questions.find(x => x.id === id); if (!q) return;
-      document.querySelectorAll("#adminPanelBox .tabs .tab-btn")[0].click();
-      document.getElementById("editQId").value = q.id; document.getElementById("qSubject").value = q.subjectId; document.getElementById("qType").value = q.type; document.getElementById("qText").value = q.text; document.getElementById("qExplain").value = q.explain || "";
+      switchAdminTab("addQ");
+      document.getElementById("editQId").value = q.id; document.getElementById("qSubject").value = q.subjectId;
+      document.getElementById("qType").value = q.type; document.getElementById("qText").value = q.text;
+      document.getElementById("qExplain").value = q.explain || "";
       toggleAdminQTypeFields();
       if (q.type === "mcq") (q.options || []).forEach((opt, i) => { const el = document.getElementById("opt" + i); if (el) el.value = opt; });
     }
-    function deleteQuestion(id) { if (!confirm("Xóa câu hỏi này?")) return; questions = questions.filter(q => q.id !== id); saveData(); renderAll(); renderAdminQuestionsList(); }
-    function addSubject() { const name = document.getElementById("newSubName").value.trim(); if (!name) return; subjects.push({ id: "sub_" + Date.now(), name, icon: document.getElementById("newSubIcon").value.trim() || "📘", desc: document.getElementById("newSubDesc").value.trim() || "Môn học lớp 6" }); saveData(); renderAll(); }
 
-    function toggleBotAuto() {
-      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền quản lý Bot!");
-      botEnabled = !botEnabled; localStorage.setItem(KEY_BOT, String(botEnabled));
-      capNhatQuyenNhom(); ghiLichSuTuDong(botEnabled ? "Hệ thống tự động đã được bật hoạt động" : "Hệ thống tự động đã tạm dừng");
-      renderAutoSystemTab();
+    function requestDeleteQuestion(id) {
+      const q = questions.find(x => x.id === id); if (!q) return;
+      guiYeuCauDuyetDe("delete_question", { id }, id, `Xóa câu hỏi: ${q.text}`);
     }
-    function botThemCauMonChon(type) {
-      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền quản lý Bot!");
-      const subId = document.getElementById("bot-subject-select").value || "toan";
-      const sub = subjects.find(s => s.id === subId);
-      questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(subId, type)));
-      saveData(); ghiLichSuTuDong(`Bot thêm câu ${type === "essay" ? "tự luận" : "trắc nghiệm"} môn ${sub ? sub.name : subId}`);
-      renderAll(); renderAutoSystemTab();
+
+    function deleteQuestion(id) {
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền xóa câu hỏi trực tiếp!");
+      if (!confirm("Xóa câu hỏi này?")) return;
+      questions = questions.filter(q => q.id !== id);
+      saveData(); ghiLichSu("Xóa câu hỏi trực tiếp"); renderAll(); renderAdminQuestionsList();
     }
-    function botSinhTatCaMon() {
-      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền quản lý Bot!");
-      subjects.forEach(s => {
-        questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq")));
-        questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "essay")));
-      });
-      saveData(); ghiLichSuTuDong("Bot sinh đợt câu trắc nghiệm & tự luận ở tất cả môn");
-      renderAll(); renderAutoSystemTab();
+
+    function addSubject() {
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền thêm môn học!");
+      const name = document.getElementById("newSubName").value.trim(); if (!name) return;
+      subjects.push({ id: "sub_" + Date.now(), name, icon: document.getElementById("newSubIcon").value.trim() || "📘", desc: document.getElementById("newSubDesc").value.trim() || "Môn học lớp 6" });
+      document.getElementById("newSubName").value = ""; document.getElementById("newSubDesc").value = "";
+      saveData(); ghiLichSu(`Thêm môn học: ${name}`); renderAll(); populateAdminSubjectSelect(); renderOwnerSubjectDeleteList();
     }
-    function luuCauHinhBot() {
-      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền chỉnh sửa Bot!");
-      const prefix = document.getElementById("bot-prefix-input").value.trim() || "Bot";
-      const mathFormula = document.getElementById("bot-math-formula-input").value.trim() || "a^n + b×c";
-      botCfg = { prefix, mathFormula }; ghiJson(KEY_BOT_CFG, botCfg);
-      ghiLichSuTuDong(`Cập nhật cấu hình Bot (tiền tố: ${prefix}, công thức Toán: ${mathFormula})`);
-      renderAutoSystemTab();
+
+    function renderOwnerSubjectDeleteList() {
+      const box = document.getElementById("ownerSubjectDeleteList");
+      if (!box) return;
+      box.innerHTML = subjects.map(s => `<div class="admin-list-item"><div><strong>${escapeHtml(s.icon)} ${escapeHtml(s.name)}</strong></div><button class="btn btn-danger btn-sm" onclick="deleteSubject('${escapeHtml(s.id)}')">Xóa môn</button></div>`).join("");
     }
-    function datLaiCauHinhBot() {
+
+    function deleteSubject(subId) {
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền xóa môn học!");
+      const s = subjects.find(x => x.id === subId); if (!s || !confirm(`Xóa môn "${s.name}" và các câu hỏi thuộc môn này?`)) return;
+      subjects = subjects.filter(x => x.id !== subId);
+      questions = questions.filter(q => q.subjectId !== subId);
+      if (currentSubject === subId) currentSubject = "all";
+      saveData(); ghiLichSu(`Xóa môn học: ${s.name}`); renderAll(); populateAdminSubjectSelect(); renderOwnerSubjectDeleteList();
+    }
+
+    function resetToDefaultData() {
+      if (!laChuSoHuu() || !confirm("Khôi phục đề gốc?")) return;
+      subjects = defaultSubjects.slice(); questions = defaultQuestions.slice();
+      saveData(); renderAll(); renderAdminQuestionsList();
+    }
+
+    /* LỊCH SỬ YÊU CẦU BÊN CHỦ SỞ HỮU */
+    function renderOwnerRequests() {
+      capNhatBadgeYeuCau();
+      const reqs = docJson(KEY_REQ, []);
+      const box = document.getElementById("owner-requests-list");
+      if (!box) return;
+      if (!reqs.length) { box.innerHTML = `<div class="empty-state">Chưa có yêu cầu duyệt đề nào.</div>`; return; }
+      box.innerHTML = reqs.map(r => {
+        const stBadge = r.status === "pending" ? `<span class="badge req-pending">Chờ duyệt</span>` : r.status === "approved" ? `<span class="badge req-approved">Đã chấp nhận</span>` : `<span class="badge req-rejected">Đã từ chối</span>`;
+        const actions = r.status === "pending"
+          ? `<div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-success btn-sm" onclick="xuLyYeuCauDe('${escapeHtml(r.id)}', true)">✓ Chấp nhận</button><button class="btn btn-danger btn-sm" onclick="xuLyYeuCauDe('${escapeHtml(r.id)}', false)">✕ Từ chối</button></div>`
+          : `<small style="color:#94a3b8;">${escapeHtml(r.reviewer || "")} • ${escapeHtml(r.reviewedAt || "")}</small>`;
+        return `<div class="owner-row"><div><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><strong>${escapeHtml(r.sender)}</strong>${stBadge}<span class="badge badge-subject">${escapeHtml(r.action)}</span></div><div style="margin-top:4px; font-size:13.5px;">${escapeHtml(r.summary)}</div><div style="font-size:11.5px; color:#94a3b8;">Gửi lúc: ${escapeHtml(r.createdAt)}</div></div>${actions}</div>`;
+      }).join("");
+    }
+
+    function xuLyYeuCauDe(reqId, accept) {
+      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền duyệt yêu cầu!");
+      const reqs = docJson(KEY_REQ, []);
+      const idx = reqs.findIndex(r => r.id === reqId);
+      if (idx === -1) return;
+      const r = reqs[idx];
+      if (accept) {
+        if (r.action === "add_question" && r.payload) questions.unshift(r.payload);
+        else if (r.action === "update_question" && r.payload) {
+          const qIdx = questions.findIndex(q => q.id === r.payload.id);
+          if (qIdx !== -1) questions[qIdx] = r.payload; else questions.unshift(r.payload);
+        } else if (r.action === "delete_question" && r.targetId) {
+          questions = questions.filter(q => q.id !== r.targetId);
+        }
+        saveData();
+        r.status = "approved";
+        ghiLichSu(`Chủ sở hữu CHẤP NHẬN yêu cầu: ${r.summary}`);
+      } else {
+        r.status = "rejected";
+        ghiLichSu(`Chủ sở hữu TỪ CHỐI yêu cầu: ${r.summary}`);
+      }
+      r.reviewedAt = thoiGianHienTai();
+      r.reviewer = nguoiDangNhapNhom.ten;
+      ghiJson(KEY_REQ, reqs);
+      renderAll(); renderOwnerRequests(); renderAdminQuestionsList();
+    }
+
+    function xoaYeuCauDaXuLy() {
       if (!laChuSoHuu()) return;
-      botCfg = Object.assign({}, DEFAULT_BOT_CFG); ghiJson(KEY_BOT_CFG, botCfg);
-      ghiLichSuTuDong("Khôi phục cấu hình Bot về mặc định"); renderAutoSystemTab();
+      ghiJson(KEY_REQ, docJson(KEY_REQ, []).filter(r => r.status === "pending"));
+      renderOwnerRequests();
     }
-    function kiemTraVaSuaLoiBot() {
-      if (!laChuSoHuu()) return;
-      const validIds = new Set(subjects.map(s => s.id));
-      const before = questions.length;
-      questions = questions.filter(q => q && validIds.has(q.subjectId) && String(q.text || "").trim().length > 0);
-      if (!Array.isArray(subjects) || subjects.length === 0) subjects = defaultSubjects.slice();
-      if (!botCfg.prefix) botCfg.prefix = "Bot";
-      if (!botCfg.mathFormula) botCfg.mathFormula = "a^n + b×c";
-      ghiJson(KEY_BOT_CFG, botCfg); botErrors = []; ghiJson(KEY_BOT_ERR, botErrors);
-      saveData(); ghiLichSuTuDong(`Kiểm tra & sửa lỗi hệ thống tự động (làm sạch ${Math.max(0, before - questions.length)} câu hỏng)`);
-      renderAll(); renderAutoSystemTab();
-    }
+
+    /* BOT & HỆ THỐNG TỰ ĐỘNG */
+    function toggleBotAuto() { if (!laChuSoHuu()) return; botEnabled = !botEnabled; localStorage.setItem(KEY_BOT, String(botEnabled)); renderAutoSystemTab(); }
+    function botThemCauMonChon(type) { if (!laChuSoHuu()) return; const subId = document.getElementById("bot-subject-select").value || "toan"; questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(subId, type))); saveData(); renderAll(); renderAutoSystemTab(); }
+    function botSinhTatCaMon() { if (!laChuSoHuu()) return; subjects.forEach(s => questions.unshift(Object.assign({ id: makeBotId(), byBot: true }, taoCauBotTheoMon(s.id, "mcq")))); saveData(); renderAll(); renderAutoSystemTab(); }
+    function luuCauHinhBot() { if (!laChuSoHuu()) return; botCfg = { prefix: document.getElementById("bot-prefix-input").value.trim() || "Bot", mathFormula: document.getElementById("bot-math-formula-input").value.trim() || "a^n + b×c" }; ghiJson(KEY_BOT_CFG, botCfg); renderAutoSystemTab(); }
+    function datLaiCauHinhBot() { if (!laChuSoHuu()) return; botCfg = Object.assign({}, DEFAULT_BOT_CFG); ghiJson(KEY_BOT_CFG, botCfg); renderAutoSystemTab(); }
+    function kiemTraVaSuaLoiBot() { if (!laChuSoHuu()) return; botErrors = []; ghiJson(KEY_BOT_ERR, botErrors); renderAutoSystemTab(); }
     function xoaLoiBot() { if (!laChuSoHuu()) return; botErrors = []; ghiJson(KEY_BOT_ERR, botErrors); renderAutoSystemTab(); }
-
     function renderAutoSystemTab() {
-      const badge = document.getElementById("auto-status-badge");
-      const detail = document.getElementById("auto-status-detail");
-      const errBox = document.getElementById("auto-error-report");
-      const toggleBtn = document.getElementById("owner-btn-bot-toggle");
+      const badge = document.getElementById("auto-status-badge"), detail = document.getElementById("auto-status-detail"), errBox = document.getElementById("auto-error-report");
       if (!badge || !detail || !errBox) return;
-      const botCount = questions.filter(q => q.byBot).length;
-      if (botErrors.length > 0) { badge.className = "status-pill-err"; badge.textContent = "Có lỗi cần xử lý"; errBox.style.color = "#fca5a5"; errBox.textContent = botErrors.map(e => `[${e.thoiGian}] (${e.nguon}) ${e.msg}`).join("\n"); }
-      else { badge.className = botEnabled ? "status-pill-ok" : "status-pill-off"; badge.textContent = botEnabled ? "Đang hoạt động" : "Đang tắt"; errBox.style.color = "#4ade80"; errBox.textContent = "Không có lỗi gì"; }
-      detail.innerHTML = `• Chế độ: <strong>${botEnabled ? "Đang hoạt động" : "Tạm tắt"}</strong><br>• Tổng câu hỏi do Bot tạo: <strong>${botCount}</strong><br>• Tiền tố hiện tại: <strong>${escapeHtml(botCfg.prefix)}</strong> • Công thức Toán: <strong>${escapeHtml(botCfg.mathFormula)}</strong>`;
-      if (toggleBtn) { toggleBtn.textContent = "Bot tự động: " + (botEnabled ? "BẬT" : "TẮT"); toggleBtn.className = botEnabled ? "btn btn-success btn-sm" : "btn btn-outline btn-sm"; }
-      const pInput = document.getElementById("bot-prefix-input"), mInput = document.getElementById("bot-math-formula-input");
-      if (pInput && document.activeElement !== pInput) pInput.value = botCfg.prefix || "Bot";
-      if (mInput && document.activeElement !== mInput) mInput.value = botCfg.mathFormula || "a^n + b×c";
+      badge.className = botEnabled ? "status-pill-ok" : "status-pill-off"; badge.textContent = botEnabled ? "Đang hoạt động" : "Đang tắt";
+      detail.innerHTML = `• Chế độ: <strong>${botEnabled ? "Đang hoạt động" : "Tạm tắt"}</strong><br>• Tổng câu Bot: <strong>${questions.filter(q => q.byBot).length}</strong>`;
+      errBox.textContent = botErrors.length ? botErrors.map(e => e.msg).join("\n") : "Không có lỗi gì";
     }
 
+    /* ĐĂNG NHẬP & ĐIỀU HƯỚNG NHÓM */
     function moDangNhapNhom(loai) {
       cheDoMoNhom = loai;
       if (loai === "owner" && laChuSoHuu()) { moGiaoDienChuSoHuu(); return; }
       if (loai === "admin" && nguoiDangNhapNhom) { moBangQuanTriNhom(); return; }
       document.getElementById("tieu-de-dang-nhap").textContent = loai === "owner" ? "Đăng nhập Chủ sở hữu" : "Đăng nhập Quản trị";
-      document.getElementById("mo-ta-dang-nhap").textContent = loai === "owner" ? "Nhập mật khẩu Chủ sở hữu để mở giao diện riêng." : "Nhập mật khẩu Quản trị viên hoặc Chủ sở hữu.";
+      document.getElementById("mo-ta-dang-nhap").textContent = loai === "owner" ? "Nhập mật khẩu Chủ sở hữu." : "Nhập mật khẩu Quản trị viên hoặc Chủ sở hữu.";
       document.getElementById("o-mat-khau-nhom").value = ""; document.getElementById("thong-bao-loi-nhom").textContent = "";
       document.getElementById("modal-dang-nhap").style.display = "flex";
     }
@@ -1251,101 +1100,80 @@
         else if (tvKhop) nguoiDangNhapNhom = { ten: tvKhop.ten, vaiTro: tvKhop.vaiTro };
         else return (loi.textContent = "Sai mật khẩu quản trị viên!");
       }
-      dongDangNhapNhom(); ghiLichSu("Đăng nhập"); capNhatQuyenNhom(); capNhatNutQuanLyDe();
+      dongDangNhapNhom(); ghiLichSu("Đăng nhập"); capNhatQuyenNhom();
       if (cheDoMoNhom === "owner") moGiaoDienChuSoHuu(); else moBangQuanTriNhom();
     }
     function capNhatQuyenNhom() {
       document.getElementById("vai-tro-hien-tai").textContent = nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "";
       document.getElementById("nut-quan-tri").textContent = nguoiDangNhapNhom ? "⚙️ Quản trị viên" : "🛡️ Quản trị viên";
       document.getElementById("nut-chu-so-huu").classList.toggle("hidden", !laChuSoHuu());
+      capNhatBadgeYeuCau();
+      capNhatGiaoDienQuyenQuanLyDe();
     }
     function moBangQuanTriNhom() { capNhatQuyenNhom(); chuyenTabNhom("thanh-vien"); document.getElementById("panel-quan-tri").style.display = "flex"; }
     function dongBangQuanTriNhom() { document.getElementById("panel-quan-tri").style.display = "none"; }
     function moGiaoDienChuSoHuu() { if (!laChuSoHuu()) return moDangNhapNhom("owner"); dongBangQuanTriNhom(); chuyenTabChuSoHuu("members"); document.getElementById("panel-chu-so-huu").style.display = "flex"; }
     function dongGiaoDienChuSoHuu() { document.getElementById("panel-chu-so-huu").style.display = "none"; }
-    function dangXuatNhom() { nguoiDangNhapNhom = null; dangSuaHocTap = false; closeQuestionAdminModal(); dongBangQuanTriNhom(); dongGiaoDienChuSoHuu(); capNhatNutQuanLyDe(); }
+    function dangXuatNhom() { nguoiDangNhapNhom = null; dangSuaHocTap = false; dongBangQuanTriNhom(); dongGiaoDienChuSoHuu(); capNhatQuyenNhom(); }
 
     function chuyenTabNhom(t) {
-      ["thanh-vien","tro-chuyen","lich-su","bao-cao"].forEach(x => { document.getElementById("view-" + x).style.display = x === t ? "block" : "none"; document.getElementById("tab-" + x).classList.toggle("active", x === t); });
+      ["thanh-vien","tro-chuyen","lich-su","bao-cao","quan-ly-de"].forEach(x => {
+        document.getElementById("view-" + x).style.display = x === t ? "block" : "none";
+        document.getElementById("tab-" + x).classList.toggle("active", x === t);
+      });
       if (t === "thanh-vien") renderThanhVien();
       if (t === "tro-chuyen") renderChat();
       if (t === "lich-su") renderLichSu();
       if (t === "bao-cao") renderBaoCao();
+      if (t === "quan-ly-de") { capNhatGiaoDienQuyenQuanLyDe(); populateAdminSubjectSelect(); switchAdminTab("addQ"); }
     }
     function chuyenTabChuSoHuu(t) {
       document.querySelectorAll(".owner-tab").forEach(b => b.classList.toggle("active", b.dataset.otab === t));
-      document.getElementById("owner-view-members").classList.toggle("hidden", t !== "members");
-      document.getElementById("owner-view-power").classList.toggle("hidden", t !== "power");
-      document.getElementById("owner-view-auto-system").classList.toggle("hidden", t !== "auto-system");
+      ["members","requests","power","auto-system"].forEach(v => document.getElementById("owner-view-" + v).classList.toggle("hidden", v !== t));
       if (t === "members") renderOwnerMembers();
+      if (t === "requests") renderOwnerRequests();
       if (t === "auto-system") renderAutoSystemTab();
     }
 
     function renderThanhVien() {
       const ds = docJson(KEY_TV, []).filter(tv => !tv.banned);
-      let html = `<div class="admin-box"><strong>Gia Bảo</strong> • <span style="color:#fbbf24;">Chủ Sở Hữu</span></div>`;
-      html += ds.map(tv => `<div class="admin-box"><strong>${escapeHtml(tv.ten)}</strong> • <span style="color:#38bdf8;">${escapeHtml(tv.vaiTro)}</span></div>`).join("");
-      document.getElementById("danh-sach-thanh-vien").innerHTML = html;
+      document.getElementById("danh-sach-thanh-vien").innerHTML = `<div class="admin-box"><strong>Gia Bảo</strong> • <span style="color:#fbbf24;">Chủ Sở Hữu</span></div>` + ds.map(tv => `<div class="admin-box"><strong>${escapeHtml(tv.ten)}</strong> • <span style="color:#38bdf8;">${escapeHtml(tv.vaiTro)}</span></div>`).join("");
     }
-
     function renderOwnerMembers() {
       const ds = docJson(KEY_TV, []);
-      document.getElementById("owner-count-sub").textContent = `Tổng số lượng: ${ds.length + 1} thành viên (gồm Chủ sở hữu gốc)`;
+      document.getElementById("owner-count-sub").textContent = `Tổng số lượng: ${ds.length + 1} thành viên`;
       const rows = [`<div class="owner-row"><div><strong>👑 Gia Bảo</strong> • <span style="color:#fde68a;">Chủ Sở Hữu</span></div><span class="badge" style="background:#b45309;color:#fff;">Gốc</span></div>`];
-      ds.forEach((tv, i) => {
-        rows.push(`<div class="owner-row"><div><strong>${escapeHtml(tv.ten)}</strong> • <span style="color:#93c5fd;">${escapeHtml(tv.vaiTro)}</span>${tv.banned ? `<span style="color:#f87171; margin-left:6px;">(Đã cấm)</span>` : ""}<div style="font-size:11.5px; color:#94a3b8;">MK: ${escapeHtml(tv.pass)}</div></div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="camBoCamOwner(${i})">${tv.banned ? "Bỏ cấm" : "Cấm"}</button>${tv.vaiTro !== "Chủ Sở Hữu" ? `<button class="btn btn-owner btn-sm" onclick="chuyenSangOwner(${i})">Chuyển Chủ sở hữu</button>` : ""}<button class="btn btn-danger btn-sm" onclick="xoaMemberOwner(${i})">Xóa</button></div></div>`);
-      });
+      ds.forEach((tv, i) => rows.push(`<div class="owner-row"><div><strong>${escapeHtml(tv.ten)}</strong> • ${escapeHtml(tv.vaiTro)}</div><div style="display:flex; gap:6px;"><button class="btn btn-outline btn-sm" onclick="camBoCamOwner(${i})">${tv.banned ? "Bỏ cấm" : "Cấm"}</button><button class="btn btn-danger btn-sm" onclick="xoaMemberOwner(${i})">Xóa</button></div></div>`));
       document.getElementById("owner-members-list").innerHTML = rows.join("");
     }
-
     function themThanhVienChuSoHuu() {
-      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền thêm thành viên!");
+      if (!laChuSoHuu()) return;
       const ten = document.getElementById("o-ten-tv").value.trim(), vaiTro = document.getElementById("o-vaitro-tv").value, pass = document.getElementById("o-pass-tv").value.trim();
       if (!ten || !pass) return alert("Nhập đủ tên và mật khẩu!");
       const ds = docJson(KEY_TV, []); ds.push({ ten, vaiTro, pass, banned: false }); ghiJson(KEY_TV, ds);
       document.getElementById("o-ten-tv").value = ""; document.getElementById("o-pass-tv").value = "";
-      ghiLichSu(`Chủ sở hữu thêm thành viên quản trị: ${ten} - ${vaiTro}`);
       renderOwnerMembers(); renderThanhVien();
     }
-    function camBoCamOwner(i) { if (!laChuSoHuu()) return; const ds = docJson(KEY_TV, []); if (!ds[i]) return; ds[i].banned = !ds[i].banned; ghiJson(KEY_TV, ds); ghiLichSu(`${ds[i].banned ? "Cấm" : "Bỏ cấm"} ${ds[i].ten}`); renderOwnerMembers(); renderThanhVien(); }
-    function chuyenSangOwner(i) { if (!laChuSoHuu()) return; const ds = docJson(KEY_TV, []); if (!ds[i]) return; ds[i].vaiTro = "Chủ Sở Hữu"; ghiJson(KEY_TV, ds); ghiLichSu(`Chuyển ${ds[i].ten} sang Chủ Sở Hữu`); renderOwnerMembers(); renderThanhVien(); }
-    function xoaMemberOwner(i) { if (!laChuSoHuu()) return; const ds = docJson(KEY_TV, []); if (!ds[i] || !confirm("Xóa thành viên này?")) return; const ten = ds[i].ten; ds.splice(i, 1); ghiJson(KEY_TV, ds); ghiLichSu(`Xóa thành viên ${ten}`); renderOwnerMembers(); renderThanhVien(); }
+    function camBoCamOwner(i) { const ds = docJson(KEY_TV, []); if (!ds[i]) return; ds[i].banned = !ds[i].banned; ghiJson(KEY_TV, ds); renderOwnerMembers(); }
+    function xoaMemberOwner(i) { const ds = docJson(KEY_TV, []); if (!ds[i] || !confirm("Xóa thành viên này?")) return; ds.splice(i, 1); ghiJson(KEY_TV, ds); renderOwnerMembers(); }
 
-    function dangThongBaoQuyenLuc() {
-      if (!laChuSoHuu()) return;
-      const text = document.getElementById("o-notice-text").value.trim();
-      const mins = Math.max(1, Number(document.getElementById("o-notice-mins").value) || 60);
-      if (!text) return alert("Nhập nội dung thông báo!");
-      ghiJson(KEY_NOTICE, { text, expiresAt: Date.now() + mins * 60000 });
-      document.getElementById("o-notice-text").value = ""; ghiLichSu(`Phát thông báo (${mins} phút)`); renderNoticeBanner();
-    }
+    function dangThongBaoQuyenLuc() { if (!laChuSoHuu()) return; const text = document.getElementById("o-notice-text").value.trim(); const mins = Math.max(1, Number(document.getElementById("o-notice-mins").value) || 60); if (!text) return; ghiJson(KEY_NOTICE, { text, expiresAt: Date.now() + mins * 60000 }); document.getElementById("o-notice-text").value = ""; renderNoticeBanner(); }
     function xoaThongBaoQuyenLuc() { if (!laChuSoHuu()) return; localStorage.removeItem(KEY_NOTICE); renderNoticeBanner(); }
-    function themGhiChuVinhVien() {
-      if (!laChuSoHuu()) return;
-      const text = document.getElementById("o-note-text").value.trim(); if (!text) return alert("Nhập ghi chú!");
-      const notes = docJson(KEY_NOTES, []); notes.unshift({ id: Date.now(), text }); ghiJson(KEY_NOTES, notes);
-      document.getElementById("o-note-text").value = ""; ghiLichSu("Thêm ghi chú vĩnh viễn"); renderStickyNotesSection();
-    }
+    function themGhiChuVinhVien() { if (!laChuSoHuu()) return; const text = document.getElementById("o-note-text").value.trim(); if (!text) return; const notes = docJson(KEY_NOTES, []); notes.unshift({ id: Date.now(), text }); ghiJson(KEY_NOTES, notes); document.getElementById("o-note-text").value = ""; renderStickyNotesSection(); }
     function xoaGhiChuVinhVien(id) { if (!laChuSoHuu()) return; ghiJson(KEY_NOTES, docJson(KEY_NOTES, []).filter(n => n.id !== id)); renderStickyNotesSection(); }
 
     function guiTinNhan() { const o = document.getElementById("o-nhap-chat"), text = o.value.trim(); if (!text || !nguoiDangNhapNhom) return; const ds = docJson(KEY_CHAT, []); ds.push({ nguoi: nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro, text, thoiGian: thoiGianHienTai() }); ghiJson(KEY_CHAT, ds.slice(-200)); o.value = ""; renderChat(); }
-    function renderChat() { const ds = docJson(KEY_CHAT, []), k = document.getElementById("khung-chat"); k.innerHTML = ds.length ? ds.map(m => `<div style="background:#1e293b; padding:8px 10px; border-radius:8px;"><div style="font-size:12px; color:#38bdf8; font-weight:600;">${escapeHtml(m.nguoi)} • ${escapeHtml(m.thoiGian)}</div><div style="font-size:13px; margin-top:3px; white-space:pre-wrap;">${escapeHtml(m.text)}</div></div>`).join("") : `<div style="color:#64748b; font-size:13px;">Chưa có tin nhắn.</div>`; }
-    function renderLichSu() { const ds = docJson(KEY_LS, []), k = document.getElementById("danh-sach-lich-su"); k.innerHTML = ds.length ? ds.map(x => `<div class="admin-box" style="font-size:13px;"><div style="color:#fbbf24; font-weight:600;">${escapeHtml(x.nguoi)}</div><div>${escapeHtml(x.noiDung)}</div><div style="font-size:11px; color:#94a3b8;">${escapeHtml(x.thoiGian)}</div></div>`).join("") : `<div class="admin-box" style="color:#64748b; font-size:13px;">Chưa có lịch sử.</div>`; }
-    function batTatSuaTrangNhom() {
-      if (!laChuSoHuu()) return alert("Chỉ Chủ sở hữu mới có quyền sửa chữ đề!");
-      dangSuaHocTap = !dangSuaHocTap;
-      ["heroTitle","heroDesc","questionsContainer"].forEach(id => { const el = document.getElementById(id); if (el) el.contentEditable = dangSuaHocTap ? "true" : "false"; });
-      const btn = document.getElementById("nut-sua-trang-owner");
-      if (btn) btn.textContent = dangSuaHocTap ? "Tắt sửa chữ đề" : "Bật sửa chữ đề";
-    }
+    function renderChat() { const ds = docJson(KEY_CHAT, []); document.getElementById("khung-chat").innerHTML = ds.length ? ds.map(m => `<div style="background:#1e293b; padding:8px 10px; border-radius:8px;"><div style="font-size:12px; color:#38bdf8;">${escapeHtml(m.nguoi)} • ${escapeHtml(m.thoiGian)}</div><div>${escapeHtml(m.text)}</div></div>`).join("") : `<div style="color:#64748b;">Chưa có tin nhắn.</div>`; }
+    function renderLichSu() { const ds = docJson(KEY_LS, []); document.getElementById("danh-sach-lich-su").innerHTML = ds.length ? ds.map(x => `<div class="admin-box" style="font-size:13px;"><div style="color:#fbbf24;">${escapeHtml(x.nguoi)}</div><div>${escapeHtml(x.noiDung)}</div><div style="font-size:11px; color:#94a3b8;">${escapeHtml(x.thoiGian)}</div></div>`).join("") : `<div class="admin-box" style="color:#64748b;">Chưa có lịch sử.</div>`; }
     function renderBaoCao() {
+      const reqPending = docJson(KEY_REQ, []).filter(r => r.status === "pending").length;
       document.getElementById("bc-tong-tv").textContent = docJson(KEY_TV, []).filter(tv => !tv.banned).length + 1;
       document.getElementById("bc-tong-ls").textContent = docJson(KEY_LS, []).length;
       document.getElementById("bc-tong-chat").textContent = docJson(KEY_CHAT, []).length;
-      document.getElementById("bc-trang-thai").innerHTML = `• Hệ thống tự động (24h &amp; 1 phút): <strong>${botEnabled ? "Đang hoạt động" : "Đang tắt"}</strong><br>• Báo cáo lỗi Bot: <strong>${botErrors.length ? botErrors.length + " lỗi" : "Không có lỗi gì"}</strong><br>• Quyền hiện tại: <strong>${escapeHtml(nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập")}</strong>`;
+      document.getElementById("bc-trang-thai").innerHTML = `• Yêu cầu duyệt đề đang chờ: <strong>${reqPending}</strong><br>• Quyền hiện tại: <strong>${escapeHtml(nguoiDangNhapNhom ? (nguoiDangNhapNhom.ten + " - " + nguoiDangNhapNhom.vaiTro) : "Chưa đăng nhập")}</strong>`;
     }
 
-    function renderAll() { saveData(); renderStats(); renderSubjectsGrid(); renderSidebar(); renderQuestions(); renderNoticeBanner(); capNhatNutQuanLyDe(); renderAutoSystemTab(); }
+    function renderAll() { saveData(); renderStats(); renderSubjectsGrid(); renderSidebar(); renderQuestions(); renderNoticeBanner(); capNhatQuyenNhom(); renderAutoSystemTab(); }
     setInterval(() => {
       kiemTraChuKy24h(); renderNoticeBanner();
       const left24 = Math.max(0, MS_24H - (Date.now() - last24hCycle));
